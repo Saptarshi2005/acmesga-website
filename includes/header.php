@@ -44,47 +44,56 @@ if (!isset($page_title)) {
     </div>
   </div>
 
-  <!-- Primary Header -->
+  <!-- Primary Header (Two-Tier Academic Conference Layout) -->
   <header class="site-header" role="banner">
-    <div class="container navbar-container">
-      <a href="<?php echo base_url('index.php'); ?>" class="brand-wrapper" aria-label="ACMESGA 2K27 Homepage">
-        <img src="<?php echo asset_url('images/logo-jisce.svg'); ?>" alt="JIS College of Engineering Crest" class="brand-logo-crest">
-        <div class="brand-text-group">
-          <div class="brand-acronym">ACMESGA <span>2K27</span></div>
-          <div class="brand-college-sub">JIS College of Engineering</div>
-          <div class="brand-tagline">3rd International Conference • April 23–24, 2027</div>
-        </div>
-      </a>
+    <!-- Tier 1: Identity & Actions Bar -->
+    <div class="header-main-bar">
+      <div class="container header-main-container">
+        <a href="<?php echo base_url('index.php'); ?>" class="brand-lockup" aria-label="ACMESGA 2K27 Homepage">
+          <img src="<?php echo asset_url('images/logo-jisce.svg'); ?>" alt="JIS College of Engineering Crest" class="brand-crest">
+          <div class="brand-divider" aria-hidden="true"></div>
+          <div class="brand-info">
+            <div class="brand-title">ACMESGA <span class="edition-gold">2K27</span></div>
+            <div class="brand-subtitle">3rd International Conference • April 23–24, 2027</div>
+          </div>
+        </a>
 
-      <!-- Desktop Nav -->
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="<?php echo base_url('index.php'); ?>" class="nav-link <?php echo $current_page === 'index.php' ? 'active' : ''; ?>">Home</a>
-        <a href="<?php echo base_url('about.php'); ?>" class="nav-link <?php echo $current_page === 'about.php' ? 'active' : ''; ?>">About</a>
-        <a href="<?php echo base_url('call-for-papers.php'); ?>" class="nav-link <?php echo $current_page === 'call-for-papers.php' ? 'active' : ''; ?>">Call for Papers</a>
-        <a href="<?php echo base_url('dates.php'); ?>" class="nav-link <?php echo $current_page === 'dates.php' ? 'active' : ''; ?>">Important Dates</a>
-        <a href="<?php echo base_url('submit.php'); ?>" class="nav-link <?php echo ($current_page === 'submit.php' || $current_page === 'submission-status.php') ? 'active' : ''; ?>">Submissions</a>
-        <a href="<?php echo base_url('register.php'); ?>" class="nav-link <?php echo $current_page === 'register.php' ? 'active' : ''; ?>">Registration</a>
-        <a href="<?php echo base_url('programme.php'); ?>" class="nav-link <?php echo $current_page === 'programme.php' ? 'active' : ''; ?>">Programme</a>
-        <a href="<?php echo base_url('committee.php'); ?>" class="nav-link <?php echo $current_page === 'committee.php' ? 'active' : ''; ?>">Committee</a>
-        <a href="<?php echo base_url('venue-contact.php'); ?>" class="nav-link <?php echo $current_page === 'venue-contact.php' ? 'active' : ''; ?>">Venue &amp; Contact</a>
-        <a href="<?php echo base_url('downloads.php'); ?>" class="nav-link <?php echo $current_page === 'downloads.php' ? 'active' : ''; ?>">Downloads</a>
-        <a href="<?php echo base_url('archive.php'); ?>" class="nav-link <?php echo $current_page === 'archive.php' ? 'active' : ''; ?>">Archive</a>
-      </nav>
-
-      <!-- Accessibility & CTA -->
-      <div class="nav-actions">
-        <div class="a11y-controls" role="group" aria-label="Accessibility display controls">
-          <button id="toggle-contrast" class="a11y-btn" title="Toggle High Contrast Mode">Contrast</button>
-          <button id="font-decrease" class="a11y-btn" title="Decrease Font Size">A-</button>
-          <button id="font-reset" class="a11y-btn" title="Default Font Size">A</button>
-          <button id="font-increase" class="a11y-btn" title="Increase Font Size">A+</button>
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <div class="a11y-controls" role="group" aria-label="Accessibility display controls">
+            <button id="toggle-contrast" class="a11y-btn" title="Toggle High Contrast Mode">Contrast</button>
+            <button id="font-decrease" class="a11y-btn" title="Decrease Font Size">A-</button>
+            <button id="font-reset" class="a11y-btn" title="Default Font Size">A</button>
+            <button id="font-increase" class="a11y-btn" title="Increase Font Size">A+</button>
+          </div>
+          <a href="<?php echo base_url('submit.php'); ?>" class="btn btn-primary btn-sm cta-submit">
+            <span>Submit Paper</span> →
+          </a>
+          <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
         </div>
-        <a href="<?php echo base_url('submit.php'); ?>" class="btn btn-primary btn-sm">Submit Paper</a>
-        <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
       </div>
     </div>
+
+    <!-- Tier 2: Dedicated Navigation Bar -->
+    <nav class="header-nav-bar" role="navigation" aria-label="Main Navigation">
+      <div class="container">
+        <div class="nav-menu">
+          <a href="<?php echo base_url('index.php'); ?>" class="nav-link <?php echo $current_page === 'index.php' ? 'active' : ''; ?>">Home</a>
+          <a href="<?php echo base_url('about.php'); ?>" class="nav-link <?php echo $current_page === 'about.php' ? 'active' : ''; ?>">About</a>
+          <a href="<?php echo base_url('call-for-papers.php'); ?>" class="nav-link <?php echo $current_page === 'call-for-papers.php' ? 'active' : ''; ?>">Call for Papers</a>
+          <a href="<?php echo base_url('dates.php'); ?>" class="nav-link <?php echo $current_page === 'dates.php' ? 'active' : ''; ?>">Important Dates</a>
+          <a href="<?php echo base_url('submit.php'); ?>" class="nav-link <?php echo ($current_page === 'submit.php' || $current_page === 'submission-status.php') ? 'active' : ''; ?>">Submissions</a>
+          <a href="<?php echo base_url('register.php'); ?>" class="nav-link <?php echo $current_page === 'register.php' ? 'active' : ''; ?>">Registration</a>
+          <a href="<?php echo base_url('programme.php'); ?>" class="nav-link <?php echo $current_page === 'programme.php' ? 'active' : ''; ?>">Programme</a>
+          <a href="<?php echo base_url('committee.php'); ?>" class="nav-link <?php echo $current_page === 'committee.php' ? 'active' : ''; ?>">Committee</a>
+          <a href="<?php echo base_url('venue-contact.php'); ?>" class="nav-link <?php echo $current_page === 'venue-contact.php' ? 'active' : ''; ?>">Venue &amp; Contact</a>
+          <a href="<?php echo base_url('downloads.php'); ?>" class="nav-link <?php echo $current_page === 'downloads.php' ? 'active' : ''; ?>">Downloads</a>
+          <a href="<?php echo base_url('archive.php'); ?>" class="nav-link <?php echo $current_page === 'archive.php' ? 'active' : ''; ?>">Archive</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Mobile Off-Canvas Drawer -->

@@ -30,18 +30,42 @@
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="container navbar-container">
-      <a href="index.html" class="brand-wrapper">
-        <img src="assets/images/logo-jisce.svg" alt="JIS College of Engineering" class="brand-logo-crest">
-        <div class="brand-text-group">
-          <div class="brand-acronym">ACMESGA <span>2K27</span></div>
-          <div class="brand-college-sub">JIS College of Engineering</div>
-          <div class="brand-tagline">3rd International Conference • April 23–24, 2027</div>
-        </div>
-      </a>
+    <!-- Primary Site Header (Two-Tier Academic Conference Layout) -->
+  <header class="site-header" role="banner">
+    <!-- Tier 1: Identity & Actions Bar -->
+    <div class="header-main-bar">
+      <div class="container header-main-container">
+        <a href="index.html" class="brand-lockup" aria-label="ACMESGA 2K27 Homepage">
+          <img src="assets/images/logo-jisce.svg" alt="JIS College of Engineering Crest" class="brand-crest">
+          <div class="brand-divider" aria-hidden="true"></div>
+          <div class="brand-info">
+            <div class="brand-title">ACMESGA <span class="edition-gold">2K27</span></div>
+            <div class="brand-subtitle">3rd International Conference • April 23–24, 2027</div>
+          </div>
+        </a>
 
-      <nav class="nav-menu">
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <div class="a11y-controls" role="group" aria-label="Accessibility display controls">
+            <button id="toggle-contrast" class="a11y-btn" title="Toggle High Contrast Mode" aria-pressed="false">Contrast</button>
+            <button id="font-decrease" class="a11y-btn" title="Decrease Font Size">A-</button>
+            <button id="font-reset" class="a11y-btn" title="Default Font Size">A</button>
+            <button id="font-increase" class="a11y-btn" title="Increase Font Size">A+</button>
+          </div>
+          <a href="submission-registration.html" class="btn btn-primary btn-sm cta-submit">
+            <span>Submit via CMT</span> &rarr;
+          </a>
+          <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Dedicated Navigation Bar -->
+    <nav class="header-nav-bar" role="navigation" aria-label="Main Navigation">
+      <div class="container">
+        <nav class="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="call-for-papers.html" class="nav-link active" aria-current="page">Call for Papers</a>
@@ -53,20 +77,8 @@
         <a href="downloads.html" class="nav-link">Downloads</a>
         <a href="archive.html" class="nav-link">Archive</a>
       </nav>
-
-      <div class="nav-actions">
-        <div class="a11y-controls">
-          <button id="toggle-contrast" class="a11y-btn">Contrast</button>
-          <button id="font-decrease" class="a11y-btn">A-</button>
-          <button id="font-reset" class="a11y-btn">A</button>
-          <button id="font-increase" class="a11y-btn">A+</button>
-        </div>
-        <a href="submission-registration.html" class="btn btn-primary btn-sm">Submit via CMT</a>
-        <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open Navigation Menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
       </div>
-    </div>
+    </nav>
   </header>
 
   <!-- Mobile Drawer -->
