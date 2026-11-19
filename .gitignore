@@ -1,0 +1,10 @@
+.DS_Store
+build/
+build_fullstack/
+*.zip
+database/*.sqlite
+database/*.sqlite-journal
+uploads/manuscripts/*
+!uploads/manuscripts/index.html
+uploads/receipts/*
+!uploads/receipts/index.html
