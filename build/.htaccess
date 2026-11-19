@@ -1,0 +1,38 @@
+# ACMESGA 2K27 Apache Configuration
+# JIS College of Engineering Server Directives
+
+RewriteEngine On
+RewriteBase /ACMESGA/
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Gzip Compression for Fast Page Delivery
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+# Legacy URL 301 Permanent Redirects
+# Map old pages to new 2027 deep links
+RewriteRule ^index\.php$ index.html [R=301,L]
+RewriteRule ^about\.php$ about.html [R=301,L]
+RewriteRule ^cfp\.php$ call-for-papers.html [R=301,L]
+RewriteRule ^dates\.php$ dates.html [R=301,L]
+RewriteRule ^registration\.php$ submission-registration.html [R=301,L]
+RewriteRule ^committee\.php$ committee.html [R=301,L]
+RewriteRule ^contact\.php$ venue-contact.html [R=301,L]
+RewriteRule ^brochure\.pdf$ assets/downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf [R=301,L]

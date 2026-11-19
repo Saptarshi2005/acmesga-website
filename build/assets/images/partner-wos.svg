@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50" width="180" height="50">
+  <rect width="180" height="50" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="16" y="28" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14.5" fill="#0b2545">WEB OF SCIENCE</text>
+  <text x="16" y="41" font-family="sans-serif" font-size="9" fill="#64748b" font-weight="600">Clarivate Analytics</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <linearGradient id="acmeBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0b2545"/>
+    </linearGradient>
+    <linearGradient id="acmeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Modern Hexagon Tech Icon -->
+  <g transform="translate(10, 8)">
+    <polygon points="32,2 62,18 62,50 32,66 2,50 2,18" fill="url(#acmeBlue)" stroke="#d97706" stroke-width="2"/>
+    <!-- Wave / Signal -->
+    <path d="M12 34 Q20 22 26 34 T40 34 T52 34" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Medical Pulse Peak & Power Bolt -->
+    <path d="M22 34 L28 34 L32 18 L36 48 L40 34 L46 34" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Acronym Text -->
+  <text x="86" y="38" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="900" font-size="28" fill="#0b2545" letter-spacing="-1">ACMESGA</text>
+  <text x="228" y="38" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="900" font-size="28" fill="#d97706">2K27</text>
+  <text x="86" y="56" font-family="Inter, sans-serif" font-weight="600" font-size="9.5" fill="#475569" letter-spacing="0.5">COMMUNICATION • MEDICAL • SMART GRID</text>
+</svg>

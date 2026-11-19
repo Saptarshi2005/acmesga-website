@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" width="340" height="90">
+  <defs>
+    <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="100%" stop-color="#133e87"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield Background -->
+  <g transform="translate(10, 8)">
+    <path d="M35 5 L65 5 Q70 5 70 10 L70 42 C70 65 35 75 35 75 C35 75 0 65 0 42 L0 10 Q0 5 5 5 Z" fill="url(#crestGrad)" stroke="#d97706" stroke-width="2.5"/>
+    <!-- Torch / Flame Symbol -->
+    <path d="M35 16 C38 23 44 28 41 36 C39 42 32 44 32 49 C32 50 35 51 35 51 C32 48 30 45 30 41 C30 35 37 31 35 16 Z" fill="url(#goldGrad)"/>
+    <!-- Book / Foundation Lines -->
+    <path d="M18 56 Q35 50 52 56 L52 60 Q35 54 18 60 Z" fill="#ffffff"/>
+    <circle cx="35" cy="40" r="3" fill="#ffffff"/>
+  </g>
+  <!-- Typography Group -->
+  <text x="95" y="32" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="900" font-size="22" fill="#0b2545" letter-spacing="-0.5">JIS COLLEGE</text>
+  <text x="95" y="49" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="700" font-size="14" fill="#d97706" letter-spacing="1.5">OF ENGINEERING</text>
+  <text x="95" y="66" font-family="Inter, sans-serif" font-weight="600" font-size="10.5" fill="#475569" letter-spacing="0.3">AN AUTONOMOUS INSTITUTION • NAAC 'A'</text>
+</svg>

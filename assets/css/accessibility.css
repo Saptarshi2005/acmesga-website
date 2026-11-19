@@ -1,0 +1,185 @@
+/* ==========================================================================
+   ACMESGA 2K27 - Accessibility Stylesheet
+   Full compliance with WCAG 2.1 AA/AAA guidelines
+   ========================================================================== */
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--primary-900);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  z-index: 99999;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--accent-gold-400);
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: none;
+}
+
+/* Screen Reader Only Utility */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Focus Visible Management */
+*:focus-visible {
+  outline: 3px solid var(--primary-600) !important;
+  outline-offset: 3px !important;
+  border-radius: var(--radius-sm);
+}
+
+.hero-section *:focus-visible,
+.site-footer *:focus-visible,
+.inst-topbar *:focus-visible {
+  outline: 3px solid var(--accent-gold-400) !important;
+  outline-offset: 3px !important;
+}
+
+/* Font Size Scaling Options */
+body.font-lg {
+  font-size: 1.125rem;
+}
+
+body.font-lg h1 { font-size: clamp(2.25rem, 4vw + 1rem, 3.5rem); }
+body.font-lg h2 { font-size: clamp(1.8rem, 2.5vw + 0.8rem, 2.6rem); }
+body.font-lg h3 { font-size: clamp(1.4rem, 1.8vw + 0.5rem, 1.75rem); }
+body.font-lg .nav-link { font-size: 1.05rem; }
+body.font-lg .btn { font-size: 1.05rem; padding: 0.8rem 1.6rem; }
+
+body.font-xl {
+  font-size: 1.25rem;
+}
+
+body.font-xl h1 { font-size: clamp(2.5rem, 4.5vw + 1rem, 3.8rem); }
+body.font-xl h2 { font-size: clamp(2rem, 3vw + 0.8rem, 2.85rem); }
+body.font-xl h3 { font-size: clamp(1.55rem, 2vw + 0.5rem, 1.95rem); }
+body.font-xl .nav-link { font-size: 1.15rem; }
+
+/* High Contrast Mode */
+body.high-contrast {
+  --surface-bg: #ffffff;
+  --surface-card: #ffffff;
+  --surface-alt: #f0f0f0;
+  --surface-border: #000000;
+  --surface-border-strong: #000000;
+  --text-main: #000000;
+  --text-muted: #111111;
+  --text-subtle: #222222;
+  --primary-900: #000000;
+  --primary-800: #000000;
+  --primary-700: #002244;
+  --primary-600: #003366;
+  --accent-gold-600: #884400;
+  --tech-emerald-600: #005522;
+}
+
+body.high-contrast .card,
+body.high-contrast .track-card,
+body.high-contrast .timeline-card,
+body.high-contrast .download-card,
+body.high-contrast .session-card,
+body.high-contrast .hero-card {
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+body.high-contrast .btn-primary {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+}
+
+body.high-contrast .btn-outline {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+
+body.high-contrast .status-active,
+body.high-contrast .status-confirmed,
+body.high-contrast .status-upcoming {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .timeline-item.active .timeline-marker {
+    animation: none !important;
+  }
+}
+
+/* Accessible Minimum Touch Targets */
+button, 
+.btn, 
+.nav-link, 
+.a11y-btn, 
+.tab-btn, 
+.schedule-tab-btn,
+input[type="checkbox"], 
+input[type="radio"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Print Optimization */
+@media print {
+  .site-header,
+  .inst-topbar,
+  .a11y-controls,
+  .mobile-drawer,
+  .mobile-drawer-overlay,
+  .bulletin-bar,
+  .hero-actions,
+  .fee-calc-widget,
+  .site-footer {
+    display: none !important;
+  }
+  
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  
+  .card, .track-card, .timeline-card {
+    border: 1px solid #cccccc !important;
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+  
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-weight: normal;
+  }
+}

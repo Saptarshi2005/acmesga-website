@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50" width="180" height="50">
+  <rect width="180" height="50" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="14" y="14" width="9" height="9" fill="#f25022"/>
+  <rect x="25" y="14" width="9" height="9" fill="#7fba00"/>
+  <rect x="14" y="25" width="9" height="9" fill="#00a4ef"/>
+  <rect x="25" y="25" width="9" height="9" fill="#ffb900"/>
+  <text x="42" y="30" font-family="Segoe UI, sans-serif" font-weight="bold" font-size="14" fill="#24292f">Microsoft CMT</text>
+  <text x="42" y="42" font-family="sans-serif" font-size="8.5" fill="#64748b">Submission Portal</text>
+</svg>
