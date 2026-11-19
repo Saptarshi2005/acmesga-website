@@ -35,18 +35,21 @@ define('SQLITE_PATH', __DIR__ . '/../database/acmesga.sqlite');
 $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443);
 $protocol = $is_https ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$script_name = $_SERVER['SCRIPT_NAME'] ?? '';
-$dir_path = dirname($script_name);
 
-// Normalize base path
-if (basename($dir_path) === 'admin' || basename($dir_path) === 'api') {
-    $base_dir = dirname($dir_path);
+if (php_sapi_name() === 'cli') {
+    $base_dir = '/ACMESGA';
 } else {
-    $base_dir = $dir_path;
+    $script_name = $_SERVER['SCRIPT_NAME'] ?? '';
+    $dir_path = dirname($script_name);
+    if (basename($dir_path) === 'admin' || basename($dir_path) === 'api') {
+        $base_dir = dirname($dir_path);
+    } else {
+        $base_dir = $dir_path;
+    }
 }
 $base_dir = rtrim($base_dir, '/\\');
 define('BASE_PATH', $base_dir);
-define('BASE_URL', $protocol . $host . $base_dir . '/');
+define('BASE_URL', $protocol . $host . ($base_dir ? $base_dir : '') . '/');
 
 // Helper Functions
 function base_url($path = '') {
