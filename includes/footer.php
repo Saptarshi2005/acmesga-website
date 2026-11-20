@@ -4,8 +4,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-            <img src="<?php echo asset_url('images/logo-jisce.svg'); ?>" alt="JIS College of Engineering" style="height: 45px; filter: brightness(0) invert(1);">
+          <div style="background: rgba(255, 255, 255, 0.95); display: inline-block; padding: 6px 14px; border-radius: 6px; margin-bottom: 1.25rem;">
+            <img src="<?php echo asset_url('images/logo-jisce.png'); ?>" alt="JIS College of Engineering" style="height: 42px; width: auto; display: block;">
           </div>
           <p style="font-size: 0.88rem; line-height: 1.6; color: #94a3b8;">
             <strong><?php echo CONF_SHORT_NAME; ?></strong> — <?php echo CONF_NAME; ?>. Organized by <?php echo CONF_INSTITUTION; ?>, Kalyani, West Bengal.

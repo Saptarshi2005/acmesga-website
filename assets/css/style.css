@@ -270,9 +270,9 @@ p:last-child {
 }
 
 .brand-crest {
-  height: 50px;
+  height: 48px;
   width: auto;
-  max-width: 250px;
+  max-width: 320px;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
@@ -1093,8 +1093,8 @@ p:last-child {
     display: none !important;
   }
   .brand-crest {
-    height: 38px;
-    max-width: 170px;
+    height: 36px;
+    max-width: 220px;
   }
   .brand-title {
     font-size: 1.15rem;

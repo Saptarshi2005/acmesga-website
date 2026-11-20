@@ -55,7 +55,7 @@ print("  ✓ Created secure uploads/ directories with index guards")
 for root, _, files in os.walk(WORKSPACE_DIR):
     if root == WORKSPACE_DIR:
         for f in files:
-            if f.endswith(".php") or f.endswith(".html") or f == ".htaccess":
+            if f.endswith(".php") or f.endswith(".html") or f.endswith(".md") or f.endswith(".ico") or f == ".htaccess":
                 shutil.copy(os.path.join(WORKSPACE_DIR, f), os.path.join(BUILD_DIR, f))
                 print(f"  ✓ Included root file: {f}")
 

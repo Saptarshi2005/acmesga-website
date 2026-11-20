@@ -19,6 +19,8 @@ if (!isset($page_title)) {
   <link rel="stylesheet" href="<?php echo asset_url('css/style.css'); ?>">
   <link rel="stylesheet" href="<?php echo asset_url('css/components.css'); ?>">
   <link rel="stylesheet" href="<?php echo asset_url('css/accessibility.css'); ?>">
+  <link rel="icon" type="image/png" href="<?php echo asset_url('images/favicon.png'); ?>">
+  <link rel="shortcut icon" href="<?php echo base_url('favicon.ico'); ?>">
   <script src="<?php echo asset_url('js/base-path.js'); ?>"></script>
 </head>
 <body>
@@ -50,7 +52,7 @@ if (!isset($page_title)) {
     <div class="header-main-bar">
       <div class="container header-main-container">
         <a href="<?php echo base_url('index.php'); ?>" class="brand-lockup" aria-label="ACMESGA 2K27 Homepage">
-          <img src="<?php echo asset_url('images/logo-jisce.svg'); ?>" alt="JIS College of Engineering Crest" class="brand-crest">
+          <img src="<?php echo asset_url('images/logo-jisce.png'); ?>" alt="JIS College of Engineering" class="brand-crest">
           <div class="brand-divider" aria-hidden="true"></div>
           <div class="brand-info">
             <div class="brand-title">ACMESGA <span class="edition-gold">2K27</span></div>

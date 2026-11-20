@@ -40,22 +40,25 @@ draw.rectangle([(0, 36), (d_w, 104)], fill="#ffffff")
 draw.line([(0, 104), (d_w, 104)], fill="#e2e8f0", width=1)
 
 # Brand Lockup (Left)
-draw.rounded_rectangle([(40, 46), (82, 94)], radius=6, fill="#0b2545")
-draw.polygon([(61, 52), (73, 76), (49, 76)], fill="#d97706")
-f_crest_text = get_font(13, bold=True)
-draw.text((92, 50), "JIS COLLEGE OF ENGINEERING", fill="#0b2545", font=f_crest_text)
-f_crest_sub = get_font(9, bold=False)
-draw.text((92, 70), "AN AUTONOMOUS INSTITUTION • NAAC 'A'", fill="#64748b", font=f_crest_sub)
+if os.path.exists("assets/images/logo-jisce.png"):
+    logo = Image.open("assets/images/logo-jisce.png").convert("RGBA")
+    l_w = int(logo.width * (46 / logo.height))
+    logo = logo.resize((l_w, 46), Image.Resampling.LANCZOS)
+    d_img.paste(logo, (40, 48), logo)
+    div_x = 40 + l_w + 18
+else:
+    div_x = 310
 
 # Hairline Divider
-draw.line([(310, 50), (310, 90)], fill="#cbd5e1", width=2)
+draw.line([(div_x, 50), (div_x, 90)], fill="#cbd5e1", width=2)
 
 # Conference Title
 f_brand = get_font(22, bold=True)
-draw.text((328, 48), "ACMESGA", fill="#0b2545", font=f_brand)
-draw.text((448, 48), "2K27", fill="#d97706", font=f_brand)
+title_x = div_x + 16
+draw.text((title_x, 48), "ACMESGA", fill="#0b2545", font=f_brand)
+draw.text((title_x + 118, 48), "2K27", fill="#d97706", font=f_brand)
 f_sub = get_font(11, bold=False)
-draw.text((328, 74), "3rd International Conference • April 23–24, 2027", fill="#475569", font=f_sub)
+draw.text((title_x, 74), "3rd International Conference • April 23–24, 2027", fill="#475569", font=f_sub)
 
 # Tier 1 Actions (Right)
 # Accessibility buttons pill
@@ -175,11 +178,18 @@ m_draw.rectangle([(0, 28), (m_w, 88)], fill="#ffffff")
 m_draw.line([(0, 88), (m_w, 88)], fill="#e2e8f0", width=1)
 
 # Mobile Brand Lockup
-m_draw.rounded_rectangle([(15, 38), (47, 78)], radius=4, fill="#0b2545")
-m_draw.polygon([(31, 44), (41, 64), (21, 64)], fill="#d97706")
-m_draw.text((56, 42), "ACMESGA", fill="#0b2545", font=get_font(18, bold=True))
-m_draw.text((150, 42), "2K27", fill="#d97706", font=get_font(18, bold=True))
-m_draw.text((56, 64), "JIS College of Engineering", fill="#64748b", font=get_font(10, bold=False))
+if os.path.exists("assets/images/logo-jisce.png"):
+    m_logo = Image.open("assets/images/logo-jisce.png").convert("RGBA")
+    m_l_w = int(m_logo.width * (34 / m_logo.height))
+    m_logo = m_logo.resize((m_l_w, 34), Image.Resampling.LANCZOS)
+    m_img.paste(m_logo, (15, 42), m_logo)
+    m_title_x = 15 + m_l_w + 10
+else:
+    m_title_x = 56
+
+m_draw.text((m_title_x, 42), "ACMESGA", fill="#0b2545", font=get_font(16, bold=True))
+m_draw.text((m_title_x + 88, 42), "2K27", fill="#d97706", font=get_font(16, bold=True))
+m_draw.text((m_title_x, 62), "3rd Int. Conference", fill="#64748b", font=get_font(10, bold=False))
 
 # Hamburger Button (Right)
 m_draw.rounded_rectangle([(m_w - 52, 38), (m_w - 12, 78)], radius=6, fill="#f1f5f9", outline="#cbd5e1")

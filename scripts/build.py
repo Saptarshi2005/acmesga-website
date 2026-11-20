@@ -158,16 +158,22 @@ with open(os.path.join(DIST_DIR, "nginx.conf"), "w") as f:
 
 # Step 4: Packaging Deployment Zip Archive
 print("\n[4/4] Creating deployment zip archive for JISCE Web Team...")
+shutil.copy(os.path.join(WORKSPACE_DIR, "DEPLOYMENT.md"), os.path.join(DIST_DIR, "DEPLOYMENT.md"))
+if os.path.exists(os.path.join(WORKSPACE_DIR, "favicon.ico")):
+    shutil.copy(os.path.join(WORKSPACE_DIR, "favicon.ico"), os.path.join(DIST_DIR, "favicon.ico"))
+
 zip_filename = os.path.join(WORKSPACE_DIR, "ACMESGA_2027_Website_Production_Build.zip")
+hosting_zip = os.path.join(WORKSPACE_DIR, "ACMESGA_2027_Hosting_Package.zip")
 
-with zipfile.ZipFile(zip_filename, 'w', zipfile.ZIP_DEFLATED) as z:
-    for root, dirs, files in os.walk(DIST_DIR):
-        for file in files:
-            file_path = os.path.join(root, file)
-            arcname = os.path.relpath(file_path, DIST_DIR)
-            z.write(file_path, os.path.join("ACMESGA", arcname))
+for out_zip in [zip_filename, hosting_zip]:
+    with zipfile.ZipFile(out_zip, 'w', zipfile.ZIP_DEFLATED) as z:
+        for root, dirs, files in os.walk(DIST_DIR):
+            for file in files:
+                file_path = os.path.join(root, file)
+                arcname = os.path.relpath(file_path, DIST_DIR)
+                z.write(file_path, os.path.join("ACMESGA", arcname))
+    print(f"  [SUCCESS] Deployment package created: {os.path.basename(out_zip)} ({os.path.getsize(out_zip) // 1024} KB)")
 
-print(f"  [SUCCESS] Deployment package created: {os.path.basename(zip_filename)} ({os.path.getsize(zip_filename) // 1024} KB)")
 print("\nBuild completed successfully!")
 """
 """

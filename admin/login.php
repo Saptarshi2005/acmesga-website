@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body style="background: var(--surface-bg); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem;">
   <div class="card" style="max-width: 440px; width: 100%; border-top: 4px solid var(--primary-800); box-shadow: var(--shadow-xl); padding: 2.5rem;">
     <div style="text-align: center; margin-bottom: 2rem;">
-      <img src="<?php echo asset_url('images/logo-jisce.svg'); ?>" alt="JIS College of Engineering" style="height: 52px; margin: 0 auto 1rem auto;">
+      <img src="<?php echo asset_url('images/logo-jisce.png'); ?>" alt="JIS College of Engineering" style="height: 48px; width: auto; margin: 0 auto 1rem auto; display: block;">
       <h1 style="font-size: 1.45rem; color: var(--primary-900); margin-bottom: 0.25rem;">Conference Admin Portal</h1>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">ACMESGA 2K27 Executive Secretariat</p>
     </div>
