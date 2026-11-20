@@ -38,7 +38,13 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
         <div>
-          <img src="<?php echo asset_url('images/campus-illustration.svg'); ?>" alt="JIS College of Engineering Campus" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--surface-border);">
+          <div style="position: relative;">
+            <img src="<?php echo asset_url('images/campus-photo.jpg'); ?>" alt="JIS College of Engineering Campus" style="width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--surface-border); display: block; object-fit: cover;">
+            <div style="position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(7, 25, 47, 0.85); backdrop-filter: blur(8px); color: #ffffff; padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
+              <span>🏫 JISCE Autonomous Campus</span>
+              <span style="color: var(--accent-gold-400);">NAAC 'A' Accredited</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
