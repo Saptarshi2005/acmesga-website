@@ -34,7 +34,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="speaker-banner">
             <span class="speaker-badge">Keynote I</span>
             <div class="speaker-avatar-wrap">
-              <img src="<?php echo asset_url('images/speakers/speaker-rehtanz.svg'); ?>" alt="Prof. Christian Rehtanz" style="width: 100%; height: 100%; border-radius: 50%;">
+              <img src="<?php echo asset_url('images/speakers/speaker-rehtanz.jpg'); ?>" alt="Prof. Christian Rehtanz" style="width: 100%; height: 100%; border-radius: 50%;">
             </div>
             <h3 class="speaker-name">Prof. Dr. Christian Rehtanz</h3>
             <div class="speaker-affiliation">TU Dortmund University, Germany</div>
@@ -53,7 +53,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="speaker-banner" style="background: linear-gradient(135deg, #064e3b 0%, #047857 100%);">
             <span class="speaker-badge" style="background: #10b981;">Keynote II</span>
             <div class="speaker-avatar-wrap" style="border-color: #34d399;">
-              <img src="<?php echo asset_url('images/speakers/speaker-wang.svg'); ?>" alt="Prof. Wang Lipo" style="width: 100%; height: 100%; border-radius: 50%;">
+              <img src="<?php echo asset_url('images/speakers/speaker-wang.jpg'); ?>" alt="Prof. Wang Lipo" style="width: 100%; height: 100%; border-radius: 50%;">
             </div>
             <h3 class="speaker-name">Prof. Dr. Wang Lipo</h3>
             <div class="speaker-affiliation">NTU Singapore</div>
@@ -72,7 +72,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="speaker-banner" style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);">
             <span class="speaker-badge">Keynote III</span>
             <div class="speaker-avatar-wrap">
-              <img src="<?php echo asset_url('images/speakers/speaker-sadhu.svg'); ?>" alt="Prof. P. K. Sadhu" style="width: 100%; height: 100%; border-radius: 50%;">
+              <img src="<?php echo asset_url('images/speakers/speaker-sadhu.jpg'); ?>" alt="Prof. P. K. Sadhu" style="width: 100%; height: 100%; border-radius: 50%;">
             </div>
             <h3 class="speaker-name">Prof. (Dr.) P. K. Sadhu</h3>
             <div class="speaker-affiliation">IIT (ISM) Dhanbad, India</div>
@@ -91,7 +91,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="speaker-banner" style="background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);">
             <span class="speaker-badge" style="background: #38bdf8;">Industry Keynote</span>
             <div class="speaker-avatar-wrap" style="border-color: #38bdf8;">
-              <img src="<?php echo asset_url('images/speakers/speaker-nayak.svg'); ?>" alt="Dr. Debobrata Nayak" style="width: 100%; height: 100%; border-radius: 50%;">
+              <img src="<?php echo asset_url('images/speakers/speaker-nayak.jpg'); ?>" alt="Dr. Debobrata Nayak" style="width: 100%; height: 100%; border-radius: 50%;">
             </div>
             <h3 class="speaker-name">Dr. Debobrata Nayak</h3>
             <div class="speaker-affiliation">PwC India</div>

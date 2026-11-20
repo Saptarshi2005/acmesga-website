@@ -17,7 +17,7 @@ Copy and paste the appropriate snippet below into the central **JIS College of E
 * **Dates & Venue:**  
   April 23 – 24, 2027 | Kalyani Campus, West Bengal, India (Hybrid: In-Person & Virtual)
 * **Short Description:**  
-  Join global researchers and industry leaders for the 3rd edition of ACMESGA. Featuring five interdisciplinary tracks spanning AI & Machine Learning, 5G/6G Networks, Smart Grid Automation, and Medical Instrumentation. Accepted papers will be submitted to Scopus and Web of Science indexed proceedings channels (CRC Press / Taylor & Francis). Submissions close January 31, 2027.
+  Join global researchers and industry leaders for the 3rd edition of ACMESGA. Featuring five interdisciplinary tracks spanning AI & Machine Learning, 5G/6G Networks, Smart Grid Automation, and Medical Instrumentation. Accepted papers will be submitted to proceedings published by Atlantis Press, part of Springer Nature. Submissions close January 31, 2027.
 * **Button / Link Label:**  
   Explore ACMESGA 2K27 & Submit Paper
 * **Destination URL:**  

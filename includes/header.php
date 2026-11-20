@@ -12,7 +12,7 @@ if (!isset($page_title)) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo htmlspecialchars($page_title); ?></title>
   <meta name="description" content="ACMESGA 2K27: 3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation at JIS College of Engineering, Kalyani, West Bengal. April 23–24, 2027.">
-  <meta name="keywords" content="ACMESGA 2K27, ACMEmega 2K27, JIS College of Engineering, International Conference, Smart Grid, Medical Electronics, 5G, Scopus">
+  <meta name="keywords" content="ACMESGA 2K27, ACMEmega 2K27, JIS College of Engineering, International Conference, Smart Grid, Medical Electronics, 5G, Atlantis Press, Springer Nature">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">

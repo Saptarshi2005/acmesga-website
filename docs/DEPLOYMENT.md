@@ -26,7 +26,8 @@ Key Improvements:
 1. Official Institutional Branding: Integration of the verified JIS College of Engineering logo (from jiscollege.ac.in), crest, and official colors (Navy #001E54 and Emblem Amber #D97706).
 2. Two-Tier Academic Navigation: A dedicated branding bar and separate full-width navigation bar that eliminates header crowding on laptops, tablets, and phones.
 3. Dual-Mode Deployment: Can be hosted as a lightweight portable static site (HTML/CSS/JS) or as a full-stack PHP application with MySQL/SQLite database for author manuscript submissions, delegate registration receipts, and an executive administration desk.
-4. Comprehensive Research Tracks & Downloads: Interactive milestone timeline, 5 technical tracks, and verified downloadable assets (Call for Papers PDF, Word & LaTeX paper templates, and IEEE/CRC-compliant copyright transfer form).
+4. Comprehensive Research Tracks & Downloads: Interactive milestone timeline, 5 technical tracks, and verified downloadable assets (Call for Papers PDF, Word & LaTeX paper templates, and academic copyright transfer form).
+5. Committee Portraits & Publication Channel: High-resolution portraits for conference leadership, conveners, and advisory board; official integration of **Atlantis Press, part of Springer Nature** with official vector lockup.
 
 Please review the attached package and authorize public domain activation according to your deployment schedule.
 
@@ -128,4 +129,4 @@ Before public launch, the college authorities should review and confirm:
 1. **CMT / EasyChair Submission Link:** Once the Microsoft CMT or EasyChair portal URL is activated for the 2027 edition, update the submission button link.
 2. **Bank Account Details:** Confirm the beneficiary account number, IFSC, and UPI ID for Indian delegates (currently assigned to JIS College of Engineering, PNB Kalyani).
 3. **Keynote Speaker Final Availability:** Confirm the travel itinerary and dates for the 4 international keynote speakers.
-4. **Conference Proceedings Indexing MoU:** Finalize the publisher contract (CRC Press / Taylor & Francis) before advertising the official ISBN number.
+4. **Conference Proceedings Agreement:** Finalize the publisher contract with **Atlantis Press, part of Springer Nature** before advertising the final proceedings series/volume code. Note: the legacy conference brochure files should be re-distributed once formal contract signing is completed.

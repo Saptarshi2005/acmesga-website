@@ -65,7 +65,7 @@ ACMESGA_Website/
 │   │   ├── logo-jisce.svg       # JIS College of Engineering Crest
 │   │   ├── logo-acmesga.svg     # ACMESGA 2K27 Modern Monogram
 │   │   ├── campus-illustration.svg # JISCE Kalyani Architectural Campus
-│   │   ├── partner-*.svg        # CRC Press, Scopus, WoS, CMT Badges
+│   │   ├── partner-*.svg        # Atlantis Press (Springer Nature), CMT Badges
 │   │   └── screenshots/         # Desktop & Mobile High-Resolution Previews
 │   └── downloads/               # Authentic PDF, DOCX, and ZIP Templates
 ├── build/                       # Standalone Production Build

@@ -47,10 +47,10 @@ const CONFERENCE_DATA = {
     {
       id: "ann-02",
       date: "November 01, 2026",
-      title: "CRC Press / Taylor & Francis Proceedings & Scopus Indexing",
+      title: "Proceedings Publication with Atlantis Press",
       badge: "Official",
       type: "info",
-      content: "Accepted and registered papers presented at ACMESGA 2K27 will be submitted for publication in book series / proceedings channels indexed by Scopus and Web of Science (Subject to final publisher formal review)."
+      content: "Accepted and registered papers presented at ACMESGA 2K27 will be submitted for publication in conference proceedings published by Atlantis Press, part of Springer Nature (subject to final written formal agreement and editorial approval)."
     },
     {
       id: "ann-03",
@@ -431,7 +431,7 @@ const CONFERENCE_DATA = {
       dates: "April 22 – 23, 2026",
       theme: "Intelligent Systems, Medical Telemetry, and Smart Grid Infrastructures",
       stats: { papersSubmitted: "248", papersAccepted: "76", acceptanceRate: "30.6%", countries: "14" },
-      proceedings: "CRC Press (Taylor & Francis Group) Indexed Volume",
+      proceedings: "Historical Conference Proceedings Volume",
       highlights: "Attracted over 180 delegates across India and 14 foreign institutions. Featured 6 international keynote speakers and 12 parallel technical tracks.",
       status: "Archived Volume"
     },
@@ -441,7 +441,7 @@ const CONFERENCE_DATA = {
       dates: "April 19 – 20, 2024",
       theme: "Frontiers of Communication, Medical Devices and Grid Automation",
       stats: { papersSubmitted: "192", papersAccepted: "62", acceptanceRate: "32.2%", countries: "9" },
-      proceedings: "Scopus & WoS Indexed Proceedings",
+      proceedings: "Historical Conference Proceedings Volume",
       highlights: "Inaugural edition establishing the joint tri-departmental partnership (EE, ECE, BME) under JIS College of Engineering leadership.",
       status: "Archived Volume"
     }

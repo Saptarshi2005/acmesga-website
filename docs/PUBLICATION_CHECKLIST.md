@@ -35,7 +35,8 @@ In compliance with institutional governance guidelines, the synthetic/AI-generat
 | **Official JIS Group Crest** | `assets/images/logo-jis-group.png` | Verified from institutional portal `https://www.jiscollege.ac.in/ACMESGA/images/logos/jis-logo.png` | 223×234 px, 32-bit RGBA, transparent background |
 | **Institutional Horizontal Lockup** | `assets/images/logo-jisce.svg` | Rebuilt vector lockup integrating authentic seal, official serif lettering ("JIS COLLEGE OF ENGINEERING"), Autonomous status, NAAC 'A', and MAKAUT affiliation | Vector SVG (340×90 viewBox), transparent background, responsive across light and dark backgrounds |
 | **Authentic Campus Photography** | `assets/images/campus-official.jpg` | Verified official photograph of JISCE Kalyani Academic Block A from `PROSPECTUS 2025-2026.pdf` | 1388×1042 px, 300 DPI, authentic campus grounds with "I LOVE JISCE" sculpture |
-| **Publisher Badges** | `assets/images/partner-crc.png`, `partner-scopus.jpg`, `partner-wos.png` | Verified partner identity assets from live conference portal | Scaled for crisp 300 DPI print rendering |
+| **Publisher Badges** | `assets/images/partner-atlantis.svg`, `partner-atlantis.png` | Official publisher vector lockup for **Atlantis Press, part of Springer Nature** | High-resolution scalable vector + 300 DPI asset |
+| **Committee Portraits** | `assets/images/committee/*.jpg` | Verified authentic faculty portraits from JISCE, JIS Group, Bologna, Aalborg, Strathclyde, NTU, STFC, VIT, IITs; standardized 320×320 | Standardized circular format across all cards |
 
 ---
 
@@ -43,11 +44,11 @@ In compliance with institutional governance guidelines, the synthetic/AI-generat
 
 | Item / Parameter | Redesigned Website / Brochure | Legacy Live Site (`ACMESGA 2k26`) | Approved Resolution for 2027 Edition |
 | :--- | :--- | :--- | :--- |
-| **Conference Acronym** | **ACMESGA 2027** / **ACMESGA 2K27** | `ACMESGA 2k26` | Preserved authentic `ACMESGA` acronym for indexing integrity in Scopus/WoS. The working nickname `ACMEmega 2027` is cross-referenced as an indexed keyword. |
+| **Conference Acronym** | **ACMESGA 2027** / **ACMESGA 2K27** | `ACMESGA 2k26` | Preserved authentic `ACMESGA` acronym for indexing integrity. The working nickname `ACMEmega 2027` is cross-referenced as an indexed keyword. |
 | **Conference Dates** | **April 23 – 24, 2027** | April 22 – 23, 2026 | Confirmed 2027 dates approved by Conference Secretariat. |
 | **Logo Authenticity** | Original official JISCE crest & seal | Low-res PNGs & broken images | Replaced AI-generated placeholder with high-res authentic college seal and JIS Group emblem. |
 | **Paper Submission URL** | `https://cmt3.research.microsoft.com/` (Track: `ACMESGA2027`) | Broken / stale CMT URL | Direct portal URL active; deep chair URL awaiting Dr. Shrivastav's annual CMT activation. |
-| **Publisher / Indexing** | CRC Press / Taylor & Francis (Scopus & WoS) | Emerging Technologies Book 2026 | Labeled `[Subject to formal MoU renewal / To be confirmed]` in review copy until contract execution. |
+| **Publisher / Indexing** | Atlantis Press, part of Springer Nature | CRC Press / Taylor & Francis | Transitioned publisher channel to **Atlantis Press, part of Springer Nature**. Removed CRC/Scopus/WoS claims. |
 | **Online Payment Gateway** | PNB NEFT/RTGS wire details displayed | Static table without gateway | Wire transfer confirmed; online gateway labeled `[Under annual portal security audit]`. |
 | **Venue Directions** | Kalyani Campus, Block A, Phase III | Basic address | Added detailed road (NH-12), rail (Sealdah line), and air (CCU Kolkata) logistics. |
 
@@ -61,9 +62,9 @@ The following items are clearly identified with provisional wording (`[To be con
 * **Current Status:** Routes to `https://cmt3.research.microsoft.com/` with track code `ACMESGA2027`.
 * **Action Required:** Convener Dr. Alok Kumar Shrivastav must execute the Microsoft CMT annual academic chair confirmation to generate the direct deep link (`https://cmt3.research.microsoft.com/ACMESGA2027/`).
 
-### 4.2 Formal Publisher Agreement (CRC Press / Taylor & Francis)
-* **Current Status:** Marked as *"Submitted for publication in proceedings volume targeted with CRC Press / Taylor & Francis Group (Subject to formal MoU renewal)"*.
-* **Action Required:** Execution of the 2027 volume Memorandum of Understanding (MoU) with the publisher's editorial office.
+### 4.2 Formal Publisher Agreement (Atlantis Press, part of Springer Nature)
+* **Current Status:** Marked as *"Submitted for publication in conference proceedings published by Atlantis Press, part of Springer Nature (subject to final written formal agreement and editorial approval)"*.
+* **Action Required:** Formal execution of the 2027 proceedings agreement with Atlantis Press (Springer Nature). Note: any physical or digital copies of the earlier draft brochure containing legacy CRC Press / Scopus wording should be re-issued with the updated Atlantis Press wording prior to external distribution.
 
 ### 4.3 Online Payment Gateway Integration
 * **Current Status:** Displays verified Punjab National Bank account wire details accompanied by transparent notice: *"Online payment gateway integration is currently undergoing standard annual college portal security audit. Authors should preserve transaction UTR receipts."*

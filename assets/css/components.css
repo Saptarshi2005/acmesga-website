@@ -438,6 +438,31 @@
   box-shadow: var(--shadow-sm);
 }
 
+.member-photo-wrap {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1.15rem;
+  position: relative;
+}
+
+.member-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  display: block;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(11, 37, 69, 0.12);
+  background: var(--surface-alt);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.committee-member-card:hover .member-photo {
+  transform: scale(1.05);
+  border-color: var(--primary-400);
+  box-shadow: 0 6px 14px rgba(11, 37, 69, 0.18);
+}
+
 .member-name {
   font-size: 1.15rem;
   color: var(--primary-900);

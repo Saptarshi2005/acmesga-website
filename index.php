@@ -160,7 +160,7 @@ try {
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
               <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
                 <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
-                <span><strong>Publisher &amp; Indexing Channel:</strong> Accepted papers will be submitted to proceedings and book series indexed in Scopus and Web of Science.</span>
+                <span><strong>Publication Partner:</strong> Accepted and presented papers will be submitted to proceedings published by <strong>Atlantis Press, part of Springer Nature</strong>.</span>
               </li>
               <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
                 <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
@@ -332,20 +332,31 @@ try {
     </div>
   </section>
 
-  <!-- Publisher Strip -->
+  <!-- Publication Partner -->
   <section class="section section-alt" style="border-top: 1px solid var(--surface-border);">
     <div class="container" style="text-align: center;">
-      <span class="section-subtitle">Publisher &amp; Indexing Channels</span>
-      <h2>Indexing Channels &amp; Publication Partnerships</h2>
+      <span class="section-subtitle">Publication Partner</span>
+      <h2>Proceedings Publication — Atlantis Press</h2>
       <p class="section-lead" style="margin-bottom: 2rem;">
-        Submitted papers undergo rigorous double-blind peer reviews. Accepted and presented papers are targeted for publication in Scopus / Web of Science indexed proceedings.
+        In accordance with our commitment to rigorous academic review, all accepted and presented papers will be submitted for publication in conference proceedings with <strong>Atlantis Press, part of Springer Nature</strong>.
       </p>
 
-      <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;">
-        <img src="<?php echo asset_url('images/partner-crc.svg'); ?>" alt="CRC Press Taylor and Francis" style="height: 55px;">
-        <img src="<?php echo asset_url('images/partner-scopus.svg'); ?>" alt="Scopus Indexed" style="height: 48px;">
-        <img src="<?php echo asset_url('images/partner-wos.svg'); ?>" alt="Web of Science Clarivate" style="height: 48px;">
-        <img src="<?php echo asset_url('images/partner-cmt.svg'); ?>" alt="Microsoft CMT Review Portal" style="height: 48px;">
+      <div style="display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.25rem;">
+        <div style="background: #ffffff; padding: 14px 28px; border-radius: var(--radius-md); border: 1px solid var(--surface-border); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center;">
+          <img src="<?php echo asset_url('images/partner-atlantis.svg'); ?>" alt="Atlantis Press, part of Springer Nature" style="height: 56px; width: auto; display: block;">
+        </div>
+        <div style="background: #ffffff; padding: 14px 28px; border-radius: var(--radius-md); border: 1px solid var(--surface-border); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center;">
+          <img src="<?php echo asset_url('images/partner-cmt.svg'); ?>" alt="Microsoft CMT Review Portal" style="height: 48px; width: auto; display: block;">
+        </div>
+      </div>
+
+      <div class="callout-box callout-info" style="max-width: 820px; margin: 0 auto; text-align: left;">
+        <div class="callout-title">
+          <span>ℹ</span> Official Publication Partner Notice
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
+          All papers accepted and presented at ACMESGA 2K27 will be submitted for inclusion in conference proceedings published by <strong>Atlantis Press, part of Springer Nature</strong>. Proceedings publication is subject to final contract formalization with the organizers and compliance with editorial standards.
+        </p>
       </div>
     </div>
   </section>

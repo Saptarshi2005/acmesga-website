@@ -155,7 +155,7 @@ function seed_database(PDO $pdo, $type = 'mysql') {
         VALUES (1, 'Call for Papers Active', 'Active', 'primary', 'Prospective authors are invited to submit manuscripts across all 5 tracks by January 31, 2027.', 1);
 
         INSERT OR IGNORE INTO announcements (id, title, badge, type, content, is_active)
-        VALUES (2, 'Publisher & Indexing Channel', 'Official', 'info', 'Accepted papers submitted to Scopus and Web of Science indexed proceedings (CRC Press / Taylor & Francis).', 1);
+        VALUES (2, 'Publication Partner', 'Official', 'info', 'Accepted papers submitted for publication in proceedings published by Atlantis Press, part of Springer Nature.', 1);
 
         INSERT OR IGNORE INTO announcements (id, title, badge, type, content, is_active)
         VALUES (3, 'Hybrid Presentations Supported', 'Confirmed', 'success', 'Both physical sessions in Kalyani and interactive online presentation modes are available for overseas authors.', 1);

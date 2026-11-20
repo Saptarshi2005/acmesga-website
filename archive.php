@@ -33,7 +33,7 @@ require_once __DIR__ . '/includes/header.php';
           </div>
           <div>
             <span class="badge-pill" style="background: var(--primary-50); color: var(--primary-700); border: 1px solid var(--primary-100); font-size: 0.9rem; padding: 0.4rem 0.8rem;">
-              Publisher: CRC Press (Taylor &amp; Francis)
+              Historical Proceedings Volume
             </span>
           </div>
         </div>
@@ -58,7 +58,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
         <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.65;">
-          The 2nd edition of ACMESGA was successfully held on April 22–23, 2026, at JIS College of Engineering, Kalyani. The conference hosted over 180 registered delegates, six distinguished international plenary addresses (including speakers from Germany, UK, and Singapore), and twelve parallel technical tracks. All accepted and presented papers were submitted for publication in book series and proceedings volumes indexed in Scopus and Web of Science.
+          The 2nd edition of ACMESGA was successfully held on April 22–23, 2026, at JIS College of Engineering, Kalyani. The conference hosted over 180 registered delegates, six distinguished international plenary addresses (including speakers from Germany, UK, and Singapore), and twelve parallel technical tracks. All accepted and presented papers were submitted for publication in conference proceedings volumes.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ require_once __DIR__ . '/includes/header.php';
           </div>
           <div>
             <span class="badge-pill" style="background: var(--accent-gold-50); color: var(--accent-gold-700); border: 1px solid var(--accent-gold-100); font-size: 0.9rem; padding: 0.4rem 0.8rem;">
-              Indexed in Scopus &amp; WoS
+              Historical Proceedings Volume
             </span>
           </div>
         </div>

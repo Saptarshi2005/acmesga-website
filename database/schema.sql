@@ -83,7 +83,7 @@ SELECT 'Call for Papers Active', 'Active', 'primary', 'Prospective authors are i
 WHERE NOT EXISTS (SELECT 1 FROM announcements WHERE id = 1);
 
 INSERT INTO announcements (title, badge, type, content, is_active)
-SELECT 'Publisher & Indexing Channel', 'Official', 'info', 'Accepted and presented papers will be submitted to proceedings and book series indexed in Scopus and Web of Science (CRC Press / Taylor & Francis).', 1
+SELECT 'Publication Partner', 'Official', 'info', 'Accepted and presented papers will be submitted for publication in conference proceedings published by Atlantis Press, part of Springer Nature.', 1
 WHERE NOT EXISTS (SELECT 1 FROM announcements WHERE id = 2);
 
 INSERT INTO announcements (title, badge, type, content, is_active)
