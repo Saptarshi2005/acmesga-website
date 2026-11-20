@@ -41,11 +41,10 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
         <div>
-          <div style="position: relative;">
-            <img src="<?php echo asset_url('images/campus-photo.jpg'); ?>" alt="JIS College of Engineering Kalyani Campus" style="width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--surface-border); display: block; object-fit: cover;">
-            <div style="position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(7, 25, 47, 0.85); backdrop-filter: blur(8px); color: #ffffff; padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
-              <span>📍 JIS College of Engineering, Kalyani</span>
-              <span style="color: var(--accent-gold-400);">Kalyani Campus</span>
+          <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 1.5px solid var(--primary-900);">
+            <img src="<?php echo asset_url('images/campus-official.jpg'); ?>" alt="JISCE Kalyani Campus — Premier Autonomous Technical Institution &amp; Conference Venue" style="width: 100%; height: auto; display: block; object-fit: cover;">
+            <div style="background: rgba(11, 37, 69, 0.95); color: #ffffff; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 700; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.15);">
+              JISCE Kalyani Campus — Premier Autonomous Technical Institution &amp; Conference Venue
             </div>
           </div>
         </div>
