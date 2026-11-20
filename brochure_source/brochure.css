@@ -1,0 +1,514 @@
+/* ACMESGA 2027 (ACMEmega 2027) - Master Brochure Stylesheet */
+/* Engineered for A4 Portrait Print (210mm x 297mm) and High-Fidelity Screen Preview */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Cinzel:wght@700&display=swap');
+
+:root {
+  --navy: #0B2545;
+  --royal: #1E40AF;
+  --gold: #D97706;
+  --gold-light: #FEF3C7;
+  --gold-dark: #92400E;
+  --emerald: #059669;
+  --emerald-light: #D1FAE5;
+  --cyan: #0284C7;
+  --cyan-light: #E0F2FE;
+  --rose: #DC2626;
+  --rose-light: #FEE2E2;
+  --purple: #7C3AED;
+  --purple-light: #EDE9FE;
+  --card-bg: #F8FAFC;
+  --card-border: #E2E8F0;
+  --text-dark: #0F172A;
+  --text-muted: #475569;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: #E2E8F0;
+  line-height: 1.4;
+  font-size: 9pt;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm 13mm;
+  background-color: var(--white);
+  margin: 10mm auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media print {
+  body {
+    background-color: transparent;
+  }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    width: 210mm;
+    height: 297mm;
+  }
+}
+
+/* Watermark Badge */
+.draft-watermark-bar {
+  background: var(--gold-light);
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  font-size: 7pt;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* Running Header */
+.running-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--navy);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.running-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 35mm;
+  height: 2px;
+  background: var(--gold);
+}
+.running-header .title {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.running-header .page-num {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Running Footer */
+.running-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--card-border);
+  padding-top: 5px;
+  text-align: center;
+  font-size: 7pt;
+  color: var(--text-muted);
+}
+
+/* Institutional Header Bar */
+.inst-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--card-border);
+  position: relative;
+}
+.inst-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: calc(50% - 20mm);
+  width: 40mm;
+  height: 2px;
+  background: var(--gold);
+}
+.inst-logo-crest {
+  height: 18mm;
+  width: auto;
+  object-fit: contain;
+}
+.inst-text {
+  text-align: center;
+  flex: 1;
+}
+.inst-group {
+  font-size: 7.5pt;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.inst-college {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5pt;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+.inst-college span {
+  font-size: 9pt;
+  color: var(--royal);
+  font-weight: 700;
+}
+.inst-accreditation {
+  font-size: 7.2pt;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 1px;
+}
+.inst-location {
+  font-size: 6.8pt;
+  color: #64748B;
+}
+
+/* Section Title Lockup */
+.page-title-box {
+  margin-bottom: 10px;
+}
+.page-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16pt;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -0.4px;
+}
+.page-subtitle {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 1px;
+}
+
+/* Cards & Grid Utilities */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  position: relative;
+}
+.card-white {
+  background: var(--white);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.pill-badge {
+  display: inline-block;
+  font-size: 6pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+.badge-blue { background: var(--royal); color: var(--white); }
+.badge-gold { background: var(--gold); color: var(--white); }
+.badge-emerald { background: var(--emerald); color: var(--white); }
+.badge-cyan { background: var(--cyan); color: var(--white); }
+.badge-rose { background: var(--rose); color: var(--white); }
+.badge-purple { background: var(--purple); color: var(--white); }
+.badge-navy { background: var(--navy); color: var(--white); }
+
+/* Cover Identity */
+.cover-conf-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+.cover-dept {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--navy);
+}
+.cover-acronym {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24pt;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin: 3px 0;
+}
+.cover-acronym .acme { color: var(--navy); }
+.cover-acronym .year { color: var(--gold); }
+.cover-title {
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.cover-reconcil {
+  font-size: 7pt;
+  color: #64748B;
+  margin-top: 2px;
+}
+.cover-theme {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-top: 3px;
+}
+
+/* Cover Hero Visual */
+.hero-photo-box {
+  position: relative;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  overflow: hidden;
+  height: 58mm;
+  margin-bottom: 10px;
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(11, 37, 69, 0.9);
+  color: var(--white);
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px;
+}
+
+/* Date & Venue Box */
+.date-venue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.dv-card {
+  background: var(--navy);
+  color: var(--white);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 4px solid var(--gold);
+}
+.dv-card.venue {
+  border-left-color: var(--cyan);
+}
+.dv-label {
+  font-size: 7pt;
+  font-weight: 800;
+  color: #FBBF24;
+  text-transform: uppercase;
+}
+.dv-card.venue .dv-label { color: #38BDF8; }
+.dv-val {
+  font-size: 13pt;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.dv-sub {
+  font-size: 7pt;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+/* Callout CTA Box */
+.cta-box {
+  background: #EFF6FF;
+  border: 1px solid #3B82F6;
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.cta-title {
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: var(--navy);
+}
+.cta-desc {
+  font-size: 7.2pt;
+  color: var(--text-dark);
+  margin-top: 2px;
+}
+.cta-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.cta-pill {
+  padding: 3px 9px;
+  font-size: 7pt;
+  font-weight: 700;
+  border-radius: 999px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* Partner Ribbon */
+.partner-ribbon {
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  text-align: center;
+  background: var(--white);
+}
+.partner-title {
+  font-size: 6.8pt;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.partner-logos {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 12px;
+}
+.partner-logo {
+  height: 28px;
+  max-width: 110px;
+  object-fit: contain;
+}
+
+/* Track Card Styling */
+.track-card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--royal);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 7px;
+}
+.track-card.t2 { border-left-color: var(--emerald); }
+.track-card.t3 { border-left-color: var(--gold); }
+.track-card.t4 { border-left-color: var(--rose); }
+.track-card.t5 { border-left-color: var(--purple); }
+
+.track-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.track-title {
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: var(--navy);
+}
+.track-topics {
+  font-size: 7pt;
+  line-height: 1.35;
+  color: var(--text-dark);
+}
+
+/* Table Styling */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.2pt;
+  margin-top: 4px;
+}
+.styled-table th {
+  background: #F1F5F9;
+  color: var(--navy);
+  font-weight: 800;
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--card-border);
+}
+.styled-table td {
+  padding: 4px 6px;
+  border-bottom: 0.5px solid var(--card-border);
+}
+.styled-table tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+/* QR Code Section */
+.qr-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+}
+.qr-box {
+  background: var(--white);
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-box img {
+  width: 75px;
+  height: 75px;
+}
+.qr-info {
+  flex: 1;
+}
+.qr-heading {
+  font-size: 11pt;
+  font-weight: 800;
+  color: var(--white);
+}
+.qr-url {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #38BDF8;
+  text-decoration: underline;
+  margin-bottom: 4px;
+}
+.qr-features {
+  font-size: 7pt;
+  color: #CBD5E1;
+  line-height: 1.35;
+}
