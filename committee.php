@@ -57,6 +57,18 @@ require_once __DIR__ . '/includes/header.php';
             </div>
           </div>
 
+          <!-- Programme Chair -->
+          <div class="committee-card-wrap" data-category="leadership">
+            <div class="committee-member-card" style="border-top: 4px solid var(--secondary-600);">
+              <div class="member-photo-wrap">
+            <img src="<?php echo asset_url('images/committee/bidyadhar_subudhi.jpg'); ?>" alt="Prof. (Dr.) Bidyadhar Subudhi" class="member-photo" width="96" height="96" loading="lazy">
+          </div>
+              <h3 class="member-name">Prof. (Dr.) Bidyadhar Subudhi</h3>
+              <div class="member-role">Programme Chair</div>
+              <p class="member-affiliation">Director, National Institute of Technology (NIT) Warangal<br><small style="color: var(--text-muted);">Fellow INAE, Fellow IET (UK)</small></p>
+            </div>
+          </div>
+
           <!-- Convener: Dr. Alok Kumar Shrivastav -->
           <div class="committee-card-wrap" data-category="conveners">
             <div class="committee-member-card" style="border-top: 4px solid var(--primary-600);">

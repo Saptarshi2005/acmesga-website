@@ -318,7 +318,7 @@ def render_page_1(canv, mode='review'):
     
     # 6. Dates & Venue Banner Blocks
     b_top = f_y - 8
-    b_h = 52
+    b_h = 62
     b_y = b_top - b_h
     half_w = (w - 72 - 12) / 2.0
     
@@ -326,29 +326,29 @@ def render_page_1(canv, mode='review'):
     draw_rounded_card(canv, 36, b_y, half_w, b_h, bg_color=COLOR_PRIMARY_NAVY, border_color=COLOR_ACCENT_GOLD, radius=6, stroke_width=1.5)
     d_hdr = Paragraph("<font color='#F59E0B'><b>CONFIRMED CONFERENCE DATES</b></font>", make_style('dh', size=7.5, leading=9.5, bold=True, align=1))
     d_hdr.wrapOn(canv, half_w - 20, 12)
-    d_hdr.drawOn(canv, 46, b_top - 16)
+    d_hdr.drawOn(canv, 46, b_top - 15)
     
-    d_main = Paragraph("<font color='#FFFFFF' size='14'><b>April 23 – 24, 2027</b></font>", make_style('dm', bold=True, align=1))
-    d_main.wrapOn(canv, half_w - 20, 18)
-    d_main.drawOn(canv, 46, b_top - 38)
+    d_main = Paragraph("<font color='#FFFFFF' size='13.5'><b>April 23 – 24, 2027</b></font>", make_style('dm', bold=True, align=1))
+    d_main.wrapOn(canv, half_w - 20, 16)
+    d_main.drawOn(canv, 46, b_top - 34)
     
-    d_sub = Paragraph("<font color='#94A3B8' size='7'>2 Full Days • Plenary Keynotes • Paper Sessions • Awards</font>", make_style('ds', align=1))
-    d_sub.wrapOn(canv, half_w - 20, 12)
-    d_sub.drawOn(canv, 46, b_y + 8)
+    d_sub = Paragraph("<font color='#94A3B8' size='6.8'>2 Full Days • Plenary Keynotes • Paper Sessions • Awards</font>", make_style('ds', align=1))
+    d_sub.wrapOn(canv, half_w - 20, 10)
+    d_sub.drawOn(canv, 46, b_top - 50)
     
     # Card Right: Venue
     draw_rounded_card(canv, 36 + half_w + 12, b_y, half_w, b_h, bg_color=COLOR_PRIMARY_NAVY, border_color=COLOR_CYAN, radius=6, stroke_width=1.5)
     v_hdr = Paragraph("<font color='#38BDF8'><b>CONFIRMED CONFERENCE VENUE</b></font>", make_style('vh', size=7.5, leading=9.5, bold=True, align=1))
     v_hdr.wrapOn(canv, half_w - 20, 12)
-    v_hdr.drawOn(canv, 36 + half_w + 22, b_top - 16)
+    v_hdr.drawOn(canv, 36 + half_w + 22, b_top - 15)
     
-    v_main = Paragraph("<font color='#FFFFFF' size='13'><b>JIS College of Engineering</b></font>", make_style('vm', bold=True, align=1))
-    v_main.wrapOn(canv, half_w - 20, 18)
-    v_main.drawOn(canv, 36 + half_w + 22, b_top - 38)
+    v_main = Paragraph("<font color='#FFFFFF' size='12.5'><b>JIS College of Engineering</b></font>", make_style('vm', bold=True, align=1))
+    v_main.wrapOn(canv, half_w - 20, 16)
+    v_main.drawOn(canv, 36 + half_w + 22, b_top - 34)
     
-    v_sub = Paragraph("<font color='#94A3B8' size='7'>Block A, Phase III, Kalyani, Nadia, West Bengal 741235</font>", make_style('vs', align=1))
-    v_sub.wrapOn(canv, half_w - 20, 12)
-    v_sub.drawOn(canv, 36 + half_w + 22, b_y + 8)
+    v_sub = Paragraph("<font color='#94A3B8' size='6.8'>Block A, Phase III, Kalyani, Nadia, West Bengal 741235</font>", make_style('vs', align=1))
+    v_sub.wrapOn(canv, half_w - 20, 10)
+    v_sub.drawOn(canv, 36 + half_w + 22, b_top - 50)
     
     # 7. Submission Callout Banner
     cta_top = b_y - 8
@@ -408,7 +408,7 @@ def render_page_2(canv, mode='review'):
     # Section 1: Objectives & JIS Profile (Two Columns)
     col_w = (w - 72 - 12) / 2.0
     sec_top = 804 - th - sth - 8
-    sec_h = 124
+    sec_h = 132
     sec_y = sec_top - sec_h
     
     # Left Card: Objectives
@@ -422,9 +422,9 @@ def render_page_2(canv, mode='review'):
     <br/>• <b>Innovate:</b> Translate theoretical AI and signal models into practical systems.
     <br/>• <b>Sustain:</b> Address challenges in renewable energy, microgrids, and healthcare.
     <br/>• <b>Disseminate:</b> Facilitate high-impact international proceedings dissemination."""
-    p_ac = Paragraph(about_conf_txt, make_style('ac_txt', size=7, leading=9.2, color=COLOR_TEXT_DARK))
+    p_ac = Paragraph(about_conf_txt, make_style('ac_txt', size=6.8, leading=8.9, color=COLOR_TEXT_DARK))
     _, ach = p_ac.wrapOn(canv, col_w - 18, 1000)
-    p_ac.drawOn(canv, 44, sec_top - 20 - ach)
+    p_ac.drawOn(canv, 44, sec_top - 18 - ach)
     
     # Right Card: Host Profile & Audience
     draw_rounded_card(canv, 36 + col_w + 12, sec_y, col_w, sec_h, bg_color=COLOR_CARD_BG, border_color=COLOR_SECONDARY_BLUE, radius=6)
@@ -437,9 +437,9 @@ def render_page_2(canv, mode='review'):
     <br/>• Postgraduate (M.Tech/MS) and Ph.D. Research Scholars
     <br/>• R&amp;D Professionals from Power, Telecom &amp; Healthcare Industries
     <br/>• Biomedical Practitioners and Embedded Systems Engineers"""
-    p_ah = Paragraph(about_host_txt, make_style('ah_txt', size=7, leading=9.2, color=COLOR_TEXT_DARK))
+    p_ah = Paragraph(about_host_txt, make_style('ah_txt', size=6.8, leading=8.9, color=COLOR_TEXT_DARK))
     _, ahh = p_ah.wrapOn(canv, col_w - 18, 1000)
-    p_ah.drawOn(canv, 36 + col_w + 20, sec_top - 20 - ahh)
+    p_ah.drawOn(canv, 36 + col_w + 20, sec_top - 18 - ahh)
     
     # Call for Papers Banner
     cfp_top = sec_y - 7
@@ -775,14 +775,14 @@ def render_page_4(canv, mode='review'):
     ]
     
     # 4 columns x 2 rows
-    col_w = (w - 72 - 32) / 4.0
+    col_w = 120.0
     row_h = 100
     
     for idx, (m_name, m_inst, m_country, m_img, m_col) in enumerate(int_members):
         col_idx = idx % 4
         row_idx = idx // 4
         
-        card_x = 44 + col_idx * (col_w + 8)
+        card_x = 46 + col_idx * 128
         card_y = sec1_y + sec1_h - 26 - (row_idx + 1) * (row_h + 6)
         
         draw_rounded_card(canv, card_x, card_y, col_w, row_h, bg_color=COLOR_CARD_BG, border_color=COLOR_CARD_BORDER, radius=5)
@@ -829,7 +829,7 @@ def render_page_4(canv, mode='review'):
         col_idx = idx % 4
         row_idx = idx // 4
         
-        card_x = 44 + col_idx * (col_w + 8)
+        card_x = 46 + col_idx * 128
         card_y = sec2_y + sec2_h - 26 - (row_idx + 1) * (row_h + 6)
         
         draw_rounded_card(canv, card_x, card_y, col_w, row_h, bg_color=COLOR_CARD_BG, border_color=COLOR_CARD_BORDER, radius=5)

@@ -2,7 +2,7 @@
 
 **Conference:** 3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation (ACMESGA 2027 / ACMEmega 2027)  
 **Host Institution:** JIS College of Engineering (Autonomous), Kalyani, West Bengal, India  
-**Document Format:** 4-Page A4 Portrait Brochure (210mm × 297mm)  
+**Document Format:** 6-Page A4 Portrait Brochure (210mm × 297mm)  
 **Purpose:** Executive presentation to the Principal of JIS College of Engineering for administrative approval, followed by print production and digital distribution.
 
 ---
@@ -11,19 +11,39 @@
 
 ```
 brochure_source/
-├── generate_brochures.py      # Master Python compiler generating all 3 PDF editions
+├── generate_brochures.py      # Master Python compiler generating all 3 PDF editions (6-Page Deluxe Edition)
 ├── brochure.html              # Editable HTML5 print template for browser preview & printing
 ├── brochure.css               # A4-calibrated print styling and design tokens
 ├── README.md                  # Editing manual, asset sources, and compilation guide
+├── renders/                   # High-resolution raster page proofs (PNG) for visual inspection
 └── assets/                    # Linked high-resolution verified branding and media assets
     ├── logo-jisce-seal.png    # Official JIS College of Engineering circular seal (transparent)
     ├── logo-jis-group.png     # Official JIS Group Educational Initiatives emblem
     ├── campus-official.jpg    # Authentic high-resolution photograph of JISCE Kalyani campus
-    ├── partner-crc.png        # CRC Press / Taylor & Francis Group logo
-    ├── partner-scopus.jpg     # Elsevier Scopus indexing logo
-    ├── partner-wos.png        # Clarivate Web of Science logo
-    └── qr-code.svg            # Verified vector QR code linking to conference portal
+    ├── partner-atlantis.png   # Official Atlantis Press (Part of Springer Nature) lockup (300 DPI)
+    ├── partner-atlantis.svg   # Official Atlantis Press (Part of Springer Nature) vector emblem
+    ├── qr-code.svg            # Verified vector QR code linking to conference portal
+    └── committee/             # High-resolution (300 DPI) verified portraits & neutral placeholders
+        ├── taranjit_singh.jpg # Sardar Taranjit Singh (Managing Director, JIS Group / Chancellor, JISU)
+        ├── partha_sarkar.jpg  # Prof. (Dr.) Partha Sarkar (Principal & General Chair, JISCE)
+        ├── bidyadhar_subudhi.jpg # Prof. (Dr.) Bidyadhar Subudhi (Director, NIT Warangal / Programme Chair)
+        ├── christian_rehtanz.jpg # Prof. (Dr.) Christian Rehtanz (TU Dortmund University, Germany)
+        ├── david_infield.jpg  # Prof. (Dr.) David Infield (University of Strathclyde, UK)
+        ├── gabriele_grandi.jpg # Prof. (Dr.) Gabriele Grandi (University of Bologna, Italy)
+        ├── stig_munk_nielsen.jpg # Prof. (Dr.) Stig Munk-Nielsen (Aalborg University, Denmark)
+        ├── wang_lipo.jpg      # Prof. (Dr.) Wang Lipo (Nanyang Technological University, Singapore)
+        ├── barbara_montanari.jpg # Prof. (Dr.) Barbara Montanari (STFC Daresbury Laboratory, UK)
+        ├── partha_sarathi_mallick.jpg # Prof. (Dr.) Partha S. Mallick (Pro-VC, VIT Vellore)
+        ├── pk_sadhu.jpg       # Prof. (Dr.) P. K. Sadhu (Senior Professor, IIT ISM Dhanbad)
+        ├── soumya_ranjan_mohanty.jpg # Prof. (Dr.) Soumya R. Mohanty (Professor, IIT BHU Varanasi)
+        ├── kailash_chandra_ray.jpg # Prof. (Dr.) Kailash C. Ray (Professor, IIT Patna)
+        ├── angsuman_sarkar.jpg # Prof. (Dr.) Angsuman Sarkar (Professor, KGEC Kalyani)
+        ├── debobrata_nayak.jpg # Dr. Debobrata Nayak (Director Cyber Security, PwC India)
+        ├── moumita_pal.jpg    # Dr. Moumita Pal (HoD ECE, JISCE / Co-Convener)
+        └── ...                # Neutral SVG/PNG placeholders for remaining advisory members
 ```
+
+> **Editorial Policy Note:** In accordance with institutional guidelines, all references, logos, badges, and indexing claims for CRC Press, Scopus, and Web of Science have been strictly removed. The official proceedings publisher is **Atlantis Press (Part of Springer Nature)**.
 
 ---
 
