@@ -39,7 +39,8 @@ brochure_source/
         ├── kailash_chandra_ray.jpg # Prof. (Dr.) Kailash C. Ray (Professor, IIT Patna)
         ├── angsuman_sarkar.jpg # Prof. (Dr.) Angsuman Sarkar (Professor, KGEC Kalyani)
         ├── debobrata_nayak.jpg # Dr. Debobrata Nayak (Director Cyber Security, PwC India)
-        ├── moumita_pal.jpg    # Dr. Moumita Pal (HoD ECE, JISCE / Co-Convener)
+        ├── moumita_pal.jpg    # Dr. Moumita Pal (HoD ECE, JISCE / Convener)
+        ├── alok_kumar_shrivastav.jpg # Dr. Alok Kumar Shrivastav (HoD EE, JISCE / Co-Convener)
         └── ...                # Neutral SVG/PNG placeholders for remaining advisory members
 ```
 

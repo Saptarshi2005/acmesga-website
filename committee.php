@@ -69,15 +69,27 @@ require_once __DIR__ . '/includes/header.php';
             </div>
           </div>
 
-          <!-- Convener: Dr. Alok Kumar Shrivastav -->
+          <!-- Convener: Dr. Moumita Pal -->
           <div class="committee-card-wrap" data-category="conveners">
             <div class="committee-member-card" style="border-top: 4px solid var(--primary-600);">
+              <div class="member-photo-wrap">
+            <img src="<?php echo asset_url('images/committee/moumita_pal.jpg'); ?>" alt="Dr. Moumita Pal" class="member-photo" width="96" height="96" loading="lazy">
+          </div>
+              <h3 class="member-name">Dr. Moumita Pal</h3>
+              <div class="member-role">Convener</div>
+              <p class="member-affiliation">HoD, Department of Electronics &amp; Communication Engg., JISCE<br><small style="color: var(--primary-600);">head_ece@jisgroup.org</small></p>
+            </div>
+          </div>
+
+          <!-- Co-Convener: Dr. Alok Kumar Shrivastav -->
+          <div class="committee-card-wrap" data-category="conveners">
+            <div class="committee-member-card" style="border-top: 4px solid var(--accent-gold-500);">
               <div class="member-photo-wrap">
             <img src="<?php echo asset_url('images/committee/alok_kumar_shrivastav.jpg'); ?>" alt="Dr. Alok Kumar Shrivastav" class="member-photo" width="96" height="96" loading="lazy">
           </div>
               <h3 class="member-name">Dr. Alok Kumar Shrivastav</h3>
-              <div class="member-role">Convener</div>
-              <p class="member-affiliation">HoD, Department of Electrical Engineering, JISCE<br><small style="color: var(--primary-600);">head_ee@jiscollege.ac.in</small></p>
+              <div class="member-role">Co-Convener</div>
+              <p class="member-affiliation">HoD, Department of Electrical Engineering, JISCE<br><small style="color: var(--accent-gold-700);">head_ee@jiscollege.ac.in</small></p>
             </div>
           </div>
 
@@ -90,18 +102,6 @@ require_once __DIR__ . '/includes/header.php';
               <h3 class="member-name">Dr. Karabi Ganguly</h3>
               <div class="member-role">Co-Convener</div>
               <p class="member-affiliation">HoD, Department of Biomedical Engineering, JISCE<br><small style="color: var(--tech-emerald-600);">head_bme@jisgroup.org</small></p>
-            </div>
-          </div>
-
-          <!-- Co-Convener: Dr. Moumita Pal -->
-          <div class="committee-card-wrap" data-category="conveners">
-            <div class="committee-member-card" style="border-top: 4px solid var(--accent-gold-500);">
-              <div class="member-photo-wrap">
-            <img src="<?php echo asset_url('images/committee/moumita_pal.jpg'); ?>" alt="Dr. Moumita Pal" class="member-photo" width="96" height="96" loading="lazy">
-          </div>
-              <h3 class="member-name">Dr. Moumita Pal</h3>
-              <div class="member-role">Co-Convener</div>
-              <p class="member-affiliation">HoD, Department of Electronics &amp; Communication Engg., JISCE<br><small style="color: var(--accent-gold-700);">head_ece@jisgroup.org</small></p>
             </div>
           </div>
 

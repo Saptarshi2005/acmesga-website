@@ -291,8 +291,16 @@ const CONFERENCE_DATA = {
     },
     conveners: [
       {
-        name: "Dr. Alok Kumar Shrivastav",
+        name: "Dr. Moumita Pal",
         role: "Convener",
+        designation: "Associate Professor & Head of the Department",
+        department: "Department of Electronics & Communication Engineering",
+        affiliation: "JIS College of Engineering",
+        email: "head_ece@jisgroup.org"
+      },
+      {
+        name: "Dr. Alok Kumar Shrivastav",
+        role: "Co-Convener",
         designation: "Associate Professor & Head of the Department",
         department: "Department of Electrical Engineering",
         affiliation: "JIS College of Engineering",
@@ -305,14 +313,6 @@ const CONFERENCE_DATA = {
         department: "Department of Biomedical Engineering",
         affiliation: "JIS College of Engineering",
         email: "head_bme@jisgroup.org"
-      },
-      {
-        name: "Dr. Moumita Pal",
-        role: "Co-Convener",
-        designation: "Associate Professor & Head of the Department",
-        department: "Department of Electronics & Communication Engineering",
-        affiliation: "JIS College of Engineering",
-        email: "head_ece@jisgroup.org"
       }
     ],
     internationalAdvisory: [

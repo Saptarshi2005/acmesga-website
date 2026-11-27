@@ -122,7 +122,7 @@ story.append(Spacer(1, 15))
 
 # Contact Information
 story.append(Paragraph("CONFERENCE SECRETARIAT & CONTACTS", h2_style))
-story.append(Paragraph("<b>Convener:</b> Dr. Alok Kumar Shrivastav (EE) — head_ee@jiscollege.ac.in<br/><b>Co-Conveners:</b> Dr. Karabi Ganguly (BME) & Dr. Moumita Pal (ECE)<br/><b>General Chair:</b> Prof. (Dr.) Partha Sarkar, Principal, JIS College of Engineering<br/><b>Venue:</b> Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India", body_style))
+story.append(Paragraph("<b>Convener:</b> Dr. Moumita Pal (ECE) — head_ece@jisgroup.org<br/><b>Co-Conveners:</b> Dr. Alok Kumar Shrivastav (EE) & Dr. Karabi Ganguly (BME)<br/><b>General Chair:</b> Prof. (Dr.) Partha Sarkar, Principal, JIS College of Engineering<br/><b>Venue:</b> Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India", body_style))
 
 doc.build(story)
 print(f"Generated {brochure_path}")
@@ -245,7 +245,7 @@ Summarize principal findings and outline future research directions.
 """
 
 bib_sample = r"""@article{sample2026,
-  author = {Shrivastav, A. K. and Pal, M. and Ganguly, K.},
+  author = {Pal, M. and Shrivastav, A. K. and Ganguly, K.},
   title = {Recent Advances in Interdisciplinary Engineering Systems},
   journal = {Proceedings of ACMESGA},
   year = {2026},

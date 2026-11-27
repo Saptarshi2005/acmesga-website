@@ -134,7 +134,7 @@ This script automatically:
 
 ## 5. Contact & Support Escalation
 
-* **Convener:** Dr. Alok Kumar Shrivastav (`head_ee@jiscollege.ac.in`)
-* **Co-Conveners:** Dr. Karabi Ganguly (`head_bme@jisgroup.org`) & Dr. Moumita Pal (`head_ece@jisgroup.org`)
+* **Convener:** Dr. Moumita Pal (`head_ece@jisgroup.org`)
+* **Co-Conveners:** Dr. Alok Kumar Shrivastav (`head_ee@jiscollege.ac.in`) & Dr. Karabi Ganguly (`head_bme@jisgroup.org`)
 * **General Chair:** Prof. (Dr.) Partha Sarkar, Principal, JISCE
 * **Institution Portal:** `https://www.jiscollege.ac.in/`

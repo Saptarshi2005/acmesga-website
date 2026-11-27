@@ -96,10 +96,10 @@ def generate_committee_preview():
         },
         {
             "name": "Dr. Moumita Pal",
-            "role": "CO-CONVENER",
+            "role": "CONVENER",
             "affil": "Associate Professor & HoD, Dept of ECE, JISCE",
             "img": "assets/images/committee/moumita_pal.jpg",
-            "border": "#059669"
+            "border": "#1d4ed8"
         },
         {
             "name": "Prof. Dr. Christian Rehtanz",

@@ -40,8 +40,8 @@
   * **Chief Patron:** Sardar Taranjit Singh (Managing Director, JIS Group)
   * **Patrons:** Sardar Haranjit Singh, Sardar Amrik Singh, Mr. Simarpreet Singh, Ms. Manpreet Kaur, Ms. Jaspreet Kaur, Mr. Harjot Singh, Mr. Amanjot Singh, Mr. Anmol Singh Narula
   * **General Chair & Principal:** Prof. (Dr.) Partha Sarkar (Principal, JISCE)
-  * **Convener:** Dr. Alok Kumar Shrivastav (HoD, Electrical Engineering)
-  * **Co-Conveners:** Dr. Karabi Ganguly (HoD, Biomedical Engineering) & Dr. Moumita Pal (HoD, Electronics & Communication Engineering)
+  * **Convener:** Dr. Moumita Pal (HoD, Electronics & Communication Engineering)
+  * **Co-Conveners:** Dr. Alok Kumar Shrivastav (HoD, Electrical Engineering) & Dr. Karabi Ganguly (HoD, Biomedical Engineering)
 
 ---
 

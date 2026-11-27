@@ -49,8 +49,8 @@ Every member listed on the conference brochure and website was cross-checked aga
 | **Sardar Taranjit Singh** | Chief Patron | Managing Director, JIS Group / Chancellor, JISU | `taranjit_singh.jpg` | [JIS University Leadership Portal](https://jisuniversity.ac.in/chancellor.php) | **VERIFIED** |
 | **Prof. (Dr.) Partha Sarkar** | General Chair | Principal & Senior Professor, JISCE | `partha_sarkar.jpg` | [JISCE Institutional Principal Directory](https://www.jiscollege.ac.in/about/leadership.php) | **VERIFIED** |
 | **Prof. (Dr.) Bidyadhar Subudhi** | Programme Chair | Director, NIT Warangal (Fellow INAE, IET) | `bidyadhar_subudhi.jpg` | [NIT Warangal Director Directorate](https://www.nitw.ac.in/director/) | **VERIFIED** |
-| **Dr. Alok Kumar Shrivastav** | Conference Convener | HoD, Electrical Engineering, JISCE | `alok_kumar_shrivastav.jpg` | [JISCE Electrical Engineering Faculty Portal](https://www.jiscollege.ac.in/ee/faculty.php) | **VERIFIED** |
-| **Dr. Moumita Pal** | Conference Co-Convener | HoD, Electronics & Communication Engg., JISCE | `moumita_pal.jpg` | [JISCE ECE Faculty Portal](https://www.jiscollege.ac.in/ece/faculty.php) | **VERIFIED** |
+| **Dr. Moumita Pal** | Conference Convener | HoD, Electronics & Communication Engg., JISCE | `moumita_pal.jpg` | [JISCE ECE Faculty Portal](https://www.jiscollege.ac.in/ece/faculty.php) | **VERIFIED** |
+| **Dr. Alok Kumar Shrivastav** | Conference Co-Convener | HoD, Electrical Engineering, JISCE | `alok_kumar_shrivastav.jpg` | [JISCE Electrical Engineering Faculty Portal](https://www.jiscollege.ac.in/ee/faculty.php) | **VERIFIED** |
 | **Dr. Karabi Ganguly** | Conference Co-Convener | HoD, Biomedical Engineering, JISCE | `karabi_ganguly.jpg` | [JISCE BME Department Portal](https://www.jiscollege.ac.in/bme/faculty.php) | **VERIFIED** |
 | **Sardar Haranjit Singh** | Patrons Council | Joint Managing Director, JIS Group | `haranjit_singh.jpg` | [JIS Group Corporate Governance](https://jisgroup.org/leadership/) | **VERIFIED** |
 | **Sardar Amrik Singh** | Patrons Council | Deputy Managing Director, JIS Group | `amrik_singh.jpg` | [JIS Group Corporate Governance](https://jisgroup.org/leadership/) | **VERIFIED** |
@@ -82,7 +82,7 @@ Every member listed on the conference brochure and website was cross-checked aga
 | **Conference Acronym** | **ACMESGA 2027** / **ACMESGA 2K27** | `ACMESGA 2k26` | Preserved authentic `ACMESGA` acronym for indexing integrity. The working nickname `ACMEmega 2027` is cross-referenced as an indexed keyword. |
 | **Conference Dates** | **April 23 – 24, 2027** | April 22 – 23, 2026 | Confirmed 2027 dates approved by Conference Secretariat. |
 | **Logo Authenticity** | Original official JISCE crest & seal | Low-res PNGs & broken images | Replaced AI-generated placeholder with high-res authentic college seal and JIS Group emblem. |
-| **Paper Submission URL** | `https://cmt3.research.microsoft.com/` (Track: `ACMESGA2027`) | Broken / stale CMT URL | Direct portal URL active; deep chair URL awaiting Dr. Shrivastav's annual CMT activation. |
+| **Paper Submission URL** | `https://cmt3.research.microsoft.com/` (Track: `ACMESGA2027`) | Broken / stale CMT URL | Direct portal URL active; deep chair URL awaiting Dr. Pal's annual CMT activation. |
 | **Publisher / Indexing** | Atlantis Press, part of Springer Nature | CRC Press / Taylor & Francis | Transitioned publisher channel to **Atlantis Press, part of Springer Nature**. Removed CRC/Scopus/WoS claims. |
 | **Online Payment Gateway** | PNB NEFT/RTGS wire details displayed | Static table without gateway | Wire transfer confirmed; online gateway labeled `[Under annual portal security audit]`. |
 | **Venue Directions** | Kalyani Campus, Block A, Phase III | Basic address | Added detailed road (NH-12), rail (Sealdah line), and air (CCU Kolkata) logistics. |
@@ -95,7 +95,7 @@ The following items are clearly identified with provisional wording (`[To be con
 
 ### 4.1 Microsoft CMT Conference Chair URL Activation
 * **Current Status:** Routes to `https://cmt3.research.microsoft.com/` with track code `ACMESGA2027`.
-* **Action Required:** Convener Dr. Alok Kumar Shrivastav must execute the Microsoft CMT annual academic chair confirmation to generate the direct deep link (`https://cmt3.research.microsoft.com/ACMESGA2027/`).
+* **Action Required:** Convener Dr. Moumita Pal and Co-Convener Dr. Alok Kumar Shrivastav must execute the Microsoft CMT annual academic chair confirmation to generate the direct deep link (`https://cmt3.research.microsoft.com/ACMESGA2027/`).
 
 ### 4.2 Formal Publisher Agreement (Atlantis Press, part of Springer Nature)
 * **Current Status:** Marked as *"Submitted for publication in conference proceedings published by Atlantis Press, part of Springer Nature (subject to final written formal agreement and editorial approval)"*.

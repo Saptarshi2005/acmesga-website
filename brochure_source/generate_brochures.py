@@ -628,6 +628,16 @@ def render_page_3(canv, mode='review'):
         (
             "CONFERENCE CONVENER",
             COLOR_PRIMARY_NAVY,
+            "Dr. Moumita Pal",
+            "Head of Department, Electronics & Comm.",
+            "JIS College of Engineering",
+            "head_ece@jisgroup.org",
+            "VLSI, Wireless & Sensor Grid Specialist",
+            "moumita_pal.jpg"
+        ),
+        (
+            "CONFERENCE CO-CONVENER",
+            COLOR_ACCENT_GOLD,
             "Dr. Alok Kumar Shrivastav",
             "Head of Department, Electrical Engg.",
             "JIS College of Engineering",
@@ -644,16 +654,6 @@ def render_page_3(canv, mode='review'):
             "head_bme@jisgroup.org",
             "Biomedical Signal & Imaging Specialist",
             "karabi_ganguly.jpg"
-        ),
-        (
-            "CONFERENCE CO-CONVENER",
-            COLOR_ROSE,
-            "Dr. Moumita Pal",
-            "Head of Department, Electronics & Comm.",
-            "JIS College of Engineering",
-            "head_ece@jisgroup.org",
-            "VLSI, Wireless & Sensor Grid Specialist",
-            "moumita_pal.jpg"
         )
     ]
     
@@ -1174,18 +1174,18 @@ def render_page_6(canv, mode='review'):
     c_w = (w - 72 - 24) / 3.0
     contacts = [
         (
-            "Dr. Alok Kumar Shrivastav",
-            "CONVENER",
-            "Head of Department, Electrical Engg.",
-            "head_ee@jiscollege.ac.in",
-            "+91 98006 79202"
-        ),
-        (
             "Dr. Moumita Pal",
-            "CO-CONVENER",
+            "CONVENER",
             "Head of Department, Electronics &amp; Comm.",
             "head_ece@jisgroup.org",
             "JISCE Kalyani Campus"
+        ),
+        (
+            "Dr. Alok Kumar Shrivastav",
+            "CO-CONVENER",
+            "Head of Department, Electrical Engg.",
+            "head_ee@jiscollege.ac.in",
+            "+91 98006 79202"
         ),
         (
             "Dr. Karabi Ganguly",
