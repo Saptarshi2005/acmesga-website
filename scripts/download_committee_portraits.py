@@ -18,9 +18,9 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 PORTRAITS = {
     "patron-taranjit.jpg": {
-        "url": "https://www.jiscollege.ac.in/assets/images/chrman-full.png",
+        "url": "https://jisuniversity.ac.in/images/chancellor.jpg",
         "name": "Sardar Taranjit Singh",
-        "crop": (60, 20, 390, 300) # center/top crop of chairman-full
+        "crop": (220, 0, 1053, 833) # official chancellor portrait from JIS University portal
     },
     "chair-partha.jpg": {
         "url": "https://www.jiscollege.ac.in/assets/images/principal-full.png",

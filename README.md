@@ -1,9 +1,20 @@
 # ACMESGA 2K27 Conference Website Redesign
 
-**Project:** 3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation (ACMESGA 2K27)  
+[![Live Website](https://img.shields.io/badge/Live_Website-GitHub_Pages-brightgreen?style=for-the-badge&logo=github)](https://saptarshi2005.github.io/acmesga-website/)
+[![Local Preview](https://img.shields.io/badge/Local_XAMPP-http%3A%2F%2Flocalhost%2FACMESGA%2F-blue?style=for-the-badge&logo=apache)](http://localhost/ACMESGA/)
+[![Target College Domain](https://img.shields.io/badge/Target_Domain-jiscollege.ac.in%2FACMESGA%2F-orange?style=for-the-badge)](https://www.jiscollege.ac.in/ACMESGA/)
+
+> **🌐 Live Website URL:** **[https://saptarshi2005.github.io/acmesga-website/](https://saptarshi2005.github.io/acmesga-website/)**  
+> **⚡ Local XAMPP Server:** **[http://localhost/ACMESGA/](http://localhost/ACMESGA/)**  
+> **🏛️ Target College URL:** **[https://www.jiscollege.ac.in/ACMESGA/](https://www.jiscollege.ac.in/ACMESGA/)**
+
+---
+
+**Project:** 3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation (ACMESGA 2K27 / ACMEmega 2K27)  
 **Host Institution:** JIS College of Engineering (Autonomous), Kalyani, West Bengal, India  
 **Branch:** `redesign-2027`  
 **Deployment Target:** `https://www.jiscollege.ac.in/ACMESGA/`  
+**Publisher:** Atlantis Press (Part of Springer Nature)  
 
 ---
 
