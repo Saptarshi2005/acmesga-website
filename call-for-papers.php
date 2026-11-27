@@ -13,7 +13,7 @@ require_once __DIR__ . '/includes/header.php';
     </div>
     <h1 class="page-title">Call for Papers &amp; Research Tracks</h1>
     <p class="page-description">
-      Inviting novel, high-quality research submissions across five interdisciplinary domains. All submissions undergo double-blind peer review.
+      Inviting novel, original, and unpublished research submissions across five interdisciplinary domains. The conference will be held in <strong>hybrid mode</strong> at JIS College of Engineering, Kalyani. Accepted and presented papers will be submitted for consideration by <strong>Atlantis Press, part of Springer Nature</strong>, for publication in <strong>Advances in Engineering Research</strong>.
     </p>
   </div>
 </div>
@@ -34,7 +34,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="track-number">TRACK 01</span>
             <span class="track-dept">ECE &amp; CSE Collaboration</span>
           </div>
-          <h3 class="track-title">AI, Machine Learning &amp; Mathematical Models</h3>
+          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
           <p class="track-desc">
             Focuses on theoretical innovations and real-world implementations in machine learning, deep neural representations, and mathematical optimization models.
           </p>
@@ -84,7 +84,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="track-number">TRACK 03</span>
             <span class="track-dept">Dept. of Electrical Engineering</span>
           </div>
-          <h3 class="track-title">Energy Engineering &amp; Autonomous Systems</h3>
+          <h3 class="track-title">Energy Engineering &amp; Autonomous System</h3>
           <p class="track-desc">
             Addresses modern power grid resilience, renewable energy harvesting, advanced power electronic conversion, electric mobility, and robotics.
           </p>
@@ -134,7 +134,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="track-number">TRACK 05</span>
             <span class="track-dept">Interdisciplinary Science &amp; IT</span>
           </div>
-          <h3 class="track-title">Recent Trends in Science, Technology &amp; Security</h3>
+          <h3 class="track-title">Recent Trends in Science and Technology</h3>
           <p class="track-desc">
             Cross-cutting scientific frontiers spanning cybersecurity, distributed ledger systems, nanotechnology, and advanced computing paradigms.
           </p>
@@ -195,11 +195,35 @@ require_once __DIR__ . '/includes/header.php';
             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0;">Prepare your manuscript in Microsoft Word or LaTeX.</p>
           </div>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="<?php echo asset_url('downloads/ACMESGA_2027_Call_For_Papers_Flyer.pdf'); ?>" class="btn btn-outline" download>
+              📄 Official CFP Flyer (PDF)
+            </a>
             <a href="<?php echo asset_url('downloads/ACMESGA_2027_Paper_Template_Word.docx'); ?>" class="btn btn-outline" download>
               📥 Word Template (.docx)
             </a>
             <a href="<?php echo asset_url('downloads/ACMESGA_2027_LaTeX_Template.zip'); ?>" class="btn btn-primary" download>
               📥 LaTeX Package (.zip)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call for Reviewers Section -->
+      <div class="card" style="margin-top: 2rem; border-left: 4px solid var(--accent-gold-500); background: #ffffff; padding: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+          <div style="max-width: 720px;">
+            <span class="badge badge-gold" style="margin-bottom: 0.5rem; display: inline-block;">Technical Program Committee</span>
+            <h3 style="color: var(--primary-900); margin-bottom: 0.5rem;">Call for Reviewers</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.5rem;">
+              Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for <strong>ACMESGA 2027</strong>.
+            </p>
+            <p style="font-size: 0.92rem; color: var(--primary-700); font-weight: 700; margin-bottom: 0;">
+              For reviewer enquiries, contact: <a href="mailto:acmesga@jiscollege.ac.in" style="color: var(--primary-700); text-decoration: underline;">acmesga@jiscollege.ac.in</a>
+            </p>
+          </div>
+          <div>
+            <a href="mailto:acmesga@jiscollege.ac.in?subject=ACMESGA%202027%20-%20Expression%20of%20Interest%20in%20Reviewing" class="btn btn-primary">
+              ✉️ Express Interest in Reviewing
             </a>
           </div>
         </div>

@@ -10,8 +10,8 @@
   const path = window.location.pathname;
   let detectedBase = './';
 
-  // Check if hosted under /ACMESGA/ (case-insensitive)
-  const acmesgaMatch = path.match(/^(.*\/acmesga\/)/i);
+  // Check if hosted under /ACMESGA/ or /ACMESGA-2027/ or /acmesga-website/ (case-insensitive)
+  const acmesgaMatch = path.match(/^(.*\/acmesga[^\/]*\/)/i);
   if (acmesgaMatch) {
     detectedBase = acmesgaMatch[1];
   }

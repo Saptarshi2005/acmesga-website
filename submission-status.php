@@ -154,7 +154,7 @@ if (!empty($code) || !empty($email)) {
           <div class="callout-box callout-warning">
             <div class="callout-title">Submission Not Found</div>
             <p style="margin-bottom: 0;">
-              No manuscript was found matching the code <strong><?php echo htmlspecialchars($code ?: $email); ?></strong>. Please verify your tracking code or contact the conference secretariat at <a href="mailto:acmesga.jisce@jisgroup.org">acmesga.jisce@jisgroup.org</a>.
+              No manuscript was found matching the code <strong><?php echo htmlspecialchars($code ?: $email); ?></strong>. Please verify your tracking code or contact the conference secretariat at <a href="mailto:acmesga@jiscollege.ac.in">acmesga@jiscollege.ac.in</a>.
             </p>
           </div>
         <?php endif; ?>

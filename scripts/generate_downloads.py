@@ -122,7 +122,7 @@ story.append(Spacer(1, 15))
 
 # Contact Information
 story.append(Paragraph("CONFERENCE SECRETARIAT & CONTACTS", h2_style))
-story.append(Paragraph("<b>Convener:</b> Dr. Moumita Pal (ECE) — head_ece@jisgroup.org<br/><b>Co-Conveners:</b> Dr. Alok Kumar Shrivastav (EE) & Dr. Karabi Ganguly (BME)<br/><b>General Chair:</b> Prof. (Dr.) Partha Sarkar, Principal, JIS College of Engineering<br/><b>Venue:</b> Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India", body_style))
+story.append(Paragraph("<b>Official Email:</b> acmesga@jiscollege.ac.in<br/><b>Convener:</b> Dr. Moumita Pal (ECE) — head_ece@jisgroup.org<br/><b>Co-Conveners:</b> Dr. Alok Kumar Shrivastav (EE) & Dr. Karabi Ganguly (BME)<br/><b>General Chair:</b> Prof. (Dr.) Partha Sarkar, Principal, JISCE<br/><b>Proceedings Series:</b> Advances in Engineering Research (Atlantis Press / Springer Nature)<br/><b>Venue:</b> Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India", body_style))
 
 doc.build(story)
 print(f"Generated {brochure_path}")

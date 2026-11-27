@@ -160,7 +160,7 @@ try {
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
               <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
                 <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
-                <span><strong>Publication Partner:</strong> Accepted and presented papers will be submitted to proceedings published by <strong>Atlantis Press, part of Springer Nature</strong>.</span>
+                <span><strong>Publication Partner:</strong> Accepted and presented papers will be submitted for consideration by <strong>Atlantis Press, part of Springer Nature</strong>, to be published in <strong>Advances in Engineering Research</strong>.</span>
               </li>
               <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
                 <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
@@ -200,7 +200,7 @@ try {
             <span class="track-number">01</span>
             <span class="track-dept">ECE &amp; CSE</span>
           </div>
-          <h3 class="track-title">AI, ML &amp; Mathematical Models</h3>
+          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
           <p class="track-desc">Deep Learning, NLP, Computer Vision, Explainable AI (XAI), Quantum Computing, and AI for Healthcare diagnostics.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-1'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
@@ -210,7 +210,7 @@ try {
             <span class="track-number">02</span>
             <span class="track-dept">ECE Dept</span>
           </div>
-          <h3 class="track-title">Device, Comm &amp; Sensor Networks</h3>
+          <h3 class="track-title">Device, Communication &amp; Sensor Networks</h3>
           <p class="track-desc">Next-Gen 5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, and Satellite Communications.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-2'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
@@ -220,7 +220,7 @@ try {
             <span class="track-number">03</span>
             <span class="track-dept">EE Dept</span>
           </div>
-          <h3 class="track-title">Energy Engineering &amp; Smart Grids</h3>
+          <h3 class="track-title">Energy Engineering &amp; Autonomous System</h3>
           <p class="track-desc">Smart Grid Automation, Renewable Energy, Power Electronics, EV Powertrains, Battery Management, and Robotics.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-3'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
@@ -240,7 +240,7 @@ try {
             <span class="track-number">05</span>
             <span class="track-dept">Interdisciplinary</span>
           </div>
-          <h3 class="track-title">Recent Trends in Science &amp; Technology</h3>
+          <h3 class="track-title">Recent Trends in Science and Technology</h3>
           <p class="track-desc">Cybersecurity, Blockchain, Nanotechnology, Augmented Reality (AR/VR), Digital Twins, and Sustainable Green Computing.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-5'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
@@ -336,14 +336,14 @@ try {
   <section class="section section-alt" style="border-top: 1px solid var(--surface-border);">
     <div class="container" style="text-align: center;">
       <span class="section-subtitle">Publication Partner</span>
-      <h2>Proceedings Publication — Atlantis Press</h2>
+      <h2>Proceedings in Advances in Engineering Research</h2>
       <p class="section-lead" style="margin-bottom: 2rem;">
-        In accordance with our commitment to rigorous academic review, all accepted and presented papers will be submitted for publication in conference proceedings with <strong>Atlantis Press, part of Springer Nature</strong>.
+        In accordance with our commitment to rigorous academic review, accepted and presented papers will be submitted for consideration by <strong>Atlantis Press, part of Springer Nature</strong>, to be published in <strong>Advances in Engineering Research</strong>.
       </p>
 
       <div style="display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.25rem;">
         <div style="background: #ffffff; padding: 14px 28px; border-radius: var(--radius-md); border: 1px solid var(--surface-border); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center;">
-          <img src="<?php echo asset_url('images/partner-atlantis.svg'); ?>" alt="Atlantis Press, part of Springer Nature" style="height: 56px; width: auto; display: block;">
+          <img src="<?php echo asset_url('images/partner-atlantis.svg'); ?>" alt="Atlantis Press, part of Springer Nature - Published in Advances in Engineering Research" style="height: 56px; width: auto; display: block;">
         </div>
         <div style="background: #ffffff; padding: 14px 28px; border-radius: var(--radius-md); border: 1px solid var(--surface-border); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center;">
           <img src="<?php echo asset_url('images/partner-cmt.svg'); ?>" alt="Microsoft CMT Review Portal" style="height: 48px; width: auto; display: block;">
@@ -355,8 +355,31 @@ try {
           <span>ℹ</span> Official Publication Partner Notice
         </div>
         <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
-          All papers accepted and presented at ACMESGA 2K27 will be submitted for inclusion in conference proceedings published by <strong>Atlantis Press, part of Springer Nature</strong>. Proceedings publication is subject to final contract formalization with the organizers and compliance with editorial standards.
+          Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, subject to the publisher’s scope and quality requirements. Conference proceedings are published in <strong>Advances in Engineering Research</strong>.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call for Reviewers Callout -->
+  <section class="section" style="background: #ffffff; border-top: 1px solid var(--surface-border);">
+    <div class="container">
+      <div style="background: linear-gradient(135deg, var(--primary-900), #0d2847); border-radius: var(--radius-lg); padding: 2.5rem; color: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="max-width: 750px;">
+          <span class="badge badge-gold" style="margin-bottom: 0.75rem; display: inline-block;">Technical Program Committee</span>
+          <h2 style="color: #ffffff; margin-bottom: 0.5rem; font-size: 1.6rem;">Call for Reviewers</h2>
+          <p style="color: #cbd5e1; font-size: 0.98rem; margin-bottom: 0.5rem; line-height: 1.6;">
+            Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for <strong>ACMESGA 2027</strong>.
+          </p>
+          <p style="color: var(--accent-gold-400); font-size: 0.92rem; font-weight: 600; margin-bottom: 0;">
+            For reviewer enquiries, contact: <a href="mailto:acmesga@jiscollege.ac.in" style="color: var(--accent-gold-400); text-decoration: underline;">acmesga@jiscollege.ac.in</a>
+          </p>
+        </div>
+        <div>
+          <a href="mailto:acmesga@jiscollege.ac.in?subject=ACMESGA%202027%20-%20Reviewer%20Expression%20of%20Interest" class="btn btn-accent">
+            ✉️ Express Interest in Reviewing
+          </a>
+        </div>
       </div>
     </div>
   </section>

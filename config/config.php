@@ -18,8 +18,12 @@ define('CONF_DATES', 'April 23 – 24, 2027');
 define('CONF_VENUE', 'JIS College of Engineering Campus, Kalyani, Nadia, West Bengal, India');
 define('CONF_INSTITUTION', 'JIS College of Engineering (Autonomous)');
 define('CONF_ACCREDITATION', 'NAAC \'A\' Accredited | Autonomous Institution | NIRF Innovation Ranked');
-define('CONF_EMAIL', 'acmesga.jisce@jisgroup.org');
+define('CONF_EMAIL', 'acmesga@jiscollege.ac.in');
 define('CONF_PHONE', '+91 33 2582 2865');
+define('CONF_MODE', 'Hybrid Mode (In-Person at Kalyani & Virtual)');
+define('CONF_PUBLISHER', 'Atlantis Press, part of Springer Nature');
+define('CONF_SERIES', 'Advances in Engineering Research');
+define('CONF_OFFICIAL_URL', 'https://www.jiscollege.ac.in/ACMESGA-2027/');
 
 // Database Configuration (Default XAMPP credentials)
 define('DB_HOST', 'localhost');

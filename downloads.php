@@ -28,6 +28,34 @@ require_once __DIR__ . '/includes/header.php';
       </div>
 
       <div class="cards-grid-2">
+        <!-- Official Call for Papers Flyer / Poster -->
+        <div class="download-card" style="border: 2px solid var(--primary-600); background: #ffffff;">
+          <div class="download-icon" style="background: #eff6ff; color: var(--primary-700);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          </div>
+          <div class="download-info">
+            <h3 class="download-title">Official Call for Papers Flyer &amp; Poster</h3>
+            <div class="download-meta">
+              <span class="status-pill status-confirmed">Official Flyer</span>
+              <span>•</span>
+              <span>PDF &amp; High-Res PNG</span>
+              <span>•</span>
+              <span>Hybrid Mode</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">
+              The official 2027 Call for Papers flyer highlighting conference tracks, proceedings in <em>Advances in Engineering Research (Atlantis Press, part of Springer Nature)</em>, submission milestones, and call for reviewers.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href="<?php echo asset_url('downloads/ACMESGA_2027_Call_For_Papers_Flyer.pdf'); ?>" class="btn btn-primary btn-sm" download>
+                📥 Download Official Flyer (PDF)
+              </a>
+              <a href="<?php echo asset_url('images/acmesga-official-poster.png'); ?>" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                🔍 View Full Poster (PNG)
+              </a>
+            </div>
+          </div>
+        </div>
+
         <!-- Brochure -->
         <div class="download-card">
           <div class="download-icon">

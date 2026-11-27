@@ -157,7 +157,7 @@ def draw_running_footer(canv, page_no, total_pages=6):
     canv.line(36, 28, A4_WIDTH - 36, 28)
     
     f_style = make_style('rfoot', size=7, leading=9, color=COLOR_TEXT_MUTED, align=1)
-    text = "JIS College of Engineering (Autonomous) • Block A, Phase III, Kalyani, Nadia, West Bengal 741235 • https://www.jiscollege.ac.in/ACMESGA/"
+    text = "JIS College of Engineering (Autonomous) • Block A, Phase III, Kalyani, Nadia, West Bengal 741235 • https://www.jiscollege.ac.in/ACMESGA-2027/ • acmesga@jiscollege.ac.in"
     p = Paragraph(text, f_style)
     p.wrapOn(canv, A4_WIDTH - 72, 12)
     p.drawOn(canv, 36, 16)
@@ -458,7 +458,7 @@ def render_page_2(canv, mode='review'):
     
     tracks = [
         (
-            "TRACK 1: Artificial Intelligence, Machine Learning & Mathematical Models",
+            "TRACK 1: AI & ML & Mathematical Models",
             "AI & DATA SCIENCE",
             "Deep Learning & Neural Architectures • Natural Language Processing (NLP) • Computer Vision & Image Recognition • Reinforcement Learning & Autonomous Agents • Explainable AI (XAI) & Algorithmic Fairness • AI in Disease Prognosis & Clinical Diagnostics • Mathematical Optimization & Stochastic Models • Quantum Machine Learning & Neuromorphic Computing.",
             COLOR_SECONDARY_BLUE,
@@ -472,7 +472,7 @@ def render_page_2(canv, mode='review'):
             COLOR_EMERALD_LIGHT
         ),
         (
-            "TRACK 3: Energy Engineering, Smart Grids & Autonomous Systems",
+            "TRACK 3: Energy Engineering & Autonomous System",
             "SMART GRIDS & POWER",
             "Smart Grid Automation & Microgrid Management • Renewable Energy Integration (Solar PV, Wind, Hybrid) • Advanced Power Electronics, Inverters & Converters • Electric Vehicle (EV) Powertrains & Fast-Charging Infrastructure • Battery Management Systems (BMS) & Energy Storage • Autonomous Drones, UAVs & Unmanned Systems • Robotics in Industrial Automation & Power Grid Monitoring.",
             COLOR_ACCENT_GOLD,
@@ -486,7 +486,7 @@ def render_page_2(canv, mode='review'):
             COLOR_ROSE_LIGHT
         ),
         (
-            "TRACK 5: Recent Trends in Science, Technology & Interdisciplinary Engineering",
+            "TRACK 5: Recent Trends in Science and Technology",
             "EMERGING TECH",
             "Cybersecurity & Critical Infrastructure Defense • Blockchain Architectures & Smart Contracts • Nanotechnology & Advanced Semiconductor Materials • Digital Twins & Cyber-Physical Systems • Augmented & Virtual Reality (AR/VR) for Technical Education • Environmental Sustainability, Carbon Tracking & Green Sustainable Computing • Quantum Computing Applications.",
             COLOR_PURPLE,
@@ -1030,7 +1030,7 @@ def render_page_5(canv, mode='review'):
     
     tbc_pub = " <i>[Proceedings arrangement for the 2027 edition is currently under review / Subject to final confirmation]</i>" if mode == 'review' else ""
     pub_body = f"""<b>Conference Proceedings Volume:</b>
-    All accepted, registered, and presented papers at ACMESGA 2027 will be submitted for publication in the international conference proceedings volume published by <b>Atlantis Press (Part of Springer Nature)</b>.{tbc_pub}
+    All accepted, registered, and presented papers at ACMESGA 2027 will be submitted for publication in the international conference proceedings volume published by <b>Atlantis Press (Part of Springer Nature)</b> in <b>Advances in Engineering Research</b>.{tbc_pub}
     <br/><br/>
     <b>About Atlantis Press — Part of Springer Nature:</b>
     Atlantis Press is a global open-access publisher of scientific, technical, and medical (STM) content, established in 2006. As an integral part of <b>Springer Nature</b>, Atlantis Press proceedings adhere to the highest international editorial, publishing, and indexing standards.
@@ -1053,6 +1053,7 @@ def render_page_5(canv, mode='review'):
         
     draw_rounded_card(canv, badge_x, pub_top - 210, 165, 115, bg_color=COLOR_CARD_BG, border_color=COLOR_ACCENT_GOLD, radius=5)
     callout_txt = """<b>Publication Highlights:</b>
+    <br/>• Series: <b>Advances in Engg. Research</b>
     <br/>• Publisher: <b>Atlantis Press</b>
     <br/>• Parent: <b>Springer Nature</b>
     <br/>• Double-Blind Peer Review
@@ -1131,7 +1132,7 @@ def render_page_6(canv, mode='review'):
     canv.setFillColor(COLOR_WHITE)
     canv.roundRect(qr_x - 5, qr_y - 5, qr_size + 10, qr_size + 10, 5, fill=1, stroke=0)
     
-    conf_url = "https://www.jiscollege.ac.in/ACMESGA/"
+    conf_url = "https://www.jiscollege.ac.in/ACMESGA-2027/"
     draw_qr_code(canv, conf_url, qr_x, qr_y, qr_size)
     
     qr_text_x = qr_x + qr_size + 22
@@ -1151,14 +1152,14 @@ def render_page_6(canv, mode='review'):
     qr_features = """<font color='#E2E8F0' size='7.4'>
     • <b>Download Manuscript Templates:</b> Word (.docx) &amp; LaTeX (.zip) formatting kits
     <br/>• <b>Direct Submission Link:</b> Microsoft CMT Academic Review Portal Access
-    <br/>• <b>Interactive Schedule:</b> Complete Plenary Session &amp; Technical Timeline
-    <br/>• <b>Online Registration:</b> Fee Verification &amp; Travel Accommodation
+    <br/>• <b>Call for Reviewers:</b> Experts invited to express interest via acmesga@jiscollege.ac.in
+    <br/>• <b>Proceedings Series:</b> Advances in Engineering Research (Atlantis Press)
     </font>"""
     p_qrf = Paragraph(qr_features, make_style('qrf', leading=10.5))
     p_qrf.wrapOn(canv, qr_text_w, 55)
     p_qrf.drawOn(canv, qr_text_x, top_cursor - 120)
     
-    p_sec = Paragraph("<font color='#F59E0B' size='7.4'><b>Official Helpdesk:</b> acmesga@jiscollege.ac.in | info@jiscollege.ac.in</font>", make_style('sec'))
+    p_sec = Paragraph("<font color='#F59E0B' size='7.4'><b>Official Conference Email:</b> acmesga@jiscollege.ac.in</font>", make_style('sec'))
     p_sec.wrapOn(canv, qr_text_w, 12)
     p_sec.drawOn(canv, qr_text_x, top_cursor - 146)
     canv.linkURL("mailto:acmesga@jiscollege.ac.in", (qr_text_x, top_cursor - 148, qr_text_x + 220, top_cursor - 136), relative=0)

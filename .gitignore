@@ -8,3 +8,4 @@ uploads/manuscripts/*
 !uploads/manuscripts/index.html
 uploads/receipts/*
 !uploads/receipts/index.html
+scratch/

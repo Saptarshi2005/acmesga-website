@@ -22,6 +22,9 @@ const CONFERENCE_DATA = {
     institution: "JIS College of Engineering (Autonomous)",
     parentGroup: "JIS Group Educational Initiatives",
     accreditation: "NAAC 'A' Accredited | Autonomous Institution | NIRF Innovation Ranked | Approved by AICTE | Affiliated to MAKAUT",
+    mode: "Hybrid Mode (In-Person at Kalyani & Virtual)",
+    proceedingsSeries: "Advances in Engineering Research",
+    proceedingsPublisher: "Atlantis Press, part of Springer Nature",
     organizingDepartments: [
       "Department of Electrical Engineering (EE)",
       "Department of Electronics & Communication Engineering (ECE)",
@@ -30,9 +33,18 @@ const CONFERENCE_DATA = {
     submissionPortalName: "Microsoft CMT Portal (ACMESGA-2027)",
     submissionPortalUrl: "https://cmt3.research.microsoft.com/",
     cmtTrackId: "ACMESGA2027",
-    contactEmail: "acmesga.jisce@jisgroup.org",
+    officialWebsiteUrl: "https://www.jiscollege.ac.in/ACMESGA-2027/",
+    contactEmail: "acmesga@jiscollege.ac.in",
+    reviewerEmail: "acmesga@jiscollege.ac.in",
     phonePrimary: "+91 33 2582 2865",
     phoneEmergency: "+91 94320 11482"
+  },
+
+  callForReviewers: {
+    title: "Call for Reviewers",
+    description: "Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for ACMESGA 2027.",
+    email: "acmesga@jiscollege.ac.in",
+    contactText: "For reviewer enquiries, contact: acmesga@jiscollege.ac.in"
   },
 
   announcements: [
@@ -47,10 +59,10 @@ const CONFERENCE_DATA = {
     {
       id: "ann-02",
       date: "November 01, 2026",
-      title: "Proceedings Publication with Atlantis Press",
+      title: "Proceedings in Advances in Engineering Research (Atlantis Press / Springer Nature)",
       badge: "Official",
       type: "info",
-      content: "Accepted and registered papers presented at ACMESGA 2K27 will be submitted for publication in conference proceedings published by Atlantis Press, part of Springer Nature (subject to final written formal agreement and editorial approval)."
+      content: "Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, to be published in Advances in Engineering Research, subject to the publisher's scope and quality requirements."
     },
     {
       id: "ann-03",
@@ -58,7 +70,15 @@ const CONFERENCE_DATA = {
       title: "Hybrid Presentation Option for International & Remote Authors",
       badge: "Confirmed",
       type: "success",
-      content: "Both in-person physical presentation at Kalyani campus and virtual interactive oral presentation options will be supported for registered overseas delegates."
+      content: "The conference will be held in hybrid mode at JIS College of Engineering, Kalyani. Both physical on-campus and virtual interactive presentations are supported."
+    },
+    {
+      id: "ann-04",
+      date: "November 25, 2026",
+      title: "Call for Reviewers — Technical Program Committee",
+      badge: "Invited",
+      type: "primary",
+      content: "Experts from academia, industry, and research organizations are invited to express interest in reviewing. Contact: acmesga@jiscollege.ac.in."
     }
   ],
 
@@ -125,7 +145,7 @@ const CONFERENCE_DATA = {
     {
       id: "track-1",
       number: "01",
-      name: "AI, Machine Learning & Mathematical Models",
+      name: "AI & ML & Mathematical Models",
       leadDepartment: "ECE & CSE Collaborative",
       shortDesc: "Foundational and applied artificial intelligence, deep learning architectures, generative models, and mathematical computational frameworks.",
       topics: [
@@ -157,7 +177,7 @@ const CONFERENCE_DATA = {
     {
       id: "track-3",
       number: "03",
-      name: "Energy Engineering & Autonomous Systems",
+      name: "Energy Engineering & Autonomous System",
       leadDepartment: "Electrical Engineering (EE)",
       shortDesc: "Smart grid infrastructure, renewable energy integration, power electronic controllers, robotics, and autonomous vehicles.",
       topics: [
@@ -189,7 +209,7 @@ const CONFERENCE_DATA = {
     {
       id: "track-5",
       number: "05",
-      name: "Recent Trends in Science, Technology & Security",
+      name: "Recent Trends in Science and Technology",
       leadDepartment: "Interdisciplinary Sciences & IT",
       shortDesc: "Cross-cutting technological frontiers including cybersecurity, distributed ledger systems, advanced nanostructured materials, and quantum systems.",
       topics: [
