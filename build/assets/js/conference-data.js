@@ -26,12 +26,12 @@ const CONFERENCE_DATA = {
     proceedingsSeries: "Advances in Engineering Research",
     proceedingsPublisher: "Atlantis Press, part of Springer Nature",
     organizingDepartments: [
-      "Department of Electrical Engineering (EE)",
       "Department of Electronics & Communication Engineering (ECE)",
+      "Department of Electrical Engineering (EE)",
       "Department of Biomedical Engineering (BME)"
     ],
     submissionPortalName: "Microsoft CMT Portal (ACMESGA-2027)",
-    submissionPortalUrl: "https://cmt3.research.microsoft.com/",
+    submissionPortalUrl: "https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex",
     cmtTrackId: "ACMESGA2027",
     officialWebsiteUrl: "https://www.jiscollege.ac.in/ACMESGA-2027/",
     contactEmail: "acmesga@jiscollege.ac.in",
@@ -145,22 +145,6 @@ const CONFERENCE_DATA = {
     {
       id: "track-1",
       number: "01",
-      name: "AI & ML & Mathematical Models",
-      leadDepartment: "ECE & CSE Collaborative",
-      shortDesc: "Foundational and applied artificial intelligence, deep learning architectures, generative models, and mathematical computational frameworks.",
-      topics: [
-        "Deep Learning Architectures and Transformer Models",
-        "Natural Language Processing (NLP) & Multimodal AI",
-        "Computer Vision, Pattern Recognition & Biometrics",
-        "Explainable AI (XAI) & Ethical Machine Intelligence",
-        "AI in Healthcare Diagnostics & Clinical Prognosis",
-        "Quantum Computing, Algorithms & Mathematical Optimizations",
-        "Edge AI & Lightweight Neural Models for Embedded Hardware"
-      ]
-    },
-    {
-      id: "track-2",
-      number: "02",
       name: "Device, Communication & Sensor Networks",
       leadDepartment: "Electronics & Communication Engineering (ECE)",
       shortDesc: "Next-generation 5G/6G wireless networks, IoT architectures, antenna designs, and pervasive sensor systems.",
@@ -175,8 +159,8 @@ const CONFERENCE_DATA = {
       ]
     },
     {
-      id: "track-3",
-      number: "03",
+      id: "track-2",
+      number: "02",
       name: "Energy Engineering & Autonomous System",
       leadDepartment: "Electrical Engineering (EE)",
       shortDesc: "Smart grid infrastructure, renewable energy integration, power electronic controllers, robotics, and autonomous vehicles.",
@@ -191,8 +175,8 @@ const CONFERENCE_DATA = {
       ]
     },
     {
-      id: "track-4",
-      number: "04",
+      id: "track-3",
+      number: "03",
       name: "Signal Processing & Medical Electronics",
       leadDepartment: "Biomedical Engineering (BME)",
       shortDesc: "Biomedical instrumentation, physiological signal processing, medical image reconstruction, wearable health telemetry, and neural interfaces.",
@@ -204,6 +188,22 @@ const CONFERENCE_DATA = {
         "Neural Engineering, Brain-Computer Interfaces (BCI) & Prosthetics",
         "Point-of-Care Diagnostic Devices & Biosensors",
         "Rehabilitation Robotics & Assistive Healthcare Technologies"
+      ]
+    },
+    {
+      id: "track-4",
+      number: "04",
+      name: "AI & ML & Mathematical Models",
+      leadDepartment: "ECE & CSE Collaborative",
+      shortDesc: "Foundational and applied artificial intelligence, deep learning architectures, generative models, and mathematical computational frameworks.",
+      topics: [
+        "Deep Learning Architectures and Transformer Models",
+        "Natural Language Processing (NLP) & Multimodal AI",
+        "Computer Vision, Pattern Recognition & Biometrics",
+        "Explainable AI (XAI) & Ethical Machine Intelligence",
+        "AI in Healthcare Diagnostics & Clinical Prognosis",
+        "Quantum Computing, Algorithms & Mathematical Optimizations",
+        "Edge AI & Lightweight Neural Models for Embedded Hardware"
       ]
     },
     {
