@@ -21,14 +21,46 @@ require_once __DIR__ . '/includes/header.php';
 <main id="main-content">
   <section class="section">
     <div class="container">
+
+      <!-- Official Microsoft CMT Submission Banner with QR Code -->
+      <div style="background: linear-gradient(135deg, var(--primary-900), var(--primary-700)); color: #ffffff; border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; box-shadow: 0 10px 25px rgba(11,37,69,0.2);">
+        <div style="flex: 1 1 360px;">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+            <img src="<?php echo asset_url('images/partner-cmt.svg'); ?>" alt="Microsoft CMT" style="height: 38px; background: #ffffff; border-radius: 4px; padding: 2px;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent-gold-400); text-transform: uppercase;">Official Conference Submission Workflow</span>
+          </div>
+          <h2 style="color: #ffffff; font-size: 1.5rem; margin-bottom: 0.5rem;">Microsoft CMT Review Portal (ACMESGA 2027)</h2>
+          <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            All prospective authors are requested to submit their manuscripts directly via the official Microsoft Conference Management Toolkit (CMT). Submissions are peer-reviewed under Track ID: <code>ACMESGA2027</code>.
+          </p>
+          <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1rem;">
+            <a href="https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg" style="font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.25);">
+              Open Microsoft CMT (Submit Paper) ↗
+            </a>
+            <span style="font-size: 0.85rem; color: #cbd5e1;">Conference Email: <a href="mailto:acmesga@jiscollege.ac.in" style="color: var(--accent-gold-400); text-decoration: underline;">acmesga@jiscollege.ac.in</a></span>
+          </div>
+        </div>
+
+        <!-- Scan to Submit QR Code -->
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; background: #ffffff; color: var(--primary-900); padding: 1.25rem 1.5rem; border-radius: var(--radius-md); box-shadow: 0 6px 20px rgba(0,0,0,0.25); min-width: 170px;">
+          <img src="<?php echo asset_url('images/cmt-submission-qr.png'); ?>" alt="Scan to submit - Microsoft CMT ACMESGA 2027" style="width: 130px; height: 130px; display: block; border-radius: 4px; object-fit: contain;">
+          <div style="margin-top: 0.6rem; font-weight: 800; font-size: 0.92rem; color: var(--primary-900); letter-spacing: 0.5px;">
+            Scan to submit
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Direct CMT Access
+          </div>
+        </div>
+      </div>
+
       <div class="cards-grid-2" style="align-items: flex-start;">
-        <!-- Submission Form -->
+        <!-- Submission Form (Direct / Institutional Backup) -->
         <div class="card" style="border-top: 4px solid var(--primary-700);">
           <div style="margin-bottom: 1.5rem;">
-            <span class="section-subtitle">Online Intake</span>
-            <h2 style="font-size: 1.6rem; color: var(--primary-900);">Manuscript Submission Form</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
-              Ensure your manuscript adheres to the 6–8 page dual-column template and that author identities are omitted for double-blind review.
+            <span class="section-subtitle">Local / Offline Backup Intake</span>
+            <h3 style="font-size: 1.4rem; color: var(--primary-900);">Direct Manuscript Intake Form</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
+              Internal college authors or authors with limited external connectivity may submit via this form for local archiving and review queue synchronization.
             </p>
           </div>
 
@@ -44,11 +76,11 @@ require_once __DIR__ . '/includes/header.php';
               <label for="track_id">Select Research Track *</label>
               <select id="track_id" name="track_id" class="form-select" required onchange="updateTrackName(this)">
                 <option value="">-- Choose a Track --</option>
-                <option value="Track 1" data-name="AI, Machine Learning & Mathematical Models">Track 01: AI, Machine Learning &amp; Mathematical Models</option>
-                <option value="Track 2" data-name="Device, Communication & Sensor Networks">Track 02: Device, Communication &amp; Sensor Networks</option>
-                <option value="Track 3" data-name="Energy Engineering & Autonomous Systems">Track 03: Energy Engineering &amp; Autonomous Systems</option>
-                <option value="Track 4" data-name="Signal Processing & Medical Electronics">Track 04: Signal Processing &amp; Medical Electronics</option>
-                <option value="Track 5" data-name="Recent Trends in Science, Technology & Security">Track 05: Recent Trends in Science, Technology &amp; Security</option>
+                <option value="Track 1" data-name="Device, Communication & Sensor Networks">Track 01: Device, Communication &amp; Sensor Networks</option>
+                <option value="Track 2" data-name="Energy Engineering & Autonomous System">Track 02: Energy Engineering &amp; Autonomous System</option>
+                <option value="Track 3" data-name="Signal Processing & Medical Electronics">Track 03: Signal Processing &amp; Medical Electronics</option>
+                <option value="Track 4" data-name="AI & ML & Mathematical Models">Track 04: AI &amp; ML &amp; Mathematical Models</option>
+                <option value="Track 5" data-name="Recent Trends in Science and Technology">Track 05: Recent Trends in Science and Technology</option>
               </select>
               <input type="hidden" id="track_name" name="track_name" value="">
             </div>
@@ -146,11 +178,11 @@ require_once __DIR__ . '/includes/header.php';
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
               <img src="<?php echo asset_url('images/partner-cmt.svg'); ?>" alt="Microsoft CMT" style="height: 30px;">
             </div>
-            <h4 style="color: var(--primary-900); margin-bottom: 0.35rem;">Alternative: Submit via Microsoft CMT</h4>
+            <h4 style="color: var(--primary-900); margin-bottom: 0.35rem;">Direct CMT Paper Submission</h4>
             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.75rem;">
-              Authors preferring the central Microsoft CMT research portal may also submit under Track ID: <code>ACMESGA2027</code>.
+              Authors should submit their complete manuscripts directly through Microsoft CMT under Track ID: <code>ACMESGA2027</code>.
             </p>
-            <a href="https://cmt3.research.microsoft.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <a href="https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
               Open Microsoft CMT Portal ↗
             </a>
           </div>

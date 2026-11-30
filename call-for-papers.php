@@ -32,31 +32,6 @@ require_once __DIR__ . '/includes/header.php';
         <div id="track-1" class="track-card">
           <div class="track-header">
             <span class="track-number">TRACK 01</span>
-            <span class="track-dept">ECE &amp; CSE Collaboration</span>
-          </div>
-          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
-          <p class="track-desc">
-            Focuses on theoretical innovations and real-world implementations in machine learning, deep neural representations, and mathematical optimization models.
-          </p>
-          <div class="track-topics-title">Topics of Interest:</div>
-          <ul class="track-topics-list">
-            <li>Deep Learning Architectures, Transformers &amp; Large Foundation Models</li>
-            <li>Natural Language Processing (NLP) &amp; Cross-Modal Semantic Analysis</li>
-            <li>Computer Vision, Video Analytics, Object Detection &amp; Biometrics</li>
-            <li>Explainable AI (XAI), Algorithmic Fairness &amp; Trustworthy Systems</li>
-            <li>AI in Healthcare Diagnostics, Predictive Clinical Prognosis &amp; Genomics</li>
-            <li>Quantum Computing, Quantum Algorithms &amp; High-Performance Optimization</li>
-            <li>Edge Machine Intelligence &amp; Lightweight Neural Models for Embedded Hardware</li>
-          </ul>
-          <div style="margin-top: 1rem;">
-            <a href="<?php echo base_url('submit.php?track=1'); ?>" class="btn btn-primary btn-sm">Submit to Track 01 →</a>
-          </div>
-        </div>
-
-        <!-- Track 2 -->
-        <div id="track-2" class="track-card">
-          <div class="track-header">
-            <span class="track-number">TRACK 02</span>
             <span class="track-dept">Dept. of Electronics &amp; Communication Engg.</span>
           </div>
           <h3 class="track-title">Device, Communication &amp; Sensor Networks</h3>
@@ -74,14 +49,14 @@ require_once __DIR__ . '/includes/header.php';
             <li>Ultra-Reliable Low-Latency Communication (URLLC) for Mission-Critical Systems</li>
           </ul>
           <div style="margin-top: 1rem;">
-            <a href="<?php echo base_url('submit.php?track=2'); ?>" class="btn btn-primary btn-sm">Submit to Track 02 →</a>
+            <a href="<?php echo base_url('submit.php?track=1'); ?>" class="btn btn-primary btn-sm">Submit to Track 01 →</a>
           </div>
         </div>
 
-        <!-- Track 3 -->
-        <div id="track-3" class="track-card">
+        <!-- Track 2 -->
+        <div id="track-2" class="track-card">
           <div class="track-header">
-            <span class="track-number">TRACK 03</span>
+            <span class="track-number">TRACK 02</span>
             <span class="track-dept">Dept. of Electrical Engineering</span>
           </div>
           <h3 class="track-title">Energy Engineering &amp; Autonomous System</h3>
@@ -99,14 +74,14 @@ require_once __DIR__ . '/includes/header.php';
             <li>Condition Monitoring, Fault Diagnosis &amp; Predictive Maintenance of High-Voltage Equipment</li>
           </ul>
           <div style="margin-top: 1rem;">
-            <a href="<?php echo base_url('submit.php?track=3'); ?>" class="btn btn-primary btn-sm">Submit to Track 03 →</a>
+            <a href="<?php echo base_url('submit.php?track=2'); ?>" class="btn btn-primary btn-sm">Submit to Track 02 →</a>
           </div>
         </div>
 
-        <!-- Track 4 -->
-        <div id="track-4" class="track-card">
+        <!-- Track 3 -->
+        <div id="track-3" class="track-card">
           <div class="track-header">
-            <span class="track-number">TRACK 04</span>
+            <span class="track-number">TRACK 03</span>
             <span class="track-dept">Dept. of Biomedical Engineering</span>
           </div>
           <h3 class="track-title">Signal Processing &amp; Medical Electronics</h3>
@@ -122,6 +97,31 @@ require_once __DIR__ . '/includes/header.php';
             <li>Neural Engineering, Brain-Computer Interfaces (BCI) &amp; Neuro-Prosthetics</li>
             <li>Biosensors, Microfluidics &amp; Lab-on-a-Chip Medical Telemetry</li>
             <li>Rehabilitation Robotics, Assistive Healthcare Devices &amp; Biomechanical Modelling</li>
+          </ul>
+          <div style="margin-top: 1rem;">
+            <a href="<?php echo base_url('submit.php?track=3'); ?>" class="btn btn-primary btn-sm">Submit to Track 03 →</a>
+          </div>
+        </div>
+
+        <!-- Track 4 -->
+        <div id="track-4" class="track-card">
+          <div class="track-header">
+            <span class="track-number">TRACK 04</span>
+            <span class="track-dept">ECE &amp; CSE Collaboration</span>
+          </div>
+          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
+          <p class="track-desc">
+            Focuses on theoretical innovations and real-world implementations in machine learning, deep neural representations, and mathematical optimization models.
+          </p>
+          <div class="track-topics-title">Topics of Interest:</div>
+          <ul class="track-topics-list">
+            <li>Deep Learning Architectures, Transformers &amp; Large Foundation Models</li>
+            <li>Natural Language Processing (NLP) &amp; Cross-Modal Semantic Analysis</li>
+            <li>Computer Vision, Video Analytics, Object Detection &amp; Biometrics</li>
+            <li>Explainable AI (XAI), Algorithmic Fairness &amp; Trustworthy Systems</li>
+            <li>AI in Healthcare Diagnostics, Predictive Clinical Prognosis &amp; Genomics</li>
+            <li>Quantum Computing, Quantum Algorithms &amp; High-Performance Optimization</li>
+            <li>Edge Machine Intelligence &amp; Lightweight Neural Models for Embedded Hardware</li>
           </ul>
           <div style="margin-top: 1rem;">
             <a href="<?php echo base_url('submit.php?track=4'); ?>" class="btn btn-primary btn-sm">Submit to Track 04 →</a>

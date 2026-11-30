@@ -458,32 +458,32 @@ def render_page_2(canv, mode='review'):
     
     tracks = [
         (
-            "TRACK 1: AI & ML & Mathematical Models",
-            "AI & DATA SCIENCE",
-            "Deep Learning & Neural Architectures • Natural Language Processing (NLP) • Computer Vision & Image Recognition • Reinforcement Learning & Autonomous Agents • Explainable AI (XAI) & Algorithmic Fairness • AI in Disease Prognosis & Clinical Diagnostics • Mathematical Optimization & Stochastic Models • Quantum Machine Learning & Neuromorphic Computing.",
-            COLOR_SECONDARY_BLUE,
-            colors.HexColor('#EFF6FF')
-        ),
-        (
-            "TRACK 2: Device, Communication & Sensor Networks",
+            "TRACK 1: Device, Communication & Sensor Networks",
             "5G, IOT & TELECOM",
             "Next-Generation 5G/6G Wireless Architectures • Internet of Things (IoT) & Industrial IoT (IIoT) • Wireless Sensor Networks (WSNs) & Ad-Hoc Systems • Cognitive Radio Networks & Dynamic Spectrum Access • Antenna Design, RF Circuits & Microwave Telemetry • Satellite & Optical Wireless Communication • Smart City Communication Grids • Security & Cryptography in Sensor Networks.",
             COLOR_EMERALD,
             COLOR_EMERALD_LIGHT
         ),
         (
-            "TRACK 3: Energy Engineering & Autonomous System",
+            "TRACK 2: Energy Engineering & Autonomous System",
             "SMART GRIDS & POWER",
             "Smart Grid Automation & Microgrid Management • Renewable Energy Integration (Solar PV, Wind, Hybrid) • Advanced Power Electronics, Inverters & Converters • Electric Vehicle (EV) Powertrains & Fast-Charging Infrastructure • Battery Management Systems (BMS) & Energy Storage • Autonomous Drones, UAVs & Unmanned Systems • Robotics in Industrial Automation & Power Grid Monitoring.",
             COLOR_ACCENT_GOLD,
             COLOR_GOLD_LIGHT
         ),
         (
-            "TRACK 4: Signal Processing & Medical Electronics",
+            "TRACK 3: Signal Processing & Medical Electronics",
             "BIOMEDICAL & HEALTH",
             "Biomedical Signal Telemetry & Acquisition (ECG, EEG, EMG) • Medical Image Segmentation, Reconstruction & Classification (MRI, CT, PET) • Wearable Biosensors & Remote Patient Health Monitoring • Neural Engineering & Brain-Computer Interfaces (BCI) • Health Informatics, Electronic Health Records (EHR) & Telemedicine • Point-of-Care Diagnostic Devices & Bio-MEMS.",
             COLOR_ROSE,
             COLOR_ROSE_LIGHT
+        ),
+        (
+            "TRACK 4: AI & ML & Mathematical Models",
+            "AI & DATA SCIENCE",
+            "Deep Learning & Neural Architectures • Natural Language Processing (NLP) • Computer Vision & Image Recognition • Reinforcement Learning & Autonomous Agents • Explainable AI (XAI) & Algorithmic Fairness • AI in Disease Prognosis & Clinical Diagnostics • Mathematical Optimization & Stochastic Models • Quantum Machine Learning & Neuromorphic Computing.",
+            COLOR_SECONDARY_BLUE,
+            colors.HexColor('#EFF6FF')
         ),
         (
             "TRACK 5: Recent Trends in Science and Technology",
@@ -937,9 +937,8 @@ def render_page_5(canv, mode='review'):
     draw_rounded_card(canv, 36 + col_w + 12, g_y, col_w, g_h, bg_color=COLOR_CARD_BG, border_color=COLOR_EMERALD, radius=6)
     draw_pill(canv, 36 + col_w + 20, g_top - 16, 135, 11, "SUBMISSION PROCESS (CMT)", COLOR_EMERALD, COLOR_WHITE, font_size=6.2, bold=True)
     
-    tbc_cmt = " <i>[Direct link awaiting chair confirmation]</i>" if mode == 'review' else ""
     cmt_txt = f"""• <b>Submission Platform:</b> Microsoft Conference Management Toolkit (CMT).
-    <br/>• <b>Portal URL:</b> <font color='#1E40AF'><b>https://cmt3.research.microsoft.com/</b></font>{tbc_cmt}
+    <br/>• <b>Portal URL:</b> <font color='#1E40AF'><b>https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex</b></font>
     <br/>• <b>Track Selection:</b> Choose from Track 1 through Track 5 during submission.
     <br/>• <b>File Format:</b> Standalone PDF format only (max 10 MB).
     <br/>• <b>Author Consent:</b> Signed copyright declaration required upon paper acceptance.

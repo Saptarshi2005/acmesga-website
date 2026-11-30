@@ -57,7 +57,7 @@ try {
           </div>
           <div class="meta-item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            <div><strong>Organizer:</strong> Depts. of EE, ECE &amp; BME</div>
+            <div><strong>Organizers:</strong> Depts. of ECE, EE &amp; BME</div>
           </div>
         </div>
 
@@ -198,40 +198,40 @@ try {
         <div class="track-card">
           <div class="track-header">
             <span class="track-number">01</span>
-            <span class="track-dept">ECE &amp; CSE</span>
+            <span class="track-dept">ECE Dept</span>
           </div>
-          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
-          <p class="track-desc">Deep Learning, NLP, Computer Vision, Explainable AI (XAI), Quantum Computing, and AI for Healthcare diagnostics.</p>
+          <h3 class="track-title">Device, Communication &amp; Sensor Networks</h3>
+          <p class="track-desc">Next-Gen 5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, and Satellite Communications.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-1'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
 
         <div class="track-card">
           <div class="track-header">
             <span class="track-number">02</span>
-            <span class="track-dept">ECE Dept</span>
+            <span class="track-dept">EE Dept</span>
           </div>
-          <h3 class="track-title">Device, Communication &amp; Sensor Networks</h3>
-          <p class="track-desc">Next-Gen 5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, and Satellite Communications.</p>
+          <h3 class="track-title">Energy Engineering &amp; Autonomous System</h3>
+          <p class="track-desc">Smart Grid Automation, Renewable Energy, Power Electronics, EV Powertrains, Battery Management, and Robotics.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-2'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
 
         <div class="track-card">
           <div class="track-header">
             <span class="track-number">03</span>
-            <span class="track-dept">EE Dept</span>
+            <span class="track-dept">BME Dept</span>
           </div>
-          <h3 class="track-title">Energy Engineering &amp; Autonomous System</h3>
-          <p class="track-desc">Smart Grid Automation, Renewable Energy, Power Electronics, EV Powertrains, Battery Management, and Robotics.</p>
+          <h3 class="track-title">Signal Processing &amp; Medical Electronics</h3>
+          <p class="track-desc">Biomedical Signal Processing (ECG/EEG), Health Informatics, Medical Imaging, Wearables, and Neural Engineering.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-3'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
 
         <div class="track-card">
           <div class="track-header">
             <span class="track-number">04</span>
-            <span class="track-dept">BME Dept</span>
+            <span class="track-dept">ECE &amp; CSE</span>
           </div>
-          <h3 class="track-title">Signal Processing &amp; Medical Electronics</h3>
-          <p class="track-desc">Biomedical Signal Processing (ECG/EEG), Health Informatics, Medical Imaging, Wearables, and Neural Engineering.</p>
+          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
+          <p class="track-desc">Deep Learning, NLP, Computer Vision, Explainable AI (XAI), Quantum Computing, and AI for Healthcare diagnostics.</p>
           <a href="<?php echo base_url('call-for-papers.php#track-4'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
         </div>
 

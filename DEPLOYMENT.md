@@ -1,8 +1,9 @@
-# ACMESGA 2K27 Website — Deployment & Handover Guide
-**3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation**  
+# ACMESGA 2027 Website — Deployment & Handover Guide
+**Third International Conference of Advances in Communication, Medical Electronics and Smart Grid Automation**  
 **Host Institution:** JIS College of Engineering (Autonomous), Kalyani, West Bengal, India  
-**Target URL on College Domain:** `https://www.jiscollege.ac.in/ACMESGA/`  
-**Local XAMPP Testing URL:** `http://localhost/ACMESGA/`
+**Target URL on College Domain:** `https://www.jiscollege.ac.in/ACMESGA/` or `https://www.jiscollege.ac.in/ACMESGA-2027/`  
+**Local XAMPP Testing URL:** `http://localhost/ACMESGA/`  
+**Release Package:** `ACMESGA_2027_Website_Production.zip`
 
 ---
 
@@ -14,26 +15,49 @@ The Principal & Web Administration Committee
 JIS College of Engineering (Autonomous)
 Kalyani, Nadia, West Bengal 741235
 
-Subject: Handover of Redesigned 2027 International Conference Website (ACMESGA 2K27)
+Subject: Handover of the Official ACMESGA 2027 Conference Website Package
 
 Respected Authorities,
 
-We are pleased to deliver the complete, production-ready website package for the 3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation (ACMESGA 2K27 / ACMEmega 2K27).
+We are pleased to deliver the complete, production-ready website package for the Third International Conference of Advances in Communication, Medical Electronics and Smart Grid Automation (ACMESGA 2027).
 
-This redesign replaces the legacy 2025 conference pages with an international, mobile-responsive, and WCAG 2.1 AA/AAA accessible portal built specifically for hosting under https://www.jiscollege.ac.in/ACMESGA/.
+This release is fully aligned with the official ACMESGA 2027 conference poster and brochure. It is production-tested for deployment under Apache / XAMPP (both in a subdirectory such as /ACMESGA/ or /ACMESGA-2027/ and at the site root).
 
-Key Improvements:
-1. Official Institutional Branding: Integration of the verified JIS College of Engineering logo (from jiscollege.ac.in), crest, and official colors (Navy #001E54 and Emblem Amber #D97706).
-2. Two-Tier Academic Navigation: A dedicated branding bar and separate full-width navigation bar that eliminates header crowding on laptops, tablets, and phones.
-3. Dual-Mode Deployment: Can be hosted as a lightweight portable static site (HTML/CSS/JS) or as a full-stack PHP application with MySQL/SQLite database for author manuscript submissions, delegate registration receipts, and an executive administration desk.
-4. Comprehensive Research Tracks & Downloads: Interactive milestone timeline, 5 technical tracks, and verified downloadable assets (Call for Papers PDF, Word & LaTeX paper templates, and academic copyright transfer form).
-5. Committee Portraits & Publication Channel: High-resolution portraits for conference leadership, conveners, and advisory board; official integration of **Atlantis Press, part of Springer Nature** with official vector lockup.
+Key Highlights & Verified Specifications:
+1. Conference Title & Schedule:
+   - Full Title: Third International Conference of Advances in Communication, Medical Electronics and Smart Grid Automation
+   - Short Name: ACMESGA 2027
+   - Dates: 23–24 April 2027 | Mode: Hybrid (In-Person at JISCE Kalyani & Online Virtual)
+   - Organizers: Departments of Electronics & Communication Engineering (ECE), Electrical Engineering (EE), and Biomedical Engineering (BME), JIS College of Engineering
+2. Approved Conference Tracks (Exact Order 1–5):
+   - Track 1: Device, Communication & Sensor Networks (Dept. of ECE)
+   - Track 2: Energy Engineering & Autonomous System (Dept. of EE)
+   - Track 3: Signal Processing & Medical Electronics (Dept. of BME)
+   - Track 4: AI & ML & Mathematical Models (ECE & CSE Collaboration)
+   - Track 5: Recent Trends in Science and Technology (Interdisciplinary)
+3. Microsoft CMT Paper Submission Integration:
+   - Official Direct Login URL: https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex
+   - Scannable QR Code: High-resolution "Scan to submit" QR code verified from the official poster and embedded on the submission page beside the clickable direct action button for desktop and mobile authors.
+4. Committee Leadership:
+   - General Chair: Prof. (Dr.) Partha Sarkar, Principal, JISCE
+   - Convener: Dr. Moumita Pal, Head of ECE (head_ece@jisgroup.org)
+   - Co-Conveners: Dr. Alok Kumar Shrivastav, Head of EE & Dr. Karabi Ganguly, Head of BME
+   - Verified portraits for Chief Patron Sardar Taranjit Singh, Patrons, Conveners, and International Advisory Board.
+5. Publisher & Indexing Compliance:
+   - Proceedings: Advances in Engineering Research, published by Atlantis Press, part of Springer Nature.
+   - Exact Approved Wording: "Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, subject to the publisher’s scope and quality requirements." No guaranteed indexing claims exist on 2027 pages.
+6. Downloads Center:
+   - Official Call for Papers Poster / Flyer PDF & High-Res PNG (ACMESGA_2027_Call_For_Papers_Flyer.pdf)
+   - Comprehensive 6-Page Conference Brochure (ACMESGA_2027_Call_For_Papers_Brochure.pdf)
+   - Word (.docx) & LaTeX (.zip) manuscript preparation templates
+   - Official Author Copyright Transfer Agreement (.pdf)
 
-Please review the attached package and authorize public domain activation according to your deployment schedule.
+Package Deliverable:
+ACMESGA_2027_Website_Production.zip (Clean release without OS artifacts, ready for unzipping into htdocs).
 
 Sincerely,
-Senior Frontend Developer & UI/UX Specialist
-Antigravity Pair-Programming Team
+Senior Web Development Team
+JIS College of Engineering ACMESGA Technical Committee
 ```
 
 ---
@@ -44,14 +68,14 @@ Antigravity Pair-Programming Team
 - **Web Server:** Apache 2.4+ (or Nginx) with `mod_rewrite`, `mod_deflate`, and `mod_headers` enabled.
 - **PHP Version (If using Full-Stack features):** PHP 8.0 to 8.3 with `pdo_mysql` or `pdo_sqlite`.
 - **Target Directory:**
-  Upload the unpacked files into the `/ACMESGA/` directory under your web root:
+  Upload the unpacked files into the `/ACMESGA/` (or `/ACMESGA-2027/`) directory under your web root:
   - Apache / cPanel default: `/public_html/ACMESGA/` or `/var/www/html/ACMESGA/`
-  - Ensure `index.html` (or `index.php`) is located directly inside the `/ACMESGA/` directory.
+  - Ensure `index.html` and `index.php` are located directly inside the `/ACMESGA/` directory.
 
 ### Local XAMPP Testing Environment
 - **XAMPP Document Root:**
-  - **macOS:** `/Applications/XAMPP/xamppfiles/htdocs/ACMESGA/`
   - **Windows:** `C:\xampp\htdocs\ACMESGA\`
+  - **macOS:** `/Applications/XAMPP/xamppfiles/htdocs/ACMESGA/`
   - **Linux:** `/opt/lampp/htdocs/ACMESGA/`
 - **Working Local URL:** `http://localhost/ACMESGA/`
 
@@ -102,15 +126,26 @@ RewriteRule ^brochure\.pdf$ assets/downloads/ACMESGA_2027_Call_For_Papers_Brochu
 
 ## 4. Verification Checklist After Upload
 
-1. **Homepage Loading:** Navigate to `https://www.jiscollege.ac.in/ACMESGA/` (or `http://localhost/ACMESGA/`). Verify that the official JIS College of Engineering logo renders crisply with no horizontal or vertical overflow.
+1. **Homepage Loading:** Navigate to `https://www.jiscollege.ac.in/ACMESGA/` (or `http://localhost/ACMESGA/`). Verify that the official JIS College of Engineering logo and crest render crisply with no horizontal or vertical overflow.
 2. **Navigation Links:** Click across each section (**About**, **Call for Papers**, **Important Dates**, **Submission & Fees**, **Programme**, **Committee**, **Venue & Contact**, **Downloads**, **Archive**).
-3. **Download Verification:** In the **Downloads** section, test downloading:
-   - Call for Papers Brochure (`.pdf`)
+3. **Microsoft CMT & QR Code:**
+   - Verify the "Open Microsoft CMT" button navigates to:  
+     `https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex`
+   - Test scanning the "Scan to submit" QR code with a mobile smartphone camera; it opens the Microsoft CMT portal directly.
+4. **Conference Tracks:** Confirm Track 1 through 5 order:
+   1. Device, Communication & Sensor Networks
+   2. Energy Engineering & Autonomous System
+   3. Signal Processing & Medical Electronics
+   4. AI & ML & Mathematical Models
+   5. Recent Trends in Science and Technology
+5. **Download Verification:** In the **Downloads** section, test downloading:
+   - Official Call for Papers Poster / Flyer (`.pdf` and `.png`)
+   - Comprehensive Conference Brochure (`.pdf`)
    - Word Paper Template (`.docx`)
    - LaTeX Template (`.zip`)
    - Copyright Transfer Agreement (`.pdf`)
-4. **Mobile Responsiveness:** Resize the browser window below 1080px and 640px (or open on a smartphone). Confirm that the mobile drawer opens smoothly upon tapping the hamburger icon, and all links work.
-5. **Accessibility Controls:** Test the **Contrast** toggle and **A- / A / A+** font scaling buttons on the right side of the header.
+6. **Mobile Responsiveness:** Confirm that the mobile drawer opens smoothly upon tapping the hamburger icon, and all touch targets are at least 48px.
+7. **Accessibility Controls:** Test the **Contrast** toggle and **A- / A / A+** font scaling buttons on the right side of the header.
 
 ---
 
@@ -120,13 +155,3 @@ If you ever need to revert to the previous conference edition:
 1. Maintain a backup copy of your previous directory as `/ACMESGA_backup_YYYYMMDD/`.
 2. To rollback, rename the current `/ACMESGA/` folder to `/ACMESGA_2027_draft/` and restore `/ACMESGA_backup_YYYYMMDD/` to `/ACMESGA/`.
 3. Flush any server-side opcode or CDN cache (e.g. Cloudflare / LiteSpeed).
-
----
-
-## 6. Outstanding Content Approvals (Pre-Publication Checklist)
-
-Before public launch, the college authorities should review and confirm:
-1. **CMT / EasyChair Submission Link:** Once the Microsoft CMT or EasyChair portal URL is activated for the 2027 edition, update the submission button link.
-2. **Bank Account Details:** Confirm the beneficiary account number, IFSC, and UPI ID for Indian delegates (currently assigned to JIS College of Engineering, PNB Kalyani).
-3. **Keynote Speaker Final Availability:** Confirm the travel itinerary and dates for the 4 international keynote speakers.
-4. **Conference Proceedings Agreement:** Finalize the publisher contract with **Atlantis Press, part of Springer Nature** before advertising the final proceedings series/volume code. Note: the legacy conference brochure files should be re-distributed once formal contract signing is completed.

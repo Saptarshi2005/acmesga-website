@@ -7,6 +7,7 @@ Generate Official Downloadable Documents for ACMESGA 2K27:
 4. Author Copyright Transfer Form (PDF via ReportLab)
 """
 import os
+import shutil
 import zipfile
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
@@ -82,11 +83,11 @@ story.append(Spacer(1, 10))
 story.append(Paragraph("CONFERENCE TRACKS", h2_style))
 track_data = [
     [Paragraph("<b>Track</b>", body_style), Paragraph("<b>Research Scope</b>", body_style)],
-    [Paragraph("<b>Track 1: AI, ML & Mathematical Models</b>", body_style), Paragraph("Deep Learning, NLP, Computer Vision, Explainable AI, Quantum Computing, Healthcare AI.", body_style)],
-    [Paragraph("<b>Track 2: Device, Comm & Sensor Networks</b>", body_style), Paragraph("5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, Satellite Comm.", body_style)],
-    [Paragraph("<b>Track 3: Energy Engineering & Smart Grids</b>", body_style), Paragraph("Smart Microgrids, Renewable Integration, Power Electronics, EV Infrastructure, Robotics & Drones.", body_style)],
-    [Paragraph("<b>Track 4: Signal Processing & Medical Electronics</b>", body_style), Paragraph("Biomedical Signal Telemetry (ECG/EEG), Health Informatics, Medical Imaging, Wearables, Neural Interfaces.", body_style)],
-    [Paragraph("<b>Track 5: Recent Trends in Science & Technology</b>", body_style), Paragraph("Cybersecurity, Blockchain, Nanotechnology, AR/VR, Digital Twins, Green Sustainable Computing.", body_style)]
+    [Paragraph("<b>Track 1: Device, Comm &amp; Sensor Networks</b>", body_style), Paragraph("5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, Satellite Comm.", body_style)],
+    [Paragraph("<b>Track 2: Energy Engineering &amp; Autonomous System</b>", body_style), Paragraph("Smart Microgrids, Renewable Integration, Power Electronics, EV Infrastructure, Robotics &amp; Drones.", body_style)],
+    [Paragraph("<b>Track 3: Signal Processing &amp; Medical Electronics</b>", body_style), Paragraph("Biomedical Signal Telemetry (ECG/EEG), Health Informatics, Medical Imaging, Wearables, Neural Interfaces.", body_style)],
+    [Paragraph("<b>Track 4: AI &amp; ML &amp; Mathematical Models</b>", body_style), Paragraph("Deep Learning, NLP, Computer Vision, Explainable AI, Quantum Computing, Healthcare AI.", body_style)],
+    [Paragraph("<b>Track 5: Recent Trends in Science and Technology</b>", body_style), Paragraph("Cybersecurity, Blockchain, Nanotechnology, AR/VR, Digital Twins, Green Sustainable Computing.", body_style)]
 ]
 t = Table(track_data, colWidths=[200, 330])
 t.setStyle(TableStyle([
@@ -124,8 +125,13 @@ story.append(Spacer(1, 15))
 story.append(Paragraph("CONFERENCE SECRETARIAT & CONTACTS", h2_style))
 story.append(Paragraph("<b>Official Email:</b> acmesga@jiscollege.ac.in<br/><b>Convener:</b> Dr. Moumita Pal (ECE) — head_ece@jisgroup.org<br/><b>Co-Conveners:</b> Dr. Alok Kumar Shrivastav (EE) & Dr. Karabi Ganguly (BME)<br/><b>General Chair:</b> Prof. (Dr.) Partha Sarkar, Principal, JISCE<br/><b>Proceedings Series:</b> Advances in Engineering Research (Atlantis Press / Springer Nature)<br/><b>Venue:</b> Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India", body_style))
 
-doc.build(story)
-print(f"Generated {brochure_path}")
+digital_brochure = "assets/downloads/ACMESGA_2027_Brochure_Digital.pdf"
+if os.path.exists(digital_brochure):
+    shutil.copyfile(digital_brochure, brochure_path)
+    print(f"Copied comprehensive 6-page brochure to {brochure_path}")
+else:
+    doc.build(story)
+    print(f"Generated {brochure_path}")
 
 
 # -------------------------------------------------------------
@@ -269,7 +275,7 @@ Compilation Instructions:
 - Run pdflatex twice to resolve cross-references
 
 Upload your finalized PDF to the official Microsoft CMT portal:
-https://cmt3.research.microsoft.com/
+https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex
 """
 
 with zipfile.ZipFile(latex_zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
