@@ -41,6 +41,7 @@ const CONFERENCE_DATA = {
     "jisGroupUrl": "https://www.jisgroup.org/",
     "cmtSubmissionUrl": "https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex",
     "cmtTrackId": "ACMESGA2027",
+    "reviewerFormUrl": "https://forms.gle/6rHZQkwgzc9CTjSF8",
     "maintenanceCredit": "Maintained by Saptarshi Majumder",
     "linkedinUrl": "https://www.linkedin.com/in/saptarshi-majumder-061b15267"
   },
@@ -351,30 +352,14 @@ const CONFERENCE_DATA = {
     "note": "ACMESGA 2027 takes place on 23–24 April 2027 in hybrid mode (in-person at JIS College of Engineering, Kalyani and virtual sessions). Session allocations will follow the 15 March 2027 camera-ready & registration milestone."
   },
   "committee": {
-    "leadership": [
+    "chiefPatron": [
       {
         "name": "Sardar Taranjit Singh",
         "role": "Chief Patron",
         "designation": "Managing Director, JIS Group Educational Initiatives",
         "affiliation": "JIS Group, Kolkata, India",
-        "category": "leadership",
+        "category": "chief-patron",
         "photo": "assets/images/committee/taranjit_singh.jpg"
-      },
-      {
-        "name": "Prof. (Dr.) Partha Sarkar",
-        "role": "General Chair & Principal",
-        "designation": "Principal, JIS College of Engineering (Autonomous)",
-        "affiliation": "JIS College of Engineering, Kalyani, West Bengal",
-        "category": "leadership",
-        "photo": "assets/images/committee/partha_sarkar.jpg"
-      },
-      {
-        "name": "Prof. (Dr.) Bidyadhar Subudhi",
-        "role": "Programme Chair",
-        "designation": "Director, National Institute of Technology (NIT) Warangal",
-        "affiliation": "Fellow INAE, Fellow IET (UK)",
-        "category": "leadership",
-        "photo": "assets/images/committee/bidyadhar_subudhi.jpg"
       }
     ],
     "patrons": [
@@ -419,33 +404,24 @@ const CONFERENCE_DATA = {
         "photo": ""
       }
     ],
-    "conveners": [
+    "generalChair": [
       {
-        "name": "Dr. Moumita Pal",
-        "role": "Convener",
-        "designation": "Associate Professor & HOD, Dept. of Electronics & Communication Engg.",
-        "affiliation": "JIS College of Engineering, Kalyani",
-        "email": "head_ece@jisgroup.org",
-        "category": "conveners",
-        "photo": "assets/images/committee/moumita_pal.jpg"
-      },
+        "name": "Prof. (Dr.) Partha Sarkar",
+        "role": "General Chair & Principal",
+        "designation": "Principal, JIS College of Engineering (Autonomous)",
+        "affiliation": "JIS College of Engineering, Kalyani, West Bengal",
+        "category": "general-chair",
+        "photo": "assets/images/committee/partha_sarkar.jpg"
+      }
+    ],
+    "programmeChair": [
       {
-        "name": "Dr. Alok Kumar Shrivastav",
-        "role": "Co-Convener",
-        "designation": "Associate Professor & HOD, Dept. of Electrical Engineering",
-        "affiliation": "JIS College of Engineering, Kalyani",
-        "email": "head_ee@jiscollege.ac.in",
-        "category": "conveners",
-        "photo": ""
-      },
-      {
-        "name": "Dr. Karabi Ganguly",
-        "role": "Co-Convener",
-        "designation": "Associate Professor & HOD, Dept. of Biomedical Engineering",
-        "affiliation": "JIS College of Engineering, Kalyani",
-        "email": "head_bme@jisgroup.org",
-        "category": "conveners",
-        "photo": ""
+        "name": "Prof. (Dr.) Bidyadhar Subudhi",
+        "role": "Programme Chair",
+        "designation": "Director, National Institute of Technology (NIT) Warangal",
+        "affiliation": "Fellow INAE, Fellow IET (UK)",
+        "category": "programme-chair",
+        "photo": "assets/images/committee/bidyadhar_subudhi.jpg"
       }
     ],
     "internationalAdvisory": [
@@ -603,6 +579,41 @@ const CONFERENCE_DATA = {
         "role": "National Advisory (Industry)",
         "photo": ""
       }
+    ],
+    "proceedingsEditorsStatus": {
+      "announced": false,
+      "statusMessage": "Conference Proceedings Editors will be announced soon.",
+      "note": "Official Conference Proceedings Editors names, institutional affiliations, and verified biographies are awaiting confirmation from the conference secretariat."
+    },
+    "proceedingsEditors": [],
+    "conveners": [
+      {
+        "name": "Dr. Moumita Pal",
+        "role": "Convener",
+        "designation": "Associate Professor & HOD, Dept. of Electronics & Communication Engg.",
+        "affiliation": "JIS College of Engineering, Kalyani",
+        "email": "head_ece@jisgroup.org",
+        "category": "conveners",
+        "photo": "assets/images/committee/moumita_pal.jpg"
+      },
+      {
+        "name": "Dr. Alok Kumar Shrivastav",
+        "role": "Co-Convener",
+        "designation": "Associate Professor & HOD, Dept. of Electrical Engineering",
+        "affiliation": "JIS College of Engineering, Kalyani",
+        "email": "head_ee@jiscollege.ac.in",
+        "category": "conveners",
+        "photo": ""
+      },
+      {
+        "name": "Dr. Karabi Ganguly",
+        "role": "Co-Convener",
+        "designation": "Associate Professor & HOD, Dept. of Biomedical Engineering",
+        "affiliation": "JIS College of Engineering, Kalyani",
+        "email": "head_bme@jisgroup.org",
+        "category": "conveners",
+        "photo": ""
+      }
     ]
   },
   "downloads": [
@@ -610,6 +621,7 @@ const CONFERENCE_DATA = {
       "id": "poster-pdf",
       "title": "Official ACMESGA 2027 Call for Papers Poster (PDF)",
       "format": "PDF",
+      "mimeLabel": "Portable Document Format (.pdf)",
       "filename": "assets/downloads/ACMESGA_2027_Official_Poster.pdf",
       "description": "Approved 2027 conference poster containing track order 1–5, publication details, important dates, and Microsoft CMT submission QR code.",
       "category": "Official Poster"
@@ -618,33 +630,21 @@ const CONFERENCE_DATA = {
       "id": "brochure-pdf",
       "title": "ACMESGA 2027 Conference Brochure",
       "format": "PDF",
+      "mimeLabel": "Portable Document Format (.pdf)",
       "filename": "assets/downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf",
       "description": "Updated 2027 conference brochure aligned with confirmed dates, track order 1–5, registration fees, and Atlantis Press publication policy.",
       "category": "Brochure"
     },
     {
-      "id": "word-template",
-      "title": "Manuscript Formatting Template (Microsoft Word)",
-      "format": "DOCX",
-      "filename": "assets/downloads/ACMESGA_2027_Paper_Template_Word.docx",
-      "description": "Reference dual-column manuscript formatting guide in Microsoft Word (.docx). Confirm publisher-specific final layout instructions prior to camera-ready submission.",
-      "category": "Author Kit"
-    },
-    {
-      "id": "latex-template",
-      "title": "LaTeX Manuscript Template Package",
-      "format": "ZIP",
-      "filename": "assets/downloads/ACMESGA_2027_LaTeX_Template.zip",
-      "description": "Reference LaTeX preparation archive (.tex, .bib, README) aligned with ACMESGA 2027 submission guidelines.",
-      "category": "Author Kit"
-    },
-    {
-      "id": "copyright-form",
-      "title": "Author Consent & Copyright Transfer Form",
-      "format": "PDF",
-      "filename": "assets/downloads/ACMESGA_2027_Copyright_Transfer_Form.pdf",
-      "description": "Author consent reference form for ACMESGA 2027; final publisher-issued consent form applies upon paper acceptance.",
-      "category": "Author Kit"
+      "id": "springer-template",
+      "title": "Springer Nature Manuscript Template",
+      "format": "DOCM",
+      "mimeLabel": "Microsoft Word — Macro-enabled Document (.docm)",
+      "filename": "assets/downloads/splnproc2311_mac.docm",
+      "sha256": "5f65f0c2103805bf7344f6c92d8ba64b39de5c32e5b0f965702cd1146f87b2f8",
+      "description": "Download the supplied conference manuscript template for preparing your research paper according to the prescribed manuscript formatting guidelines.",
+      "category": "Manuscript Template",
+      "buttonLabel": "Download Manuscript Template"
     }
   ],
   "faq": [

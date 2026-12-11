@@ -1,0 +1,255 @@
+{
+  "leadership": [
+    {
+      "name": "Sardar Taranjit Singh",
+      "role": "Chief Patron",
+      "designation": "Managing Director, JIS Group Educational Initiatives",
+      "affiliation": "JIS Group, Kolkata, India",
+      "category": "leadership",
+      "photo": "assets/images/committee/taranjit_singh.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Partha Sarkar",
+      "role": "General Chair & Principal",
+      "designation": "Principal, JIS College of Engineering (Autonomous)",
+      "affiliation": "JIS College of Engineering, Kalyani, West Bengal",
+      "category": "leadership",
+      "photo": "assets/images/committee/partha_sarkar.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Bidyadhar Subudhi",
+      "role": "Programme Chair",
+      "designation": "Director, National Institute of Technology (NIT) Warangal",
+      "affiliation": "Fellow INAE, Fellow IET (UK)",
+      "category": "leadership",
+      "photo": "assets/images/committee/bidyadhar_subudhi.jpg"
+    }
+  ],
+  "patrons": [
+    {
+      "name": "Sardar Haranjit Singh",
+      "designation": "Patron, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Sardar Amrik Singh",
+      "designation": "Patron, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Simarpreet Singh",
+      "designation": "Director, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Ms. Manpreet Kaur",
+      "designation": "Patron, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Ms. Jaspreet Kaur",
+      "designation": "Patron, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Harjot Singh",
+      "designation": "Director, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Amanjot Singh",
+      "designation": "Director, JIS Group",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Anmol Singh Narula",
+      "designation": "Director, JIS Group",
+      "photo": ""
+    }
+  ],
+  "conveners": [
+    {
+      "name": "Dr. Moumita Pal",
+      "role": "Convener",
+      "designation": "Associate Professor & HOD, Dept. of Electronics & Communication Engg.",
+      "affiliation": "JIS College of Engineering, Kalyani",
+      "email": "head_ece@jisgroup.org",
+      "category": "conveners",
+      "photo": "assets/images/committee/moumita_pal.jpg"
+    },
+    {
+      "name": "Dr. Alok Kumar Shrivastav",
+      "role": "Co-Convener",
+      "designation": "Associate Professor & HOD, Dept. of Electrical Engineering",
+      "affiliation": "JIS College of Engineering, Kalyani",
+      "email": "head_ee@jiscollege.ac.in",
+      "category": "conveners",
+      "photo": ""
+    },
+    {
+      "name": "Dr. Karabi Ganguly",
+      "role": "Co-Convener",
+      "designation": "Associate Professor & HOD, Dept. of Biomedical Engineering",
+      "affiliation": "JIS College of Engineering, Kalyani",
+      "email": "head_bme@jisgroup.org",
+      "category": "conveners",
+      "photo": ""
+    }
+  ],
+  "internationalAdvisory": [
+    {
+      "name": "Prof. Dr. Christian Rehtanz",
+      "affiliation": "TU Dortmund University, Germany",
+      "role": "International Advisory",
+      "photo": "assets/images/committee/christian_rehtanz.jpg"
+    },
+    {
+      "name": "Prof. Dr. David Infield",
+      "affiliation": "University of Strathclyde, Glasgow, UK",
+      "role": "International Advisory",
+      "photo": "assets/images/committee/david_infield.jpg"
+    },
+    {
+      "name": "Prof. Dr. Gabriele Grandi",
+      "affiliation": "University of Bologna, Italy",
+      "role": "International Advisory",
+      "photo": "assets/images/committee/gabriele_grandi.jpg"
+    },
+    {
+      "name": "Prof. Dr. Stig Munk-Nielsen",
+      "affiliation": "Aalborg University, Denmark",
+      "role": "International Advisory",
+      "photo": "assets/images/committee/stig_munk_nielsen.jpg"
+    },
+    {
+      "name": "Prof. Dr. Wang Lipo",
+      "affiliation": "Nanyang Technological University (NTU), Singapore",
+      "role": "International Advisory",
+      "photo": "assets/images/committee/wang_lipo.jpg"
+    },
+    {
+      "name": "Prof. Dr. Sekhar Bhattacharya",
+      "affiliation": "KAUST, Saudi Arabia",
+      "role": "International Advisory",
+      "photo": ""
+    },
+    {
+      "name": "Prof. Dr. Barbara Montanari",
+      "affiliation": "STFC Daresbury Laboratory, UK",
+      "role": "International Advisory",
+      "photo": "assets/images/committee/barbara_montanari.jpg"
+    },
+    {
+      "name": "Prof. Dr. Joseph Olorunfemiojo",
+      "affiliation": "Tennessee Technological University, USA",
+      "role": "International Advisory",
+      "photo": ""
+    },
+    {
+      "name": "Prof. Dr. Marta Zurek-Mortka",
+      "affiliation": "Lukasiewicz Research Network, Poland",
+      "role": "International Advisory",
+      "photo": ""
+    }
+  ],
+  "nationalAdvisoryAcademic": [
+    {
+      "name": "Prof. (Dr.) Partha Sarathi Mallick",
+      "affiliation": "Pro Vice-Chancellor, VIT Vellore",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/partha_sarathi_mallick.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) P. K. Sadhu",
+      "affiliation": "Senior Professor, IIT (ISM) Dhanbad",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/pk_sadhu.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Arockia Rajan A",
+      "affiliation": "Professor, IIT Madras",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/arockia_rajan.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Soumya Ranjan Mohanty",
+      "affiliation": "Professor, IIT BHU Varanasi",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/soumya_ranjan_mohanty.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Kailash Chandra Ray",
+      "affiliation": "Professor, IIT Patna",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/kailash_chandra_ray.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Kaushik Nayak",
+      "affiliation": "Professor, IIT Hyderabad",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/kaushik_nayak.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Priyadarsi De",
+      "affiliation": "IISER Kolkata",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/priyadarsi_de.jpg"
+    },
+    {
+      "name": "Prof. (Dr.) Kaushik Ganguly",
+      "affiliation": "Jadavpur University",
+      "role": "National Advisory (Academic)",
+      "photo": ""
+    },
+    {
+      "name": "Prof. (Dr.) Subhasis Bhaumik",
+      "affiliation": "IIEST Shibpur",
+      "role": "National Advisory (Academic)",
+      "photo": ""
+    },
+    {
+      "name": "Prof. (Dr.) Angsuman Sarkar",
+      "affiliation": "Kalyani Government Engineering College (KGEC)",
+      "role": "National Advisory (Academic)",
+      "photo": "assets/images/committee/angsuman_sarkar.jpg"
+    }
+  ],
+  "nationalAdvisoryIndustry": [
+    {
+      "name": "Dr. Debobrata Nayak",
+      "affiliation": "Director Cyber Security, PwC India",
+      "role": "National Advisory (Industry)",
+      "photo": "assets/images/committee/debobrata_nayak.jpg"
+    },
+    {
+      "name": "Mr. Saikat Roy",
+      "affiliation": "Tata Consultancy Services (TCS)",
+      "role": "National Advisory (Industry)",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Manjit Nayak",
+      "affiliation": "Director, STPI Kolkata",
+      "role": "National Advisory (Industry)",
+      "photo": ""
+    },
+    {
+      "name": "Dr. Soumya Ghosh",
+      "affiliation": "Lead Scientist, GE Global Research",
+      "role": "National Advisory (Industry)",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Subarna Kanti Das",
+      "affiliation": "ITC Limited",
+      "role": "National Advisory (Industry)",
+      "photo": ""
+    },
+    {
+      "name": "Dr. Soumitra Mukhapadhhay",
+      "affiliation": "GE Healthcare",
+      "role": "National Advisory (Industry)",
+      "photo": ""
+    }
+  ]
+}

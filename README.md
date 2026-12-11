@@ -27,7 +27,7 @@ acmega_website/
 │   ├── js/main.js                   # Countdown, tracks search/filter, 12-case fee calc, FAQ, modal
 │   ├── logos/                       # Verified institutional & publisher marks from poster
 │   ├── images/                      # Official poster preview, verified CMT QR, campus & committee portraits
-│   └── downloads/                   # Official Poster PDF, updated Brochure PDF, Word/LaTeX templates
+│   └── downloads/                   # Official Poster PDF, updated Brochure PDF, Springer Nature template (.docm)
 ├── config/
 │   ├── conference.json              # Single source of truth (dates, tracks 1-5, fees x12, committee)
 │   └── config.php                   # Env-driven config, CSRF, rate limit, sanitization, base path

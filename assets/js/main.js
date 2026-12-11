@@ -323,12 +323,19 @@
     function filter() {
       const q = (search ? search.value : '').trim().toLowerCase();
       let visible = 0;
+      const blocks = document.querySelectorAll('.committee-section-block');
       cards.forEach((card) => {
         const grp = card.getAttribute('data-group') || '';
         const txt = (card.textContent || '').toLowerCase();
         const show = (activeGroup === 'all' || grp === activeGroup) && (q === '' || txt.includes(q));
         card.style.display = show ? '' : 'none';
         if (show) visible++;
+      });
+      blocks.forEach((blk) => {
+        const hasVisible = Array.from(blk.querySelectorAll('.committee-member-card')).some(
+          (c) => c.style.display !== 'none'
+        );
+        blk.style.display = hasVisible ? '' : 'none';
       });
       if (count) count.textContent = `Showing ${visible} of ${cards.length} committee entries`;
     }

@@ -84,16 +84,27 @@ require_once __DIR__ . '/includes/header.php';
 
         <div class="card">
           <span class="section-tag">Author Resources</span>
-          <h3 style="margin: 0 0 0.65rem 0; font-size: 1.15rem;">Templates &amp; Poster</h3>
+          <h3 style="margin: 0 0 0.65rem 0; font-size: 1.15rem;">Manuscript Template &amp; Poster</h3>
           <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 0 0 0.85rem 0;">
-            Access conference templates, consent form, and official poster PDF:
+            Download the supplied Springer Nature manuscript template (<code>.docm</code>), brochure, and official poster PDF:
           </p>
-          <div style="display: flex; flex-direction: column; gap: 0.55rem;">
-            <?php foreach ($conf['downloads'] as $dl): ?>
-              <a href="<?php echo e(base_url($dl['filename'])); ?>" class="btn btn-outline btn-sm" style="justify-content: flex-start;" download>
-                📥 <?php echo e($dl['format']); ?> — <?php echo e($dl['title']); ?>
+          <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.15rem;">
+            <?php foreach ($conf['downloads'] as $dl):
+              $isTpl = ($dl['id'] ?? '') === 'springer-template';
+              $btnText = $dl['buttonLabel'] ?? ($dl['format'] . ' — ' . $dl['title']);
+            ?>
+              <a href="<?php echo e(base_url($dl['filename'])); ?>" class="btn <?php echo $isTpl ? 'btn-primary' : 'btn-outline'; ?> btn-sm" style="justify-content: flex-start;" download>
+                📥 <?php echo e($btnText); ?> (<?php echo e($dl['format']); ?>)
               </a>
             <?php endforeach; ?>
+          </div>
+          <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+              <strong>Call for Reviewers:</strong> Experts invited to join peer review.
+            </div>
+            <a href="<?php echo e($meta['reviewerFormUrl']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-accent btn-sm">
+              Apply as a Reviewer ↗
+            </a>
           </div>
         </div>
       </div>

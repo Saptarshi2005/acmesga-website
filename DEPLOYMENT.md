@@ -34,9 +34,11 @@
    ```sh
    chmod 750 database uploads uploads/manuscripts uploads/receipts
    ```
-5. **Apache Verification:**
-   Verify `.htaccess` rules are active (`AllowOverride All` in Apache vhost) so `config/`, `database/`, `includes/`, and `.env` return HTTP `403 Forbidden` if requested directly.
+5. **Apache Verification & Macro-Enabled Template Headers:**
+   Verify `.htaccess` rules are active (`AllowOverride All` in Apache vhost) so `config/`, `database/`, `includes/`, and `.env` return HTTP `403 Forbidden` if requested directly, and ensure `mod_headers` is enabled so `assets/downloads/splnproc2311_mac.docm` is served with `Content-Disposition: attachment`, MIME type `application/vnd.ms-word.document.macroEnabled.12`, and `X-Content-Type-Options: nosniff`.
    *(If deploying on Nginx instead of Apache, add `location ~* /(config|database|includes|backups|source_materials|scripts|documentation|tests)/ { deny all; }` and `try_files $uri $uri/ /ACMESGA-2027/index.php?$query_string;`.)*
+6. **External Links Check Before Going Live:**
+   Confirm that the external Reviewer Google Form (`https://forms.gle/6rHZQkwgzc9CTjSF8`) permissions match organizing committee expectations (currently displays `"Sign in to continue"` to signed-out visitors) and confirm *Advances in Engineering Research* compatibility of `splnproc2311_mac.docm`.
 
 ---
 

@@ -8,6 +8,7 @@ Checks:
 4. Live HTTP verification against local static server (http://127.0.0.1:8080/)
 5. Production ZIP cleanliness verification
 """
+import hashlib
 import json
 import os
 import re
@@ -76,6 +77,33 @@ expected_12 = [
 fee_ok = all(cats[c][p][r]["formatted"] == val for c, p, r, val in expected_12)
 check(fee_ok, "All 12 registration fee combinations match conference_registration_fee.docx")
 
+# 1b. Committee 8-section hierarchy & before/after preservation check
+comm = conf["committee"]
+expected_comm_keys = [
+    "chiefPatron", "patrons", "generalChair", "programmeChair",
+    "internationalAdvisory", "nationalAdvisoryAcademic", "nationalAdvisoryIndustry",
+    "proceedingsEditorsStatus", "proceedingsEditors", "conveners"
+]
+check(list(comm.keys()) == expected_comm_keys, "config/conference.json committee keys follow exact 01-08 hierarchy")
+check(len(comm["chiefPatron"]) == 1 and comm["chiefPatron"][0]["name"] == "Sardar Taranjit Singh", "01. Chief Patron preserved")
+check(len(comm["patrons"]) == 8, "02. All 8 Patrons preserved")
+check(len(comm["generalChair"]) == 1 and comm["generalChair"][0]["name"] == "Prof. (Dr.) Partha Sarkar", "03. General Chair preserved")
+check(len(comm["programmeChair"]) == 1 and comm["programmeChair"][0]["name"] == "Prof. (Dr.) Bidyadhar Subudhi", "04. Programme Chair preserved")
+check(len(comm["internationalAdvisory"]) == 9, "05. All 9 International Advisory members preserved")
+check(len(comm["nationalAdvisoryAcademic"]) == 10 and len(comm["nationalAdvisoryIndustry"]) == 6, "06. All 16 National Advisory members (10 Acad + 6 Ind) preserved")
+check(len(comm["conveners"]) == 3 and comm["conveners"][0]["name"] == "Dr. Moumita Pal", "08. Conveners (Dr. Moumita Pal Convener + 2 Co-Conveners) preserved")
+
+# Verify DOCM template integrity & absence of obsolete LaTeX/Copyright files
+expected_docm_sha = "5f65f0c2103805bf7344f6c92d8ba64b39de5c32e5b0f965702cd1146f87b2f8"
+docm_path = os.path.join(ROOT, "assets", "downloads", "splnproc2311_mac.docm")
+check(os.path.isfile(docm_path), "Supplied splnproc2311_mac.docm present in assets/downloads/")
+if os.path.isfile(docm_path):
+    with open(docm_path, "rb") as f:
+        actual_sha = hashlib.sha256(f.read()).hexdigest()
+    check(actual_sha == expected_docm_sha, "splnproc2311_mac.docm SHA-256 matches original supplied file verbatim", actual_sha)
+for obsolete in ["ACMESGA_2027_LaTeX_Template.zip", "ACMESGA_2027_Copyright_Transfer_Form.pdf", "ACMESGA_2027_Paper_Template_Word.docx"]:
+    check(not os.path.exists(os.path.join(ROOT, "assets", "downloads", obsolete)), f"Removed obsolete asset {obsolete}")
+
 # 2. Scan PHP and Static HTML pages for mandatory footer, prohibited strings, and broken links
 static_pages = sorted(f for f in os.listdir(STATIC_DIR) if f.endswith(".html"))
 php_pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".php") and f != "router.php")
@@ -86,8 +114,8 @@ for fn in static_pages:
         txt = f.read()
     check("All Rights Reserved" not in txt and "© 2027" not in txt, f"No JISCE copyright in static/{fn}")
     check("Maintained by" in txt and "Saptarshi Majumder" in txt and "saptarshi-majumder-061b15267" in txt, f"Maintainer credit & LinkedIn in static/{fn}")
-    for legacy in ["crc press", "scopus", "web of science", "third international conference of", "3rd international conference of"]:
-        check(legacy not in txt.lower(), f"No legacy phrase '{legacy}' in static/{fn}")
+    for legacy in ["crc press", "scopus", "web of science", "third international conference of", "3rd international conference of", "latex", "copyright transfer", "copyright_transfer", "paper_template_word"]:
+        check(legacy not in txt.lower(), f"No legacy/removed phrase '{legacy}' in static/{fn}")
     # Check local href/src
     for attr in re.findall(r'(?:href|src)="([^"]+)"', txt):
         if attr.startswith(("http", "#", "mailto:", "tel:", "javascript:")):
@@ -103,8 +131,37 @@ for fn in php_pages + ["includes/header.php", "includes/footer.php"]:
     with open(p, "r", encoding="utf-8") as f:
         txt = f.read()
     check("All Rights Reserved" not in txt and "© 2027" not in txt, f"No JISCE copyright in {fn}")
-    for legacy in ["crc press", "scopus", "web of science", "third international conference of", "3rd international conference of"]:
-        check(legacy not in txt.lower(), f"No legacy phrase '{legacy}' in {fn}")
+    for legacy in ["crc press", "scopus", "web of science", "third international conference of", "3rd international conference of", "latex", "copyright transfer", "copyright_transfer", "paper_template_word"]:
+        check(legacy not in txt.lower(), f"No legacy/removed phrase '{legacy}' in {fn}")
+
+# Check exact 01-08 hierarchy positions in static/committee.html and committee.php (h2 tier headings)
+for label, cfile in [("static/committee.html", os.path.join(STATIC_DIR, "committee.html")), ("committee.php", os.path.join(ROOT, "committee.php"))]:
+    with open(cfile, "r", encoding="utf-8") as f:
+        ctxt = f.read()
+    tiers = [
+        '<h2 class="committee-tier-title">01. Chief Patron</h2>',
+        '<h2 class="committee-tier-title">02. Patrons</h2>',
+        '<h2 class="committee-tier-title">03. Conference General Chair</h2>',
+        '<h2 class="committee-tier-title">04. Conference Programme Chair</h2>',
+        '<h2 class="committee-tier-title">05. International Advisory Board</h2>',
+        '<h2 class="committee-tier-title">06. National Advisory Board</h2>',
+        '<h2 class="committee-tier-title">07. Conference Proceedings Editors</h2>',
+        '<h2 class="committee-tier-title">08. Conveners</h2>',
+    ]
+    positions = [ctxt.find(t) for t in tiers]
+    check(all(p != -1 for p in positions) and positions == sorted(positions), f"Exact 01-08 committee hierarchy sequence in {label}", str(positions))
+
+# Check exact Reviewer Google Form URL integration in centralized config, PHP templates, and static HTML
+reviewer_url = "https://forms.gle/6rHZQkwgzc9CTjSF8"
+check(conf["meta"].get("reviewerFormUrl") == reviewer_url, "Reviewer Google Form URL matches in config/conference.json")
+for rfile in ["index.php", "committee.php", "submit.php", "includes/footer.php"]:
+    with open(os.path.join(ROOT, rfile), "r", encoding="utf-8") as f:
+        rtxt = f.read()
+    check("reviewerFormUrl" in rtxt or reviewer_url in rtxt, f"Reviewer Google Form referenced in {rfile}")
+for rfile in [os.path.join("delivery", "static", "index.html"), os.path.join("delivery", "static", "committee.html"), os.path.join("delivery", "static", "submit.html")]:
+    with open(os.path.join(ROOT, rfile), "r", encoding="utf-8") as f:
+        rtxt = f.read()
+    check(reviewer_url in rtxt, f"Reviewer Google Form URL rendered in {rfile}")
 
 # 3. SQLite schema check
 test_db = "/tmp/acmesga_qa_test.sqlite"
@@ -127,9 +184,11 @@ check(cnt == 1, "SQLite 5-table schema insert/query smoke check")
 # 4. Production ZIP verification
 with zipfile.ZipFile(ZIP_PATH, "r") as z:
     names = z.namelist()
+    docm_zip_sha = hashlib.sha256(z.read("ACMESGA-2027/assets/downloads/splnproc2311_mac.docm")).hexdigest() if "ACMESGA-2027/assets/downloads/splnproc2311_mac.docm" in names else ""
 check("ACMESGA-2027/index.php" in names and "ACMESGA-2027/.htaccess" in names, "Production ZIP contains index.php & .htaccess")
 check("ACMESGA-2027/index.html" not in names, "Production ZIP has no conflicting root index.html")
-check(all(not (".DS_Store" in n or "__MACOSX" in n or n.endswith("/.env") or ".sqlite" in n) for n in names), "Production ZIP free of OS/secret/sqlite artifacts")
+check(docm_zip_sha == expected_docm_sha, "Production ZIP splnproc2311_mac.docm SHA-256 verified verbatim")
+check(all(not (".DS_Store" in n or "__MACOSX" in n or n.endswith("/.env") or ".sqlite" in n or "LaTeX" in n or "Copyright_Transfer" in n or "Paper_Template_Word" in n) for n in names), "Production ZIP free of OS/secret/sqlite/obsolete template artifacts")
 
 # 5. Live HTTP verification on port 8089 (isolated test port)
 import socket
@@ -152,9 +211,7 @@ try:
         "/assets/images/acmesga-official-poster.png", "/assets/images/cmt-submission-qr.png",
         "/assets/downloads/ACMESGA_2027_Official_Poster.pdf",
         "/assets/downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf",
-        "/assets/downloads/ACMESGA_2027_Paper_Template_Word.docx",
-        "/assets/downloads/ACMESGA_2027_LaTeX_Template.zip",
-        "/assets/downloads/ACMESGA_2027_Copyright_Transfer_Form.pdf",
+        "/assets/downloads/splnproc2311_mac.docm",
     ]
     for ep in endpoints:
         try:

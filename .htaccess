@@ -4,6 +4,15 @@
 DirectoryIndex index.php
 Options -Indexes
 
+# Serve macro-enabled Springer Nature manuscript template strictly as downloadable attachment
+AddType application/vnd.ms-word.document.macroEnabled.12 .docm
+<FilesMatch "\.docm$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+    Header set X-Content-Type-Options "nosniff"
+  </IfModule>
+</FilesMatch>
+
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"

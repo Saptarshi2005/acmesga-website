@@ -271,13 +271,14 @@ $flash = get_flash();
           </div>
 
           <div class="card">
-            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem;">Official Poster &amp; Brochure</h3>
+            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem;">Official Poster, Brochure &amp; Manuscript Template</h3>
             <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0 0 1rem 0;">
-              Preview the full-resolution official poster or download approved conference materials.
+              Preview the official conference poster or download the Springer Nature manuscript template and conference brochure.
             </p>
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
               <button type="button" class="btn btn-outline-accent btn-sm" data-open-poster>🔍 View Full Poster</button>
-              <a href="<?php echo e(asset_url('downloads/ACMESGA_2027_Official_Poster.pdf')); ?>" class="btn btn-primary btn-sm" download>📥 Download Official Poster PDF</a>
+              <a href="<?php echo e(asset_url('downloads/ACMESGA_2027_Official_Poster.pdf')); ?>" class="btn btn-outline btn-sm" download>📥 Poster PDF</a>
+              <a href="<?php echo e(asset_url('downloads/splnproc2311_mac.docm')); ?>" class="btn btn-primary btn-sm" download>📥 Download Manuscript Template</a>
               <a href="<?php echo e(base_url('downloads.php')); ?>" class="btn btn-outline btn-sm">All Downloads →</a>
             </div>
           </div>
@@ -357,7 +358,7 @@ $flash = get_flash();
       </div>
 
       <div class="grid-3" style="margin-bottom: 1.5rem;">
-        <?php foreach ($conf['committee']['leadership'] as $m) render_committee_card($m, 'leadership', true); ?>
+        <?php foreach (array_merge($conf['committee']['chiefPatron'], $conf['committee']['generalChair'], $conf['committee']['programmeChair']) as $m) render_committee_card($m, 'leadership', true); ?>
       </div>
 
       <div class="grid-3" style="margin-bottom: 2rem;">
@@ -365,21 +366,23 @@ $flash = get_flash();
       </div>
 
       <div style="text-align: center; margin-bottom: 3rem;">
-        <a href="<?php echo e(base_url('committee.php')); ?>" class="btn btn-primary">Explore Full Committee Directory &amp; Advisory Boards →</a>
+        <a href="<?php echo e(base_url('committee.php')); ?>" class="btn btn-primary">Explore Full Committee Hierarchy (01–08) →</a>
       </div>
 
       <!-- Call for Reviewers -->
       <div id="reviewers" class="card" style="border-left: 4px solid var(--accent-primary); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
-        <div style="flex: 1 1 360px;">
-          <span class="section-tag">Technical Program Committee</span>
+        <div style="flex: 1 1 380px;">
+          <span class="section-tag">Peer Review Contribution</span>
           <h3 style="margin: 0 0 0.45rem 0; font-size: 1.35rem;">Call for Reviewers</h3>
-          <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
-            Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for ACMESGA 2027.
-            For reviewer enquiries, contact <a href="mailto:<?php echo e($meta['email']); ?>"><?php echo e($meta['email']); ?></a>.
+          <p style="margin: 0 0 0.45rem 0; color: var(--text-secondary); font-size: 0.94rem;">
+            ACMESGA 2027 invites experts from academia, industry, and research organizations to express their interest in contributing to the conference's peer-review process. Interested experts are requested to complete the Reviewer Expression of Interest Form.
+          </p>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem;">
+            Reviewer enquiries: <a href="mailto:<?php echo e($meta['email']); ?>"><?php echo e($meta['email']); ?></a>
           </p>
         </div>
-        <a href="mailto:<?php echo e($meta['email']); ?>?subject=ACMESGA%202027%20Reviewer%20Expression%20of%20Interest" class="btn btn-primary">
-          Express Interest as Reviewer ↗
+        <a href="<?php echo e($meta['reviewerFormUrl']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Apply as a Reviewer ↗
         </a>
       </div>
     </div>

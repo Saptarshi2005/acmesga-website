@@ -206,6 +206,8 @@ function render_committee_card($m, $group, $featured = false) {
     $role = $m['role'] ?? ($m['designation'] ?? '');
     $sub = $m['designation'] ?? '';
     $aff = $m['affiliation'] ?? '';
+    $bio = trim($m['bio'] ?? '');
+    $expertise = trim($m['expertise'] ?? '');
     ?>
     <article class="committee-card committee-member-card <?php echo $featured ? 'featured' : ''; ?>" data-group="<?php echo e($group); ?>">
       <?php if ($photo !== ''): ?>
@@ -224,6 +226,12 @@ function render_committee_card($m, $group, $featured = false) {
         <?php endif; ?>
         <?php if ($aff !== ''): ?>
           <p class="member-meta" style="color: var(--text-muted);"><?php echo e($aff); ?></p>
+        <?php endif; ?>
+        <?php if ($expertise !== ''): ?>
+          <p class="member-meta" style="margin-top: 0.3rem; color: var(--text-secondary);"><strong>Expertise:</strong> <?php echo e($expertise); ?></p>
+        <?php endif; ?>
+        <?php if ($bio !== ''): ?>
+          <p class="member-meta" style="margin-top: 0.35rem; line-height: 1.55;"><?php echo e($bio); ?></p>
         <?php endif; ?>
         <?php if (!empty($m['email'])): ?>
           <p class="member-meta" style="margin-top: 0.2rem;"><a href="mailto:<?php echo e($m['email']); ?>"><?php echo e($m['email']); ?></a></p>

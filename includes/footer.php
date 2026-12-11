@@ -45,6 +45,7 @@ $linkedinUrl = $meta['linkedinUrl'] ?? '';
             <li><a href="<?php echo e(base_url('register.php')); ?>">Registration &amp; Fees</a></li>
             <li><a href="<?php echo e(base_url('participants.php')); ?>">Participants Guide</a></li>
             <li><a href="<?php echo e(base_url('downloads.php')); ?>">Poster &amp; Downloads</a></li>
+            <li><a href="<?php echo e($meta['reviewerFormUrl']); ?>" target="_blank" rel="noopener noreferrer">Apply as a Reviewer ↗</a></li>
             <li><a href="<?php echo e(base_url('archive.php')); ?>">Previous Editions</a></li>
           </ul>
         </div>
