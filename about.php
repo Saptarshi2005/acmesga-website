@@ -1,120 +1,71 @@
 <?php
-$page_title = "About the Conference & JISCE | ACMESGA 2K27";
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/components.php';
+
+$conf = get_conference_data();
+$meta = $conf['meta'] ?? [];
+$page_title = 'About ACMESGA 2027 | ' . $meta['acronym'];
+$page_desc = 'About the 3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation and host institution JIS College of Engineering, Kalyani.';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<div class="page-header">
-  <div class="container">
-    <div class="breadcrumb">
-      <a href="<?php echo base_url('index.php'); ?>">Home</a>
-      <span>/</span>
-      <span>About</span>
-    </div>
-    <h1 class="page-title">About ACMESGA 2K27 &amp; Host Institution</h1>
-    <p class="page-description">
-      Fostering interdisciplinary dialogue between electrical, communication, and biomedical engineering to pioneer sustainable, intelligent societal technologies.
-    </p>
-  </div>
-</div>
-
 <main id="main-content">
-  <section class="section">
+  <section class="page-hero">
     <div class="container">
-      <div class="cards-grid-2" style="align-items: center;">
-        <div>
-          <span class="section-subtitle">Conference Scope &amp; Vision</span>
-          <h2>Bridging Frontiers in Energy, Healthcare &amp; Connectivity</h2>
-          <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);">
-            The <strong>3rd International Conference on Advances in Communication, Medical Electronics &amp; Smart Grid Automation (ACMESGA 2K27)</strong> is established to serve as an international forum for presenting novel ideas, empirical frameworks, and disruptive applications.
-          </p>
-          <p style="color: var(--text-muted); line-height: 1.65;">
-            As the global community accelerates the transition toward carbon-neutral power systems, personalized digital health technologies, and ultra-dense telecommunication grids, traditional disciplinary boundaries are dissolving. ACMESGA 2K27 acts as a nexus where artificial intelligence and mathematical rigor meet physical hardware engineering.
-          </p>
-          <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-            <span class="badge-pill" style="background: var(--primary-50); color: var(--primary-700); border: 1px solid var(--primary-100); font-size: 0.85rem; padding: 0.4rem 0.8rem;">Clean Energy (SDG 7)</span>
-            <span class="badge-pill" style="background: var(--tech-emerald-50); color: var(--tech-emerald-700); border: 1px solid #a7f3d0; font-size: 0.85rem; padding: 0.4rem 0.8rem;">Good Health (SDG 3)</span>
-            <span class="badge-pill" style="background: var(--accent-gold-50); color: var(--accent-gold-700); border: 1px solid var(--accent-gold-100); font-size: 0.85rem; padding: 0.4rem 0.8rem;">Industry &amp; Innovation (SDG 9)</span>
-          </div>
-        </div>
-        <div>
-          <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 1.5px solid var(--primary-900);">
-            <img src="<?php echo asset_url('images/campus-official.jpg'); ?>" alt="JISCE Kalyani Campus — Premier Autonomous Technical Institution &amp; Conference Venue" style="width: 100%; height: auto; display: block; object-fit: cover;">
-            <div style="background: rgba(11, 37, 69, 0.95); color: #ffffff; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 700; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.15);">
-              JISCE Kalyani Campus — Premier Autonomous Technical Institution &amp; Conference Venue
-            </div>
-          </div>
-        </div>
+      <div class="breadcrumb">
+        <a href="<?php echo e(base_url('index.php')); ?>">Home</a> / <span>About</span>
       </div>
+      <span class="section-tag">About the Conference</span>
+      <h1 class="section-title">ACMESGA 2027 &amp; Host Institution</h1>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        3<sup>rd</sup> International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation • <?php echo e($meta['dates']); ?>
+      </p>
     </div>
   </section>
 
-  <!-- Host Institution: JISCE -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-subtitle">Host Institution</span>
-        <h2>JIS College of Engineering (JISCE)</h2>
-        <p class="section-lead">A premier autonomous engineering institution in West Bengal with over two decades of educational excellence.</p>
-      </div>
-
-      <div class="cards-grid-3">
-        <div class="card">
-          <h3 style="color: var(--primary-900); margin-bottom: 0.75rem;">Autonomous Legacy</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">
-            Established in 2000, JIS College of Engineering has achieved Autonomous status from UGC and is accredited with Grade 'A' by NAAC. The institution has consistently secured ranks in the NIRF Innovation category.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3 style="color: var(--primary-900); margin-bottom: 0.75rem;">JIS Group Conglomerate</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">
-            JISCE is the flagship institution under <strong>JIS Group Educational Initiatives</strong>, India’s largest private educational group in Eastern India, managing over 30 institutions, 140+ programs, and 38,000+ enrolled students.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3 style="color: var(--primary-900); margin-bottom: 0.75rem;">World-Class Research Facilities</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">
-            Equipped with state-of-the-art power system simulation labs, advanced biomedical instrumentation telemetry, RF antenna fabrication facilities, and high-performance computing clusters.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tri-Departmental Venture -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-subtitle">Tri-Departmental Joint Initiative</span>
-        <h2>The Organizing Departments</h2>
-        <p class="section-lead">ACMESGA 2K27 is collaboratively steered by three pioneering engineering departments at JISCE.</p>
+      <div class="about-feature-card" style="margin-bottom: 2.5rem;">
+        <h2 style="margin: 0 0 0.75rem 0; font-size: 1.55rem;">Conference Overview &amp; Objectives</h2>
+        <p class="about-lead">
+          <strong>ACMESGA 2027</strong> convenes researchers, academicians, industry practitioners, and postgraduate scholars to exchange original breakthroughs across communication networks, renewable smart grids, biomedical electronics, artificial intelligence, and emerging engineering technologies.
+        </p>
+        <div class="grid-3">
+          <div class="about-subcard">
+            <h3 style="margin: 0 0 0.45rem 0; color: var(--accent-primary); font-size: 1rem;">Interdisciplinary Research</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">Bridging ECE, EE, BME, and computational sciences across five focused technical tracks.</p>
+          </div>
+          <div class="about-subcard">
+            <h3 style="margin: 0 0 0.45rem 0; color: var(--accent-primary); font-size: 1rem;">Hybrid Global Access</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">Combining physical technical sessions at Kalyani campus with virtual online presentations.</p>
+          </div>
+          <div class="about-subcard">
+            <h3 style="margin: 0 0 0.45rem 0; color: var(--accent-primary); font-size: 1rem;">Scholarly Dissemination</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature (Advances in Engineering Research).</p>
+          </div>
+        </div>
       </div>
 
-      <div class="cards-grid-3">
-        <div class="card" style="border-left: 4px solid var(--primary-600);">
-          <h3 style="color: var(--primary-900); font-size: 1.2rem; margin-bottom: 0.5rem;">Electrical Engineering (EE)</h3>
-          <p style="font-size: 0.85rem; color: var(--accent-gold-700); font-weight: 700; margin-bottom: 0.75rem;">HoD: Dr. Alok Kumar Shrivastav</p>
-          <p style="font-size: 0.92rem; color: var(--text-muted);">
-            Spearheading research in Smart Grid stability, microgrid architectures, power electronic converters, electric vehicle infrastructure, and renewable energy integration.
-          </p>
+      <div class="grid-2" style="align-items: center;">
+        <div>
+          <img src="<?php echo e(asset_url('images/campus-official.jpg')); ?>" alt="JIS College of Engineering Campus in Kalyani, West Bengal" style="width: 100%; border-radius: var(--radius-card); border: 1px solid var(--border-default);" loading="lazy">
         </div>
-
-        <div class="card" style="border-left: 4px solid var(--accent-gold-600);">
-          <h3 style="color: var(--primary-900); font-size: 1.2rem; margin-bottom: 0.5rem;">Electronics &amp; Comm. (ECE)</h3>
-          <p style="font-size: 0.85rem; color: var(--accent-gold-700); font-weight: 700; margin-bottom: 0.75rem;">HoD: Dr. Moumita Pal</p>
-          <p style="font-size: 0.92rem; color: var(--text-muted);">
-            Focusing on 5G/6G communication systems, pervasive IoT sensor networks, antenna design, embedded signal processors, and machine learning models for telemetry.
+        <div class="card">
+          <span class="section-tag">Host Institution</span>
+          <h2 style="margin: 0 0 0.75rem 0; font-size: 1.5rem;">JIS College of Engineering (Autonomous)</h2>
+          <p style="color: var(--text-secondary); font-size: 0.94rem; margin: 0 0 1rem 0;">
+            Located in Block A, Phase III, Kalyani, Nadia, West Bengal, JIS College of Engineering operates under JIS Group Educational Initiatives with NAAC 'A', NBA, IQAC, and NIRF accreditations.
           </p>
-        </div>
-
-        <div class="card" style="border-left: 4px solid var(--tech-emerald-600);">
-          <h3 style="color: var(--primary-900); font-size: 1.2rem; margin-bottom: 0.5rem;">Biomedical Engineering (BME)</h3>
-          <p style="font-size: 0.85rem; color: var(--accent-gold-700); font-weight: 700; margin-bottom: 0.75rem;">HoD: Dr. Karabi Ganguly</p>
-          <p style="font-size: 0.92rem; color: var(--text-muted);">
-            Pioneering biomedical instrumentation, physiological telemetry (ECG/EEG), wearable health sensors, deep learning-assisted diagnostic radiology, and neural engineering.
-          </p>
+          <h3 style="margin: 0 0 0.5rem 0; font-size: 1.02rem; color: var(--accent-primary);">Organizing Departments</h3>
+          <ul style="margin: 0 0 1.25rem 0; padding-left: 1.2rem; color: var(--text-primary); font-size: 0.92rem;">
+            <?php foreach ($meta['organizers'] as $org): ?>
+              <li style="margin-bottom: 0.35rem;"><?php echo e($org); ?></li>
+            <?php endforeach; ?>
+          </ul>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="<?php echo e($meta['jiscePortalUrl']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">jiscollege.ac.in ↗</a>
+            <a href="<?php echo e($meta['jisGroupUrl']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">jisgroup.org ↗</a>
+          </div>
         </div>
       </div>
     </div>

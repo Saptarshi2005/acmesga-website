@@ -1,385 +1,468 @@
 <?php
-$page_title = "ACMESGA 2K27 | International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation";
 require_once __DIR__ . '/includes/db.php';
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/components.php';
 
-// Fetch active announcements from database
-$db = get_db_connection();
-$announcements = [];
-try {
-    $stmt = $db->query("SELECT * FROM announcements WHERE is_active = 1 ORDER BY id DESC LIMIT 5");
-    $announcements = $stmt->fetchAll();
-} catch (Exception $e) {
-    // fallback if table query error
-}
+$conf = get_conference_data();
+$meta = $conf['meta'] ?? [];
+$page_title = $meta['acronym'] . ' | ' . $meta['officialName'];
+$page_desc = $meta['officialName'] . ' — 23–24 April 2027, Hybrid Mode at JIS College of Engineering, Kalyani, India. Organized by Depts. of ECE, EE & BME.';
+$include_event_schema = true;
+
+require_once __DIR__ . '/includes/header.php';
+$flash = get_flash();
 ?>
 
-<!-- Announcement Marquee Bar -->
-<div class="bulletin-bar" role="region" aria-label="Conference Announcements">
-  <div class="container bulletin-inner">
-    <span class="bulletin-badge">Latest Announcement</span>
-    <div class="bulletin-text">
-      <?php if (!empty($announcements)): ?>
-        <?php foreach ($announcements as $ann): ?>
-          <strong>[<?php echo htmlspecialchars($ann['badge']); ?>]</strong> <?php echo htmlspecialchars($ann['content']); ?> &nbsp;&nbsp;|&nbsp;&nbsp;
-        <?php endforeach; ?>
-      <?php else: ?>
-        <strong>Call for Papers Active:</strong> Submissions open for ACMESGA 2K27 across all 5 tracks. Full paper deadline: <strong>January 31, 2027</strong>.
-      <?php endif; ?>
-    </div>
-  </div>
-</div>
-
 <main id="main-content">
-  <!-- Hero Section -->
-  <section class="hero-section" aria-labelledby="hero-title">
-    <div class="hero-pattern-overlay"></div>
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-edition-pill">
-          <span>★</span> 3rd International Edition • Hybrid In-Person &amp; Virtual
+  <?php if ($flash): ?>
+    <div class="container" style="padding-top: 1.5rem;">
+      <div class="flash-banner <?php echo $flash['type'] === 'success' ? 'flash-success' : 'flash-warning'; ?>" role="alert">
+        <?php echo e($flash['message']); ?>
+      </div>
+    </div>
+  <?php endif; ?>
+
+  <!-- 1. HERO SECTION -->
+  <section id="hero" class="hero-section" aria-labelledby="hero-acronym">
+    <div class="container hero-content">
+      <!-- Verified Official Poster Logo Strip -->
+      <div class="hero-logo-strip" aria-label="Institutional and Publisher Logos">
+        <div class="hero-logo-pill">
+          <img src="<?php echo e(asset_url('logos/jisce-crest.png')); ?>" alt="JIS College of Engineering Crest">
+          <span class="hero-logo-divider" aria-hidden="true"></span>
+          <span class="hero-logo-label">JIS College of<br>Engineering</span>
         </div>
-        <h1 id="hero-title" class="hero-title">
-          Advances in Communication, Medical Electronics &amp; <span>Smart Grid Automation</span>
-        </h1>
-        <p class="hero-subtitle">
-          An International Conference uniting global researchers, engineers, and healthcare pioneers to advance AI-driven solutions for sustainable electrical, biomedical, and communication systems.
+        <div class="hero-logo-pill">
+          <img src="<?php echo e(asset_url('logos/jis-group.png')); ?>" alt="JIS Group Logo">
+          <span class="hero-logo-divider" aria-hidden="true"></span>
+          <span class="hero-logo-label">JIS Group</span>
+        </div>
+        <div class="hero-logo-pill">
+          <img src="<?php echo e(asset_url('logos/accred-all.png')); ?>" alt="NAAC, NBA, IQAC, NIRF Accreditations">
+        </div>
+        <div class="hero-logo-pill">
+          <img src="<?php echo e(asset_url('logos/atlantis-springer.svg')); ?>" alt="Atlantis Press, part of Springer Nature">
+        </div>
+      </div>
+
+      <div class="hero-status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span><?php echo e($meta['mode']); ?></span>
+      </div>
+
+      <p class="hero-edition">3<sup>rd</sup> INTERNATIONAL CONFERENCE ON</p>
+      <h1 id="hero-acronym" class="hero-acronym">ACMESGA 2027</h1>
+      <p class="hero-subtitle"><?php echo e($meta['titleShort']); ?></p>
+
+      <div class="hero-meta-row">
+        <div class="meta-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span><strong><?php echo e($meta['dates']); ?></strong></span>
+        </div>
+        <div class="meta-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><?php echo e($meta['venueShort']); ?></span>
+        </div>
+        <div class="meta-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Depts. of ECE, EE &amp; BME</span>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="<?php echo e($meta['cmtSubmissionUrl']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Submit Your Manuscript <span aria-hidden="true">→</span>
+        </a>
+        <a href="#tracks" class="btn btn-outline">
+          Call for Papers <span aria-hidden="true">→</span>
+        </a>
+        <a href="#dates" class="btn btn-outline">
+          Important Dates
+        </a>
+      </div>
+
+      <div class="hero-secondary-links">
+        <button type="button" data-open-poster>🔍 View Official Poster</button>
+        <a href="<?php echo e(asset_url('downloads/ACMESGA_2027_Official_Poster.pdf')); ?>" download>📥 Download Official Poster (PDF)</a>
+        <a href="<?php echo e(asset_url('downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf')); ?>" download>📄 Download Conference Brochure</a>
+      </div>
+
+      <!-- Selectable Live Countdown Timer -->
+      <div id="countdown-widget" class="countdown-card" role="region" aria-label="Conference Countdown Timer">
+        <div class="countdown-top">
+          <span id="cd-heading" class="countdown-label">TIME REMAINING TO FULL PAPER SUBMISSION (31 JAN 2027)</span>
+          <div class="countdown-tabs" role="group" aria-label="Select countdown milestone">
+            <button type="button" class="countdown-tab active" aria-pressed="true">Full Paper Submission</button>
+            <button type="button" class="countdown-tab" aria-pressed="false">Conference Commencement</button>
+          </div>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-box">
+            <div id="cd-days" class="countdown-value">--</div>
+            <div class="countdown-unit">Days</div>
+          </div>
+          <div class="countdown-box">
+            <div id="cd-hours" class="countdown-value">--</div>
+            <div class="countdown-unit">Hours</div>
+          </div>
+          <div class="countdown-box">
+            <div id="cd-mins" class="countdown-value">--</div>
+            <div class="countdown-unit">Minutes</div>
+          </div>
+          <div class="countdown-box">
+            <div id="cd-secs" class="countdown-value">--</div>
+            <div class="countdown-unit">Seconds</div>
+          </div>
+        </div>
+        <p id="cd-note" class="countdown-note">Cutoff time displayed as 23:59:59 IST by convention; exact CMT closing hour is subject to official confirmation.</p>
+      </div>
+
+      <!-- Verified Highlights Stats Panel -->
+      <div class="highlights-strip" aria-label="Conference Highlights">
+        <?php foreach ($conf['highlights'] as $h): ?>
+          <div class="highlight-item">
+            <div class="highlight-value"><?php echo e($h['value']); ?></div>
+            <div class="highlight-label"><?php echo e($h['label']); ?></div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT THE CONFERENCE & JISCE -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About the Conference</span>
+        <h2 class="section-title">Interdisciplinary Convergence at JIS College of Engineering</h2>
+        <p class="section-subtitle">Uniting researchers, engineers, and practitioners across communication networks, medical electronics, autonomous energy grids, and applied AI.</p>
+      </div>
+
+      <div class="about-feature-card">
+        <p class="about-lead">
+          The <strong>3<sup>rd</sup> International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation (ACMESGA 2027)</strong> is jointly organized by the <strong>Departments of Electronics and Communication Engineering (ECE), Electrical Engineering (EE), and Biomedical Engineering (BME)</strong> at <strong>JIS College of Engineering, Kalyani, India</strong> on <strong>23–24 April 2027</strong> in hybrid mode.
         </p>
 
-        <div class="hero-meta-strip">
-          <div class="meta-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            <div><strong>Dates:</strong> <?php echo CONF_DATES; ?></div>
-          </div>
-          <div class="meta-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <div><strong>Venue:</strong> JIS College of Engineering, Kalyani, India</div>
-          </div>
-          <div class="meta-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            <div><strong>Organizers:</strong> Depts. of ECE, EE &amp; BME</div>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="<?php echo base_url('submit.php'); ?>" class="btn btn-accent">Submit Paper (Direct / CMT)</a>
-          <a href="<?php echo base_url('call-for-papers.php'); ?>" class="btn btn-outline-white">Explore Research Tracks</a>
-          <a href="<?php echo base_url('submission-status.php'); ?>" class="btn btn-outline-white">Track Paper Status</a>
-        </div>
-      </div>
-
-      <!-- Hero Right Card: Live Countdown & Priority Milestone -->
-      <div class="hero-card">
-        <div class="hero-card-header">
-          <h3>Conference Countdown</h3>
-          <p>Convenes at JISCE Kalyani in:</p>
-        </div>
-
-        <div class="countdown-grid" aria-live="polite">
-          <div class="countdown-box">
-            <span id="cd-days" class="countdown-number">--</span>
-            <span class="countdown-label">Days</span>
-          </div>
-          <div class="countdown-box">
-            <span id="cd-hours" class="countdown-number">--</span>
-            <span class="countdown-label">Hours</span>
-          </div>
-          <div class="countdown-box">
-            <span id="cd-minutes" class="countdown-number">--</span>
-            <span class="countdown-label">Minutes</span>
-          </div>
-          <div class="countdown-box">
-            <span id="cd-seconds" class="countdown-number">--</span>
-            <span class="countdown-label">Seconds</span>
-          </div>
-        </div>
-
-        <div class="hero-card-milestone">
-          <div class="milestone-info">
-            <span class="milestone-title">Submission Window</span>
-            <span class="milestone-date">January 31, 2027</span>
-          </div>
-          <span class="milestone-status">Accepting Papers</span>
-        </div>
-
-        <div style="display: flex; gap: 0.75rem;">
-          <a href="<?php echo asset_url('downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf'); ?>" class="btn btn-outline btn-sm" style="flex:1;" download>
-            📄 2027 Brochure
-          </a>
-          <button id="btn-add-calendar" class="btn btn-primary btn-sm" style="flex:1;">
-            📅 Add to Calendar
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Statistics Strip -->
-  <section class="stats-strip" aria-label="Conference Metrics">
-    <div class="container stats-grid">
-      <div class="stat-item">
-        <span class="stat-number">5</span>
-        <span class="stat-label">Interdisciplinary Tracks</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">25+</span>
-        <span class="stat-label">Global Advisory Universities</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">100%</span>
-        <span class="stat-label">Double-Blind Peer Review</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">2</span>
-        <span class="stat-label">Successful Past Editions</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Overview & Welcome from General Chair -->
-  <section class="section">
-    <div class="container">
-      <div class="cards-grid-2" style="align-items: center;">
-        <div>
-          <span class="section-subtitle">Leadership Welcome</span>
-          <h2>Message from the General Chair &amp; Principal</h2>
-          <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);">
-            "It is an immense privilege to welcome researchers, innovators, and practitioners from around the globe to the 3rd International Conference on Advances in Communication, Medical Electronics &amp; Smart Grid Automation (<strong>ACMESGA 2K27</strong>). Hosted in our green campus in Kalyani, this conference represents our institutional dedication to multidisciplinary engineering that directly addresses pressing global challenges in energy sustainability, healthcare telemetry, and secure communications."
-          </p>
-          <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem;">
-            <img src="<?php echo asset_url('images/chair-partha.svg'); ?>" alt="Prof. Partha Sarkar" style="width: 54px; height: 54px; border-radius: 50%;">
-            <div>
-              <strong style="color: var(--primary-900); font-size: 1.05rem; display: block;">Prof. (Dr.) Partha Sarkar</strong>
-              <span style="color: var(--text-subtle); font-size: 0.88rem;">Principal, JIS College of Engineering &amp; General Chair</span>
+        <div class="grid-3">
+          <div class="about-subcard">
+            <div class="about-subcard-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
+            <h3 style="margin: 0 0 0.4rem 0; font-size: 1.05rem;">Conference Objectives</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+              Provide a peer-reviewed forum for original research in sensor networks, autonomous power systems, biomedical telemetry, and AI/mathematical modelling.
+            </p>
+          </div>
+
+          <div class="about-subcard">
+            <div class="about-subcard-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3 style="margin: 0 0 0.4rem 0; font-size: 1.05rem;">Host Institution</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+              JIS College of Engineering (Autonomous), Kalyani — NAAC 'A' Accredited, NBA Accredited, IQAC, and NIRF ranked institution under JIS Group.
+            </p>
+          </div>
+
+          <div class="about-subcard">
+            <div class="about-subcard-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 style="margin: 0 0 0.4rem 0; font-size: 1.05rem;">Hybrid Participation</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+              Flexible on-campus sessions in Kalyani, West Bengal alongside virtual presentation access for remote and international contributors.
+            </p>
           </div>
         </div>
-        <div>
-          <div class="card" style="border-top: 4px solid var(--accent-gold-500); background: #ffffff;">
-            <h3 style="margin-bottom: 1rem; color: var(--primary-900);">Why Participate in ACMESGA 2K27?</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
-              <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
-                <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
-                <span><strong>Publication Partner:</strong> Accepted and presented papers will be submitted for consideration by <strong>Atlantis Press, part of Springer Nature</strong>, to be published in <strong>Advances in Engineering Research</strong>.</span>
-              </li>
-              <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
-                <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
-                <span><strong>Tri-Departmental Synergy:</strong> Co-organized by Electrical (EE), Electronics &amp; Communication (ECE), and Biomedical (BME) engineering departments.</span>
-              </li>
-              <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
-                <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
-                <span><strong>Flexible Hybrid Presentation:</strong> Present in-person at our Kalyani campus or remotely via interactive virtual sessions for overseas authors.</span>
-              </li>
-              <li style="display: flex; gap: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
-                <span style="color: var(--tech-emerald-600); font-weight: bold;">✔</span>
-                <span><strong>Distinguished Keynotes:</strong> Learn from world-renowned authorities from TU Dortmund, NTU Singapore, IITs, and industry leaders from PwC and GE.</span>
-              </li>
-            </ul>
-            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
-              <a href="<?php echo base_url('about.php'); ?>" class="btn btn-outline btn-sm">Institutional Profile →</a>
-              <a href="<?php echo base_url('submit.php'); ?>" class="btn btn-primary btn-sm">Submit Manuscript →</a>
-            </div>
-          </div>
+
+        <div style="margin-top: 1.5rem; text-align: right;">
+          <a href="<?php echo e(base_url('about.php')); ?>" class="btn btn-outline btn-sm">Explore Institutional &amp; Objectives Profile →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Research Tracks Highlight -->
-  <section class="section section-alt">
+  <!-- 3. INTERACTIVE TECHNICAL TRACKS -->
+  <section id="tracks" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-subtitle">Conference Scope</span>
-        <h2>Five Interdisciplinary Research Tracks</h2>
-        <p class="section-lead">ACMESGA 2K27 solicits original research contributions across five specialized technical tracks.</p>
+        <span class="section-tag">Technical Domains</span>
+        <h2 class="section-title">Conference Tracks</h2>
+        <p class="section-subtitle">ACMESGA 2027 invites original, unpublished manuscripts across five specialized technical tracks in exact official sequence.</p>
       </div>
 
-      <div class="cards-grid-3">
-        <div class="track-card">
-          <div class="track-header">
-            <span class="track-number">01</span>
-            <span class="track-dept">ECE Dept</span>
-          </div>
-          <h3 class="track-title">Device, Communication &amp; Sensor Networks</h3>
-          <p class="track-desc">Next-Gen 5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, and Satellite Communications.</p>
-          <a href="<?php echo base_url('call-for-papers.php#track-1'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
-        </div>
+      <?php render_tracks_interactive($conf, false); ?>
 
-        <div class="track-card">
-          <div class="track-header">
-            <span class="track-number">02</span>
-            <span class="track-dept">EE Dept</span>
-          </div>
-          <h3 class="track-title">Energy Engineering &amp; Autonomous System</h3>
-          <p class="track-desc">Smart Grid Automation, Renewable Energy, Power Electronics, EV Powertrains, Battery Management, and Robotics.</p>
-          <a href="<?php echo base_url('call-for-papers.php#track-2'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
-        </div>
-
-        <div class="track-card">
-          <div class="track-header">
-            <span class="track-number">03</span>
-            <span class="track-dept">BME Dept</span>
-          </div>
-          <h3 class="track-title">Signal Processing &amp; Medical Electronics</h3>
-          <p class="track-desc">Biomedical Signal Processing (ECG/EEG), Health Informatics, Medical Imaging, Wearables, and Neural Engineering.</p>
-          <a href="<?php echo base_url('call-for-papers.php#track-3'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
-        </div>
-
-        <div class="track-card">
-          <div class="track-header">
-            <span class="track-number">04</span>
-            <span class="track-dept">ECE &amp; CSE</span>
-          </div>
-          <h3 class="track-title">AI &amp; ML &amp; Mathematical Models</h3>
-          <p class="track-desc">Deep Learning, NLP, Computer Vision, Explainable AI (XAI), Quantum Computing, and AI for Healthcare diagnostics.</p>
-          <a href="<?php echo base_url('call-for-papers.php#track-4'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
-        </div>
-
-        <div class="track-card">
-          <div class="track-header">
-            <span class="track-number">05</span>
-            <span class="track-dept">Interdisciplinary</span>
-          </div>
-          <h3 class="track-title">Recent Trends in Science and Technology</h3>
-          <p class="track-desc">Cybersecurity, Blockchain, Nanotechnology, Augmented Reality (AR/VR), Digital Twins, and Sustainable Green Computing.</p>
-          <a href="<?php echo base_url('call-for-papers.php#track-5'); ?>" class="btn btn-outline btn-sm" style="margin-top:auto;">Track Details &amp; CFP →</a>
-        </div>
-
-        <!-- Quick Submission Card -->
-        <div class="track-card" style="background: linear-gradient(135deg, var(--primary-900), var(--primary-800)); color: #ffffff;">
-          <div class="track-header">
-            <span class="track-number" style="color: var(--accent-gold-400);">PORTAL</span>
-            <span class="track-dept" style="background: rgba(255,255,255,0.15); color: #ffffff;">Peer Review</span>
-          </div>
-          <h3 class="track-title" style="color: #ffffff;">Submit Your Manuscript</h3>
-          <p class="track-desc" style="color: #cbd5e1;">Submit manuscripts directly through our full-stack portal with automatic tracking code generation.</p>
-          <a href="<?php echo base_url('submit.php'); ?>" class="btn btn-accent btn-sm" style="margin-top:auto;">Go to Submission Portal →</a>
-        </div>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="<?php echo e(base_url('call-for-papers.php')); ?>" class="btn btn-outline">View Complete Call for Papers &amp; Author Guidelines →</a>
       </div>
     </div>
   </section>
 
-  <!-- Key Milestone Snapshot -->
-  <section class="section">
+  <!-- 4. IMPORTANT DATES -->
+  <section id="dates" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-subtitle">Mark Your Calendar</span>
-        <h2>Important Deadlines &amp; Milestones</h2>
-        <p class="section-lead">Adhere to the official 2027 timeline to ensure inclusion in the conference schedule and proceedings.</p>
+        <span class="section-tag">Conference Schedule</span>
+        <h2 class="section-title">Important Dates</h2>
+        <p class="section-subtitle">Key deadlines for manuscript submission, peer-review notification, camera-ready upload, and conference dates.</p>
       </div>
 
-      <div class="timeline-container">
-        <div class="timeline-item active">
-          <div class="timeline-marker"></div>
-          <div class="timeline-card">
-            <div class="timeline-content">
-              <h3 class="timeline-title">Full Paper Submission Deadline</h3>
-              <p class="timeline-desc">Submit complete 6–8 page manuscripts via submission portal or Microsoft CMT.</p>
-            </div>
-            <div class="timeline-date-badge">
-              <span class="timeline-date">January 31, 2027</span>
-              <span class="status-pill status-active">Active Deadline</span>
-            </div>
-          </div>
-        </div>
+      <?php render_dates_grid($conf); ?>
+    </div>
+  </section>
 
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-card">
-            <div class="timeline-content">
-              <h3 class="timeline-title">Notification of Acceptance</h3>
-              <p class="timeline-desc">Double-blind peer review outcomes communicated to authors.</p>
-            </div>
-            <div class="timeline-date-badge">
-              <span class="timeline-date">February 15, 2027</span>
-              <span class="status-pill status-upcoming">Scheduled</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-card">
-            <div class="timeline-content">
-              <h3 class="timeline-title">Camera-Ready Paper &amp; Registration</h3>
-              <p class="timeline-desc">Final paper upload incorporating reviewer comments and registration.</p>
-            </div>
-            <div class="timeline-date-badge">
-              <span class="timeline-date">March 15, 2027</span>
-              <span class="status-pill status-upcoming">Scheduled</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-card">
-            <div class="timeline-content">
-              <h3 class="timeline-title">Conference Inauguration &amp; Sessions</h3>
-              <p class="timeline-desc">Two full days of keynotes, paper presentations, and panels.</p>
-            </div>
-            <div class="timeline-date-badge">
-              <span class="timeline-date">April 23 – 24, 2027</span>
-              <span class="status-pill status-confirmed">Confirmed Date</span>
-            </div>
-          </div>
-        </div>
+  <!-- 5. REGISTRATION FEES & INTERACTIVE CALCULATOR -->
+  <section id="registration" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Registration</span>
+        <h2 class="section-title">Official Registration Fee Structure</h2>
+        <p class="section-subtitle">Transparent tariff schedule for Industry Authors, Academic Authors, and Non-Author Attendees across Indian and International regions.</p>
       </div>
 
-      <div style="text-align: center; margin-top: 2.5rem;">
-        <a href="<?php echo base_url('dates.php'); ?>" class="btn btn-primary">View Complete Schedule &amp; Export iCal →</a>
+      <?php render_fee_table_and_calculator($conf); ?>
+
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+        <a href="<?php echo e(base_url('register.php')); ?>" class="btn btn-primary">Open Registration Portal &amp; Guidelines →</a>
+        <a href="<?php echo e(base_url('participants.php')); ?>" class="btn btn-outline">Participants Information Hub →</a>
       </div>
     </div>
   </section>
 
-  <!-- Publication Partner -->
-  <section class="section section-alt" style="border-top: 1px solid var(--surface-border);">
-    <div class="container" style="text-align: center;">
-      <span class="section-subtitle">Publication Partner</span>
-      <h2>Proceedings in Advances in Engineering Research</h2>
-      <p class="section-lead" style="margin-bottom: 2rem;">
-        In accordance with our commitment to rigorous academic review, accepted and presented papers will be submitted for consideration by <strong>Atlantis Press, part of Springer Nature</strong>, to be published in <strong>Advances in Engineering Research</strong>.
-      </p>
-
-      <div style="display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.25rem;">
-        <div style="background: #ffffff; padding: 14px 28px; border-radius: var(--radius-md); border: 1px solid var(--surface-border); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center;">
-          <img src="<?php echo asset_url('images/partner-atlantis.svg'); ?>" alt="Atlantis Press, part of Springer Nature - Published in Advances in Engineering Research" style="height: 56px; width: auto; display: block;">
-        </div>
-        <div style="background: #ffffff; padding: 14px 28px; border-radius: var(--radius-md); border: 1px solid var(--surface-border); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center;">
-          <img src="<?php echo asset_url('images/partner-cmt.svg'); ?>" alt="Microsoft CMT Review Portal" style="height: 48px; width: auto; display: block;">
-        </div>
+  <!-- 6. OFFICIAL POSTER & SUBMISSION (MICROSOFT CMT + QR) -->
+  <section id="submission" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Submissions &amp; Official Poster</span>
+        <h2 class="section-title">Microsoft CMT Submission &amp; Conference Poster</h2>
+        <p class="section-subtitle">Submit original, unpublished work through Microsoft CMT and access the verified official ACMESGA 2027 poster.</p>
       </div>
 
-      <div class="callout-box callout-info" style="max-width: 820px; margin: 0 auto; text-align: left;">
-        <div class="callout-title">
-          <span>ℹ</span> Official Publication Partner Notice
+      <div class="poster-showcase-grid">
+        <div class="poster-frame">
+          <img src="<?php echo e(asset_url('images/acmesga-official-poster.png')); ?>" alt="Official ACMESGA 2027 Call for Papers Poster" loading="lazy">
         </div>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
-          Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, subject to the publisher’s scope and quality requirements. Conference proceedings are published in <strong>Advances in Engineering Research</strong>.
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="card">
+            <span class="section-tag">Paper Submission</span>
+            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.35rem;">Submit via Microsoft CMT</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 1.25rem 0;">
+              All manuscripts are managed via Microsoft Conference Management Toolkit (Track ID: <code>ACMESGA2027</code>). Submit original, unpublished work following the submission guidelines.
+            </p>
+
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+              <div class="qr-card">
+                <img src="<?php echo e(asset_url('images/cmt-submission-qr.png')); ?>" alt="Scan to submit to ACMESGA 2027 on Microsoft CMT">
+                <span class="qr-caption">Scan to submit</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem; flex: 1; min-width: 210px;">
+                <a href="<?php echo e($meta['cmtSubmissionUrl']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open Microsoft CMT ↗
+                </a>
+                <a href="<?php echo e(base_url('submit.php')); ?>" class="btn btn-outline">
+                  Submission Guidelines &amp; Templates
+                </a>
+                <a href="mailto:<?php echo e($meta['email']); ?>" class="btn btn-outline btn-sm">
+                  Email: <?php echo e($meta['email']); ?>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem;">Official Poster &amp; Brochure</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0 0 1rem 0;">
+              Preview the full-resolution official poster or download approved conference materials.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline-accent btn-sm" data-open-poster>🔍 View Full Poster</button>
+              <a href="<?php echo e(asset_url('downloads/ACMESGA_2027_Official_Poster.pdf')); ?>" class="btn btn-primary btn-sm" download>📥 Download Official Poster PDF</a>
+              <a href="<?php echo e(base_url('downloads.php')); ?>" class="btn btn-outline btn-sm">All Downloads →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PUBLICATION SECTION -->
+  <section id="publication" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Proceedings &amp; Publication</span>
+        <h2 class="section-title">Atlantis Press — Part of Springer Nature</h2>
+        <p class="section-subtitle">Published in <em>Advances in Engineering Research</em>.</p>
+      </div>
+
+      <div class="card" style="max-width: 900px; margin: 0 auto; text-align: center; padding: 2.25rem;">
+        <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+          <span class="hero-logo-pill" style="padding: 0.75rem 1.5rem;">
+            <img src="<?php echo e(asset_url('logos/atlantis-springer.svg')); ?>" alt="Atlantis Press, part of Springer Nature" style="height: 52px;">
+          </span>
+        </div>
+        <h3 style="margin: 0 0 0.75rem 0; font-size: 1.3rem;">Published in Advances in Engineering Research</h3>
+        <p style="font-size: 1rem; color: var(--text-primary); max-width: 720px; margin: 0 auto 1rem auto; line-height: 1.75;">
+          “<?php echo e($meta['publicationStatement']); ?>”
+        </p>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">
+          All manuscripts undergo independent peer review and publisher quality verification prior to consideration.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Call for Reviewers Callout -->
-  <section class="section" style="background: #ffffff; border-top: 1px solid var(--surface-border);">
+  <!-- 8. KEYNOTE SPEAKERS & ORGANIZING COMMITTEE PREVIEW -->
+  <section id="speakers" class="section">
     <div class="container">
-      <div style="background: linear-gradient(135deg, var(--primary-900), #0d2847); border-radius: var(--radius-lg); padding: 2.5rem; color: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
-        <div style="max-width: 750px;">
-          <span class="badge badge-gold" style="margin-bottom: 0.75rem; display: inline-block;">Technical Program Committee</span>
-          <h2 style="color: #ffffff; margin-bottom: 0.5rem; font-size: 1.6rem;">Call for Reviewers</h2>
-          <p style="color: #cbd5e1; font-size: 0.98rem; margin-bottom: 0.5rem; line-height: 1.6;">
-            Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for <strong>ACMESGA 2027</strong>.
-          </p>
-          <p style="color: var(--accent-gold-400); font-size: 0.92rem; font-weight: 600; margin-bottom: 0;">
-            For reviewer enquiries, contact: <a href="mailto:acmesga@jiscollege.ac.in" style="color: var(--accent-gold-400); text-decoration: underline;">acmesga@jiscollege.ac.in</a>
-          </p>
-        </div>
+      <div class="grid-2" style="align-items: start;">
         <div>
-          <a href="mailto:acmesga@jiscollege.ac.in?subject=ACMESGA%202027%20-%20Reviewer%20Expression%20of%20Interest" class="btn btn-accent">
-            ✉️ Express Interest in Reviewing
-          </a>
+          <span class="section-tag">Plenary Sessions</span>
+          <h2 class="section-title" style="font-size: 1.75rem;">Keynote &amp; Invited Speakers</h2>
+          <div class="card" style="border-top: 3px solid var(--accent-primary);">
+            <p style="font-size: 1.05rem; font-weight: 700; color: var(--accent-primary); margin: 0 0 0.5rem 0;">
+              <?php echo e($conf['speakers']['statusMessage']); ?>
+            </p>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 1.25rem 0;">
+              <?php echo e($conf['speakers']['note']); ?>
+            </p>
+            <a href="<?php echo e(base_url('speakers.php')); ?>" class="btn btn-outline btn-sm">View Speakers Page →</a>
+          </div>
         </div>
+
+        <div id="participants">
+          <span class="section-tag">Delegate Guide</span>
+          <h2 class="section-title" style="font-size: 1.75rem;">Participants &amp; Presenters</h2>
+          <div class="card">
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 1rem 0;">
+              Dedicated guidance for Authors, Paper Presenters, Academics, Industry Delegates, Research Scholars, Students, Non-Author Attendees, and Indian/International participants.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <a href="<?php echo e(base_url('participants.php')); ?>" class="btn btn-primary btn-sm">Open Participants Guide →</a>
+              <a href="<?php echo e(base_url('programme.php')); ?>" class="btn btn-outline btn-sm">Programme Status →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ORGANIZING COMMITTEE LEADERSHIP & CALL FOR REVIEWERS -->
+  <section id="committees" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Governance &amp; Leadership</span>
+        <h2 class="section-title">Organizing Committee &amp; Conveners</h2>
+        <p class="section-subtitle">Guided by JIS Group leadership, JISCE administration, and the heads of ECE, EE, and BME departments.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <?php foreach ($conf['committee']['leadership'] as $m) render_committee_card($m, 'leadership', true); ?>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        <?php foreach ($conf['committee']['conveners'] as $m) render_committee_card($m, 'conveners', true); ?>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <a href="<?php echo e(base_url('committee.php')); ?>" class="btn btn-primary">Explore Full Committee Directory &amp; Advisory Boards →</a>
+      </div>
+
+      <!-- Call for Reviewers -->
+      <div id="reviewers" class="card" style="border-left: 4px solid var(--accent-primary); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="flex: 1 1 360px;">
+          <span class="section-tag">Technical Program Committee</span>
+          <h3 style="margin: 0 0 0.45rem 0; font-size: 1.35rem;">Call for Reviewers</h3>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
+            Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for ACMESGA 2027.
+            For reviewer enquiries, contact <a href="mailto:<?php echo e($meta['email']); ?>"><?php echo e($meta['email']); ?></a>.
+          </p>
+        </div>
+        <a href="mailto:<?php echo e($meta['email']); ?>?subject=ACMESGA%202027%20Reviewer%20Expression%20of%20Interest" class="btn btn-primary">
+          Express Interest as Reviewer ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. VENUE & CONTACT -->
+  <section id="venue" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Venue &amp; Contact</span>
+        <h2 class="section-title">JIS College of Engineering, Kalyani</h2>
+        <p class="section-subtitle">Block A, Phase III, Kalyani, Nadia, West Bengal, PIN - 741235, India</p>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card">
+          <img src="<?php echo e(asset_url('images/campus-official.jpg')); ?>" alt="JIS College of Engineering Campus, Kalyani" style="width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 1rem;" loading="lazy">
+          <h3 style="margin: 0 0 0.5rem 0;">Campus &amp; Connectivity</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 1rem 0;">
+            Accessible via Netaji Subhash Chandra Bose International Airport, Kolkata (~45 km), Kalyani Railway Station (~3 km via Sealdah–Ranaghat mainline), and Kalyani Expressway / NH-12.
+          </p>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <span style="font-size: 0.88rem;"><strong>Email:</strong> <?php echo e($meta['email']); ?></span>
+            <button type="button" class="btn btn-outline btn-sm" data-copy="<?php echo e($meta['email']); ?>">Copy Email</button>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="https://maps.google.com/?q=JIS+College+of+Engineering+Kalyani" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Google Maps ↗</a>
+            <a href="<?php echo e(base_url('venue-contact.php')); ?>" class="btn btn-outline-accent btn-sm">Full Travel &amp; Venue Guide →</a>
+          </div>
+        </div>
+
+        <div id="contact" class="card">
+          <h3 style="margin: 0 0 0.45rem 0;">Contact Conference Secretariat</h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0 0 1rem 0;">
+            Send inquiries regarding tracks, submission guidelines, reviewer applications, or registration.
+          </p>
+          <form action="<?php echo e(base_url('api/contact.php')); ?>" method="POST">
+            <?php echo csrf_field(); ?>
+            <input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+            <div class="form-group">
+              <label for="home-name" class="form-label">Full Name *</label>
+              <input id="home-name" name="name" type="text" class="form-input" required maxlength="100" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label for="home-email" class="form-label">Email Address *</label>
+              <input id="home-email" name="email" type="email" class="form-input" required maxlength="100" placeholder="you@institution.edu">
+            </div>
+            <div class="form-group">
+              <label for="home-subject" class="form-label">Subject *</label>
+              <input id="home-subject" name="subject" type="text" class="form-input" required maxlength="150" placeholder="Track query / Reviewer interest / Registration">
+            </div>
+            <div class="form-group">
+              <label for="home-msg" class="form-label">Message *</label>
+              <textarea id="home-msg" name="message" rows="3" class="form-textarea" required maxlength="2000" placeholder="Write your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. ACCESSIBLE FAQ ACCORDION -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Help &amp; Information</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Confirmed guidance covering dates, tracks, Microsoft CMT submission, registration tiers, and publication consideration.</p>
+      </div>
+
+      <div class="faq-list">
+        <?php foreach ($conf['faq'] as $idx => $item): ?>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-panel-<?php echo $idx; ?>">
+              <span><?php echo e($item['q']); ?></span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="faq-panel-<?php echo $idx; ?>" class="faq-panel" hidden>
+              <?php echo e($item['a']); ?>
+            </div>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>

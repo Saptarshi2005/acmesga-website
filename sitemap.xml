@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ACMESGA 2027 Sitemap Template (Update <loc> domain/path only after final institutional URL confirmation) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/about.php</loc><priority>0.8</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/call-for-papers.php</loc><priority>0.9</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/dates.php</loc><priority>0.8</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/submit.php</loc><priority>0.9</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/register.php</loc><priority>0.9</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/participants.php</loc><priority>0.8</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/committee.php</loc><priority>0.8</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/speakers.php</loc><priority>0.7</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/programme.php</loc><priority>0.7</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/downloads.php</loc><priority>0.8</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/venue-contact.php</loc><priority>0.8</priority></url>
+  <url><loc>https://www.jiscollege.ac.in/ACMESGA-2027/archive.php</loc><priority>0.5</priority></url>
+</urlset>

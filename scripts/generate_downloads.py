@@ -1,322 +1,222 @@
 #!/usr/bin/env python3
 """
-Generate Official Downloadable Documents for ACMESGA 2K27:
-1. Conference Information Brochure (PDF via ReportLab)
-2. Microsoft Word Manuscript Template (.docx via python-docx)
-3. LaTeX Template Package (.zip with .tex, .cls, .bib, README)
-4. Author Copyright Transfer Form (PDF via ReportLab)
+ACMESGA 2027 - Synchronized Official Downloads Generator
+Reads directly from config/conference.json to ensure 100% alignment across:
+1. ACMESGA_2027_Call_For_Papers_Brochure.pdf
+2. ACMESGA_2027_Paper_Template_Word.docx
+3. ACMESGA_2027_LaTeX_Template.zip
+4. ACMESGA_2027_Copyright_Transfer_Form.pdf
+Note: Preserves source_materials/ACMESGA_2027_Official_poster.pdf unaltered as ACMESGA_2027_Official_Poster.pdf.
 """
+import json
 import os
 import shutil
 import zipfile
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 import docx
-from docx.shared import Inches, Pt, RGBColor
+from docx.shared import Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-os.makedirs("assets/downloads", exist_ok=True)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONF_PATH = os.path.join(ROOT, "config", "conference.json")
+DL_DIR = os.path.join(ROOT, "assets", "downloads")
+os.makedirs(DL_DIR, exist_ok=True)
 
-# -------------------------------------------------------------
-# 1. Conference Information Brochure (PDF)
-# -------------------------------------------------------------
-brochure_path = "assets/downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf"
-doc = SimpleDocTemplate(brochure_path, pagesize=letter, rightMargin=40, leftMargin=40, topMargin=40, bottomMargin=40)
+with open(CONF_PATH, "r", encoding="utf-8") as f:
+    CONF = json.load(f)
+
+META = CONF["meta"]
+TRACKS = CONF["tracks"]
+DATES = CONF["importantDates"]
+FEES = CONF["registrationFees"]["categories"]
+
+# Copy official poster unaltered
+poster_src = os.path.join(ROOT, "source_materials", "ACMESGA_2027_Official_poster.pdf")
+if os.path.exists(poster_src):
+    shutil.copy2(poster_src, os.path.join(DL_DIR, "ACMESGA_2027_Official_Poster.pdf"))
+    shutil.copy2(poster_src, os.path.join(DL_DIR, "ACMESGA_2027_Call_For_Papers_Flyer.pdf"))
+
 styles = getSampleStyleSheet()
+title_style = ParagraphStyle("DocTitle", parent=styles["Heading1"], fontName="Helvetica-Bold", fontSize=18, textColor=colors.HexColor("#0B2545"), alignment=1, spaceAfter=6)
+subtitle_style = ParagraphStyle("DocSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.5, textColor=colors.HexColor("#1E40AF"), alignment=1, spaceAfter=8)
+h2_style = ParagraphStyle("DocH2", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=12, textColor=colors.HexColor("#0B2545"), spaceBefore=12, spaceAfter=5)
+body_style = ParagraphStyle("DocBody", parent=styles["Normal"], fontName="Helvetica", fontSize=9.2, leading=13, textColor=colors.HexColor("#1E293B"))
 
-title_style = ParagraphStyle(
-    'DocTitle',
-    parent=styles['Heading1'],
-    fontName='Helvetica-Bold',
-    fontSize=20,
-    textColor=colors.HexColor('#0b2545'),
-    alignment=1,
-    spaceAfter=8
-)
-
-subtitle_style = ParagraphStyle(
-    'DocSubTitle',
-    parent=styles['Normal'],
-    fontName='Helvetica-Bold',
-    fontSize=11,
-    textColor=colors.HexColor('#d97706'),
-    alignment=1,
-    spaceAfter=15
-)
-
-body_style = ParagraphStyle(
-    'DocBody',
-    parent=styles['Normal'],
-    fontName='Helvetica',
-    fontSize=9.5,
-    leading=14,
-    textColor=colors.HexColor('#1e293b')
-)
-
-h2_style = ParagraphStyle(
-    'DocH2',
-    parent=styles['Heading2'],
-    fontName='Helvetica-Bold',
-    fontSize=13,
-    textColor=colors.HexColor('#0b2545'),
-    spaceBefore=12,
-    spaceAfter=6
-)
-
-story = []
-
-# Title & Institution
-story.append(Paragraph("JIS COLLEGE OF ENGINEERING (AUTONOMOUS)", subtitle_style))
-story.append(Paragraph("ACMESGA 2K27", title_style))
-story.append(Paragraph("3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation", subtitle_style))
-story.append(Paragraph("<b>Conference Dates:</b> April 23 – 24, 2027 | <b>Venue:</b> Kalyani, West Bengal, India", ParagraphStyle('CenterBold', alignment=1, fontSize=10, textColor=colors.HexColor('#0b2545'))))
-story.append(Spacer(1, 15))
-
-# About
-story.append(Paragraph("ABOUT THE CONFERENCE", h2_style))
-story.append(Paragraph("The International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation (ACMESGA 2K27) is organized jointly by the Departments of Electrical Engineering, Electronics & Communication Engineering, and Biomedical Engineering at JIS College of Engineering. The conference brings together leading academicians, scientists, and industry leaders to discuss groundbreaking AI-driven engineering innovations.", body_style))
-story.append(Spacer(1, 10))
-
-# Core Tracks Table
-story.append(Paragraph("CONFERENCE TRACKS", h2_style))
-track_data = [
-    [Paragraph("<b>Track</b>", body_style), Paragraph("<b>Research Scope</b>", body_style)],
-    [Paragraph("<b>Track 1: Device, Comm &amp; Sensor Networks</b>", body_style), Paragraph("5G/6G Networks, IoT Architectures, Wireless Sensors, Antenna Design, Smart Cities, Satellite Comm.", body_style)],
-    [Paragraph("<b>Track 2: Energy Engineering &amp; Autonomous System</b>", body_style), Paragraph("Smart Microgrids, Renewable Integration, Power Electronics, EV Infrastructure, Robotics &amp; Drones.", body_style)],
-    [Paragraph("<b>Track 3: Signal Processing &amp; Medical Electronics</b>", body_style), Paragraph("Biomedical Signal Telemetry (ECG/EEG), Health Informatics, Medical Imaging, Wearables, Neural Interfaces.", body_style)],
-    [Paragraph("<b>Track 4: AI &amp; ML &amp; Mathematical Models</b>", body_style), Paragraph("Deep Learning, NLP, Computer Vision, Explainable AI, Quantum Computing, Healthcare AI.", body_style)],
-    [Paragraph("<b>Track 5: Recent Trends in Science and Technology</b>", body_style), Paragraph("Cybersecurity, Blockchain, Nanotechnology, AR/VR, Digital Twins, Green Sustainable Computing.", body_style)]
+# 1. Updated ACMESGA 2027 Brochure PDF
+brochure_path = os.path.join(DL_DIR, "ACMESGA_2027_Call_For_Papers_Brochure.pdf")
+doc = SimpleDocTemplate(brochure_path, pagesize=letter, rightMargin=40, leftMargin=40, topMargin=36, bottomMargin=36)
+story = [
+    Paragraph("JIS COLLEGE OF ENGINEERING (AUTONOMOUS), KALYANI", subtitle_style),
+    Paragraph("ACMESGA 2027", title_style),
+    Paragraph(META["officialName"], ParagraphStyle("FullTitle", parent=body_style, fontName="Helvetica-Bold", fontSize=10.5, alignment=1, spaceAfter=6)),
+    Paragraph(f"<b>Dates:</b> {META['dates']} &nbsp;|&nbsp; <b>Mode:</b> {META['mode']} &nbsp;|&nbsp; <b>Venue:</b> {META['venueShort']}", ParagraphStyle("MetaCenter", parent=body_style, alignment=1)),
+    Spacer(1, 10),
+    Paragraph("ORGANIZED BY", h2_style),
+    Paragraph(" • ".join(META["organizers"]) + f" — {META['institution']}", body_style),
+    Paragraph("CONFERENCE TRACKS (OFFICIAL SEQUENCE 1–5)", h2_style),
 ]
-t = Table(track_data, colWidths=[200, 330])
-t.setStyle(TableStyle([
-    ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#f1f5f9')),
-    ('TEXTCOLOR', (0, 0), (-1, -1), colors.HexColor('#0f172a')),
-    ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
-    ('TOPPADDING', (0, 0), (-1, -1), 6),
-    ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#cbd5e1')),
+
+track_rows = [[Paragraph("<b>Track</b>", body_style), Paragraph("<b>Scope &amp; Lead Domain</b>", body_style)]]
+for t in TRACKS:
+    track_rows.append([
+        Paragraph(f"<b>Track {t['number']}: {t['name']}</b>", body_style),
+        Paragraph(t["shortDesc"], body_style),
+    ])
+tt = Table(track_rows, colWidths=[215, 315])
+tt.setStyle(TableStyle([
+    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E2E8F0")),
+    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+    ("TOPPADDING", (0, 0), (-1, -1), 5),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
 ]))
-story.append(t)
-story.append(Spacer(1, 15))
+story.extend([tt, Paragraph("IMPORTANT DATES", h2_style)])
 
-# Important Dates Table
-story.append(Paragraph("IMPORTANT DATES", h2_style))
-dates_data = [
-    [Paragraph("<b>Milestone</b>", body_style), Paragraph("<b>Deadline Date</b>", body_style), Paragraph("<b>Status</b>", body_style)],
-    [Paragraph("Full Paper Submission Deadline", body_style), Paragraph("January 31, 2027", body_style), Paragraph("Open via Microsoft CMT", body_style)],
-    [Paragraph("Notification of Peer Review Acceptance", body_style), Paragraph("February 15, 2027", body_style), Paragraph("Scheduled", body_style)],
-    [Paragraph("Camera-Ready Paper Submission", body_style), Paragraph("March 15, 2027", body_style), Paragraph("Scheduled", body_style)],
-    [Paragraph("Registration Deadline", body_style), Paragraph("March 31, 2027", body_style), Paragraph("Scheduled", body_style)],
-    [Paragraph("Conference Days", body_style), Paragraph("April 23 – 24, 2027", body_style), Paragraph("Confirmed", body_style)]
-]
-dt = Table(dates_data, colWidths=[230, 160, 140])
+date_rows = [[Paragraph("<b>Milestone</b>", body_style), Paragraph("<b>Date</b>", body_style)]]
+for d in DATES:
+    date_rows.append([Paragraph(d["milestone"], body_style), Paragraph(f"<b>{d['date']}</b>", body_style)])
+dt = Table(date_rows, colWidths=[300, 230])
 dt.setStyle(TableStyle([
-    ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0b2545')),
-    ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-    ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#cbd5e1')),
-    ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
-    ('TOPPADDING', (0, 0), (-1, -1), 5),
+    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0B2545")),
+    ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+    ("TOPPADDING", (0, 0), (-1, -1), 5),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
 ]))
-story.append(dt)
-story.append(Spacer(1, 15))
+story.extend([dt, Paragraph("OFFICIAL REGISTRATION FEES", h2_style)])
 
-# Contact Information
-story.append(Paragraph("CONFERENCE SECRETARIAT & CONTACTS", h2_style))
-story.append(Paragraph("<b>Official Email:</b> acmesga@jiscollege.ac.in<br/><b>Convener:</b> Dr. Moumita Pal (ECE) — head_ece@jisgroup.org<br/><b>Co-Conveners:</b> Dr. Alok Kumar Shrivastav (EE) & Dr. Karabi Ganguly (BME)<br/><b>General Chair:</b> Prof. (Dr.) Partha Sarkar, Principal, JISCE<br/><b>Proceedings Series:</b> Advances in Engineering Research (Atlantis Press / Springer Nature)<br/><b>Venue:</b> Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India", body_style))
+fee_rows = [[
+    Paragraph("<b>Participant Type</b>", body_style),
+    Paragraph("<b>Early Bird (INR)</b>", body_style),
+    Paragraph("<b>Early Bird (USD)</b>", body_style),
+    Paragraph("<b>Late (INR)</b>", body_style),
+    Paragraph("<b>Late (USD)</b>", body_style),
+]]
+for c in FEES:
+    fee_rows.append([
+        Paragraph(c["label"], body_style),
+        Paragraph(c["fees"]["earlyBird"]["india"]["formatted"], body_style),
+        Paragraph(c["fees"]["earlyBird"]["other"]["formatted"], body_style),
+        Paragraph(c["fees"]["late"]["india"]["formatted"], body_style),
+        Paragraph(c["fees"]["late"]["other"]["formatted"], body_style),
+    ])
+ft = Table(fee_rows, colWidths=[170, 90, 90, 90, 90])
+ft.setStyle(TableStyle([
+    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E2E8F0")),
+    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+    ("TOPPADDING", (0, 0), (-1, -1), 5),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+]))
+story.extend([
+    ft,
+    Spacer(1, 4),
+    Paragraph(f"<i>{CONF['registrationFees']['statusNotice']}</i>", ParagraphStyle("SmallNote", parent=body_style, fontSize=8.2)),
+    Paragraph("PUBLICATION &amp; PAPER SUBMISSION", h2_style),
+    Paragraph(f"<b>Publication:</b> {META['publicationStatement']} (Published in <i>{META['proceedingsSeries']}</i>).", body_style),
+    Spacer(1, 4),
+    Paragraph(f"<b>Submission Portal (Microsoft CMT):</b> {META['cmtSubmissionUrl']}", body_style),
+    Spacer(1, 4),
+    Paragraph(f"<b>Call for Reviewers:</b> Experts from academia, industry, and research organizations are invited to express interest in reviewing. Contact: <b>{META['email']}</b>.", body_style),
+    Paragraph("CONFERENCE LEADERSHIP &amp; CONVENERS", h2_style),
+    Paragraph(
+        "<b>General Chair:</b> Prof. (Dr.) Partha Sarkar (Principal, JISCE) &nbsp;|&nbsp; "
+        "<b>Convener:</b> Dr. Moumita Pal (HOD, ECE) &nbsp;|&nbsp; "
+        "<b>Co-Conveners:</b> Dr. Alok Kumar Shrivastav (HOD, EE) &amp; Dr. Karabi Ganguly (HOD, BME)",
+        body_style
+    ),
+])
+doc.build(story)
+print(f"Generated {brochure_path}")
 
-digital_brochure = "assets/downloads/ACMESGA_2027_Brochure_Digital.pdf"
-if os.path.exists(digital_brochure):
-    shutil.copyfile(digital_brochure, brochure_path)
-    print(f"Copied comprehensive 6-page brochure to {brochure_path}")
-else:
-    doc.build(story)
-    print(f"Generated {brochure_path}")
+# Remove stale root-level/old-fee copies if present
+for stale_pdf in [
+    "ACMESGA_2027_Brochure_Digital.pdf",
+    "ACMESGA_2027_Brochure_Print_Ready.pdf",
+    "ACMESGA_2027_Brochure_Review_Draft.pdf",
+]:
+    p = os.path.join(DL_DIR, stale_pdf)
+    if os.path.exists(p):
+        os.remove(p)
 
-
-# -------------------------------------------------------------
-# 2. Microsoft Word Manuscript Template (.docx)
-# -------------------------------------------------------------
-word_path = "assets/downloads/ACMESGA_2027_Paper_Template_Word.docx"
+# 2. Word Reference Template (.docx)
+word_path = os.path.join(DL_DIR, "ACMESGA_2027_Paper_Template_Word.docx")
 wdoc = docx.Document()
+h = wdoc.add_paragraph()
+h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+hr = h.add_run(f"ACMESGA 2027: {META['officialName']}")
+hr.bold = True
+hr.font.size = Pt(9.5)
+hr.font.color.rgb = RGBColor(0x0B, 0x25, 0x45)
 
-# Set 1 inch margins
-sections = wdoc.sections
-for s in sections:
-    s.top_margin = Inches(1)
-    s.bottom_margin = Inches(1)
-    s.left_margin = Inches(1)
-    s.right_margin = Inches(1)
+t = wdoc.add_paragraph()
+t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+tr = t.add_run("Preparation of Manuscripts for ACMESGA 2027 (Reference Formatting Guide)")
+tr.bold = True
+tr.font.size = Pt(16)
 
-# Header Notice
-head_p = wdoc.add_paragraph()
-head_run = head_p.add_run("ACMESGA 2K27: International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation\nJIS College of Engineering, Kalyani, West Bengal | April 23–24, 2027")
-head_run.font.name = 'Arial'
-head_run.font.size = Pt(8.5)
-head_run.font.color.rgb = RGBColor(100, 116, 139)
-head_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+a = wdoc.add_paragraph()
+a.alignment = WD_ALIGN_PARAGRAPH.CENTER
+a.add_run("First Author Name, Second Author Name\nDepartment, Institution, City, Country\nEmail: acmesga@jiscollege.ac.in")
 
-wdoc.add_paragraph().paragraph_format.space_after = Pt(12)
-
-# Paper Title
-title_p = wdoc.add_paragraph()
-title_run = title_p.add_run("Preparation of Papers for ACMESGA 2K27 Conference Proceedings (Title in 18pt Bold)")
-title_run.font.name = 'Arial'
-title_run.font.size = Pt(18)
-title_run.bold = True
-title_run.font.color.rgb = RGBColor(11, 37, 69)
-title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-
-# Authors
-auth_p = wdoc.add_paragraph()
-auth_run = auth_p.add_run("First Author, Second Author, and Third Author\nDepartment of Electrical / Electronics / Biomedical Engineering\nJIS College of Engineering, Kalyani, India\n{first.author, second.author}@example.edu")
-auth_run.font.name = 'Arial'
-auth_run.font.size = Pt(10)
-auth_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-auth_p.paragraph_format.space_after = Pt(18)
-
-# Abstract
-abs_p = wdoc.add_paragraph()
-abs_head = abs_p.add_run("Abstract— ")
-abs_head.bold = True
-abs_run = abs_p.add_run("This electronic document is a formatting template for authors submitting full research manuscripts to the ACMESGA 2K27 conference. The abstract must provide a concise overview of the problem statement, proposed methodology, key simulation or experimental results, and significance in the domain of communication, medical electronics, or smart grid automation. Manuscripts must not exceed 6 to 8 pages including references.")
-abs_p.paragraph_format.space_after = Pt(8)
-
-# Keywords
-kw_p = wdoc.add_paragraph()
-kw_head = kw_p.add_run("Keywords— ")
-kw_head.bold = True
-kw_run = kw_p.add_run("Artificial Intelligence, Smart Grids, Medical Electronics, IoT, 5G Wireless, Renewable Energy.")
-kw_p.paragraph_format.space_after = Pt(16)
-
-# Section I: Introduction
-s1 = wdoc.add_heading("I. INTRODUCTION", level=1)
-s1_p = wdoc.add_paragraph("This template provides authors with the specifications for conference papers. When preparing your paper, ensure that all equations, tables, figures, and bibliographic citations strictly adhere to these guidelines. Papers must be submitted in PDF format via the Microsoft CMT portal.")
-
-# Section II: Guidelines
-s2 = wdoc.add_heading("II. SUBMISSION GUIDELINES & PEER REVIEW", level=1)
-s2_p = wdoc.add_paragraph("All submissions undergo a rigorous double-blind peer review process conducted by the Technical Program Committee. Do not include author names or institutional affiliations in initial blind review drafts.")
-
+wdoc.add_heading("Abstract", level=2)
+wdoc.add_paragraph(
+    f"This reference template outlines standard academic formatting for manuscripts submitted to ACMESGA 2027 "
+    f"({META['dates']}, {META['venueShort']}). Submissions are submitted via Microsoft CMT ({META['cmtSubmissionUrl']}). "
+    f"Authors of accepted papers should verify final Atlantis Press (part of Springer Nature — Advances in Engineering Research) camera-ready layout specifications upon acceptance notification."
+)
+wdoc.add_heading("1. Introduction", level=2)
+wdoc.add_paragraph("Present original, unpublished research aligned with Track 01 through Track 05.")
 wdoc.save(word_path)
 print(f"Generated {word_path}")
 
-
-# -------------------------------------------------------------
-# 3. LaTeX Template Package (.zip)
-# -------------------------------------------------------------
-latex_zip_path = "assets/downloads/ACMESGA_2027_LaTeX_Template.zip"
-
-tex_sample = r"""\documentclass[conference]{IEEEtran}
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
-\usepackage{graphicx}
-\usepackage{textcomp}
-\usepackage{xcolor}
-
-\begin{document}
-
-\title{Paper Title for ACMESGA 2K27 Conference Proceedings}
-
-\author{\IEEEauthorblockN{Anonymous Authors for Double-Blind Review}
-\IEEEauthorblockA{\textit{Affiliation Track Hidden for Review}}
-}
-
-\maketitle
-
-\begin{abstract}
-This sample document demonstrates the formatting standards for the 3rd International Conference on Advances in Communication, Medical Electronics \& Smart Grid Automation (ACMESGA 2K27), hosted at JIS College of Engineering, Kalyani, West Bengal. Manuscripts must present original research findings across any of the five official tracks.
-\end{abstract}
-
-\begin{IEEEkeywords}
-Communication, Medical Electronics, Smart Grids, Artificial Intelligence, Robotics.
-\end{IEEEkeywords}
-
-\section{Introduction}
-ACMESGA 2K27 provides an international platform for researchers to present advances in engineering and healthcare technology.
-
-\section{Methodology}
-Detail mathematical models, algorithmic architecture, and experimental testbed setups in this section.
-
-\section{Results and Discussion}
-Present simulation results, comparative benchmarks, and empirical validations.
-
-\section{Conclusion}
-Summarize principal findings and outline future research directions.
-
-\bibliographystyle{IEEEtran}
-\bibliography{references}
-
-\end{document}
+# 3. LaTeX Reference Package (.zip)
+latex_zip_path = os.path.join(DL_DIR, "ACMESGA_2027_LaTeX_Template.zip")
+tex_sample = f"""\\documentclass[conference]{{article}}
+\\usepackage{{amsmath,amssymb,graphicx}}
+\\title{{Paper Title for ACMESGA 2027}}
+\\author{{Author Name\\\\Institution, City, Country}}
+\\date{{}}
+\\begin{{document}}
+\\maketitle
+\\begin{{abstract}}
+Reference manuscript formatting file for {META['officialName']} (ACMESGA 2027), {META['dates']}, {META['venueShort']}.
+\\end{{abstract}}
+\\section{{Introduction}}
+Submit original, unpublished work via Microsoft CMT ({META['cmtSubmissionUrl']}).
+Verify final Atlantis Press camera-ready requirements upon acceptance.
+\\end{{document}}
 """
-
-bib_sample = r"""@article{sample2026,
-  author = {Pal, M. and Shrivastav, A. K. and Ganguly, K.},
-  title = {Recent Advances in Interdisciplinary Engineering Systems},
-  journal = {Proceedings of ACMESGA},
-  year = {2026},
-  volume = {2},
-  pages = {1--8}
-}
-"""
-
-readme_txt = """ACMESGA 2K27 - LaTeX Template Package
-International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation
-JIS College of Engineering, Kalyani, West Bengal | April 23-24, 2027
-
-Contents:
-1. acmesga2027_sample.tex - Master LaTeX manuscript template
-2. references.bib         - Sample BibTeX bibliographic references file
-3. README.txt             - Compilation and formatting instructions
-
-Compilation Instructions:
-- Use pdflatex or xelatex to compile acmesga2027_sample.tex
-- Run bibtex acmesga2027_sample
-- Run pdflatex twice to resolve cross-references
-
-Upload your finalized PDF to the official Microsoft CMT portal:
-https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex
-"""
-
-with zipfile.ZipFile(latex_zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
+readme_txt = (
+    f"ACMESGA 2027 - LaTeX Reference Package\n"
+    f"Official Website: {META['officialWebsiteUrl']}\n"
+    f"Submission Portal (Microsoft CMT): {META['cmtSubmissionUrl']}\n"
+    f"Enquiries: {META['email']}\n"
+)
+with zipfile.ZipFile(latex_zip_path, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("acmesga2027_sample.tex", tex_sample)
-    z.writestr("references.bib", bib_sample)
     z.writestr("README.txt", readme_txt)
-
 print(f"Generated {latex_zip_path}")
 
-
-# -------------------------------------------------------------
-# 4. Author Copyright Transfer Form (PDF)
-# -------------------------------------------------------------
-copyright_path = "assets/downloads/ACMESGA_2027_Copyright_Transfer_Form.pdf"
+# 4. Copyright / Consent Reference Form (PDF)
+copyright_path = os.path.join(DL_DIR, "ACMESGA_2027_Copyright_Transfer_Form.pdf")
 cdoc = SimpleDocTemplate(copyright_path, pagesize=letter, rightMargin=45, leftMargin=45, topMargin=45, bottomMargin=45)
-c_story = []
-
-c_story.append(Paragraph("JIS COLLEGE OF ENGINEERING (AUTONOMOUS)", subtitle_style))
-c_story.append(Paragraph("AUTHOR COPYRIGHT TRANSFER & CONSENT DECLARATION", title_style))
-c_story.append(Paragraph("ACMESGA 2K27 — April 23–24, 2027", subtitle_style))
-c_story.append(Spacer(1, 15))
-
-c_story.append(Paragraph("<b>Paper Title:</b> __________________________________________________________________________________", body_style))
-c_story.append(Spacer(1, 8))
-c_story.append(Paragraph("<b>Paper CMT ID:</b> ______________________ | <b>Conference Track:</b> _______________________________", body_style))
-c_story.append(Spacer(1, 8))
-c_story.append(Paragraph("<b>Corresponding Author Name:</b> ________________________________________________________", body_style))
-c_story.append(Spacer(1, 8))
-c_story.append(Paragraph("<b>Institution / Affiliation:</b> ____________________________________________________________", body_style))
-c_story.append(Spacer(1, 15))
-
-c_story.append(Paragraph("DECLARATION BY AUTHORS", h2_style))
-c_story.append(Paragraph("1. The undersigned author(s) confirm that the manuscript submitted to ACMESGA 2K27 represents original research that has neither been published previously nor is under consideration elsewhere.<br/><br/>2. The paper adheres to international academic anti-plagiarism standards (similarity index strictly under 15% as verified via Turnitin/iThenticate).<br/><br/>3. The author(s) hereby grant permission to JIS College of Engineering and its designated publication partners (including Atlantis Press, part of Springer Nature) to publish, reproduce, and distribute the manuscript in the conference proceedings volume.<br/><br/>4. At least one author agrees to register and present the paper during the scheduled conference technical sessions (in-person or approved virtual mode).", body_style))
-c_story.append(Spacer(1, 40))
-
-sig_data = [
-    [Paragraph("<b>Signature of Corresponding Author:</b>", body_style), Paragraph("<b>Date:</b> ________________________", body_style)],
-    [Paragraph("__________________________________________", body_style), Paragraph("<b>Place:</b> _______________________", body_style)]
+c_story = [
+    Paragraph("AUTHOR CONSENT & COPYRIGHT REFERENCE FORM", title_style),
+    Paragraph(f"ACMESGA 2027 — {META['dates']} | {META['venueShort']}", subtitle_style),
+    Spacer(1, 10),
+    Paragraph(f"<b>Conference:</b> {META['officialName']}", body_style),
+    Paragraph(f"<b>Publication Channel:</b> {META['publisher']} — <i>{META['proceedingsSeries']}</i>", body_style),
+    Paragraph(f"<b>Notice:</b> {META['publicationStatement']}", body_style),
+    Spacer(1, 12),
+    Paragraph("<b>Paper Title:</b> _______________________________________________________________", body_style),
+    Spacer(1, 8),
+    Paragraph("<b>Microsoft CMT Paper ID:</b> _______________________ &nbsp;&nbsp; <b>Track (01–05):</b> ____________", body_style),
+    Spacer(1, 12),
+    Paragraph("<b>Author Declaration:</b> The undersigned author(s) declare that the submitted manuscript is original, unpublished, and not under concurrent consideration elsewhere. Note: Upon acceptance, publisher-specific Atlantis Press / Springer Nature consent documentation applies.", body_style),
+    Spacer(1, 20),
+    Paragraph("<b>Corresponding Author Signature:</b> _________________________ &nbsp;&nbsp; <b>Date:</b> _______________", body_style),
 ]
-st = Table(sig_data, colWidths=[300, 230])
-c_story.append(st)
-
 cdoc.build(c_story)
 print(f"Generated {copyright_path}")

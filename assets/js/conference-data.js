@@ -1,509 +1,708 @@
 /**
- * ACMESGA 2K27 - Central Conference Data Store
- * International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation
- * Hosted by JIS College of Engineering (Autonomous), Kalyani, West Bengal, India
- * 
- * Future conference organizers can update dates, fees, announcements, and committee members
- * directly in this configuration file without touching page markup.
+ * ACMESGA 2027 - Centralized Conference Data Store
+ * Auto-generated from config/conference.json via scripts/sync_data.py
  */
-
 const CONFERENCE_DATA = {
-  meta: {
-    officialName: "International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation",
-    shortName: "ACMESGA 2K27",
-    edition: "3rd Edition (2027)",
-    workingNickname: "ACMEmega 2K27",
-    theme: "AI-Driven Interdisciplinary Innovations for Sustainable Engineering, Healthcare & Resilient Infrastructure",
-    dates: "April 23 – 24, 2027",
-    startDate: "2027-04-23T09:00:00+05:30",
-    endDate: "2027-04-24T18:00:00+05:30",
-    venueName: "JIS College of Engineering Campus",
-    venueAddress: "Block A, Phase III, Kalyani, Nadia, West Bengal, PIN - 741235, India",
-    institution: "JIS College of Engineering (Autonomous)",
-    parentGroup: "JIS Group Educational Initiatives",
-    accreditation: "NAAC 'A' Accredited | Autonomous Institution | NIRF Innovation Ranked | Approved by AICTE | Affiliated to MAKAUT",
-    mode: "Hybrid Mode (In-Person at Kalyani & Virtual)",
-    proceedingsSeries: "Advances in Engineering Research",
-    proceedingsPublisher: "Atlantis Press, part of Springer Nature",
-    organizingDepartments: [
-      "Department of Electronics & Communication Engineering (ECE)",
+  "meta": {
+    "acronym": "ACMESGA 2027",
+    "shortName": "ACMESGA 2027",
+    "editionPrefix": "3rd INTERNATIONAL CONFERENCE ON",
+    "editionOrdinal": "3rd",
+    "titleShort": "Advances in Communication, Medical Electronics and Smart Grid Automation",
+    "officialName": "3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation",
+    "dates": "23–24 April 2027",
+    "startDateIso": "2027-04-23T09:00:00+05:30",
+    "endDateIso": "2027-04-24T18:00:00+05:30",
+    "submissionDeadlineIso": "2027-01-31T23:59:59+05:30",
+    "timezone": "Asia/Kolkata",
+    "mode": "Hybrid — Physical and Virtual",
+    "modeShort": "Hybrid",
+    "venueShort": "JIS College of Engineering, Kalyani, India",
+    "venueFull": "JIS College of Engineering, Kalyani, Nadia, West Bengal, India",
+    "venueAddress": "Block A, Phase III, Kalyani, Nadia, West Bengal, PIN - 741235, India",
+    "institution": "JIS College of Engineering (Autonomous)",
+    "parentGroup": "JIS Group Educational Initiatives",
+    "accreditation": "NAAC 'A' Accredited | NBA Accredited | Autonomous Institution | NIRF Innovation Ranked | Approved by AICTE | Affiliated to MAKAUT",
+    "organizers": [
+      "Department of Electronics and Communication Engineering (ECE)",
       "Department of Electrical Engineering (EE)",
       "Department of Biomedical Engineering (BME)"
     ],
-    submissionPortalName: "Microsoft CMT Portal (ACMESGA-2027)",
-    submissionPortalUrl: "https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex",
-    cmtTrackId: "ACMESGA2027",
-    officialWebsiteUrl: "https://www.jiscollege.ac.in/ACMESGA-2027/",
-    contactEmail: "acmesga@jiscollege.ac.in",
-    reviewerEmail: "acmesga@jiscollege.ac.in",
-    phonePrimary: "+91 33 2582 2865",
-    phoneEmergency: "+91 94320 11482"
+    "organizersShort": "Departments of ECE, EE and BME, JIS College of Engineering, Kalyani",
+    "email": "acmesga@jiscollege.ac.in",
+    "phone": "+91 33 2582 2865",
+    "publisher": "Atlantis Press, part of Springer Nature",
+    "proceedingsSeries": "Advances in Engineering Research",
+    "proceedingsSeriesAcronym": "AER",
+    "publicationStatement": "Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, subject to the publisher’s scope and quality requirements.",
+    "officialWebsiteUrl": "https://www.jiscollege.ac.in/ACMESGA-2027/",
+    "legacyWebsiteUrl": "https://www.jiscollege.ac.in/ACMESGA/",
+    "jiscePortalUrl": "https://www.jiscollege.ac.in/",
+    "jisGroupUrl": "https://www.jisgroup.org/",
+    "cmtSubmissionUrl": "https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FACMESGA2027%2FSubmission%2FIndex",
+    "cmtTrackId": "ACMESGA2027",
+    "maintenanceCredit": "Maintained by Saptarshi Majumder",
+    "linkedinUrl": "https://www.linkedin.com/in/saptarshi-majumder-061b15267"
   },
-
-  callForReviewers: {
-    title: "Call for Reviewers",
-    description: "Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts for ACMESGA 2027.",
-    email: "acmesga@jiscollege.ac.in",
-    contactText: "For reviewer enquiries, contact: acmesga@jiscollege.ac.in"
-  },
-
-  announcements: [
+  "highlights": [
     {
-      id: "ann-01",
-      date: "October 15, 2026",
-      title: "Call for Papers for ACMESGA 2K27 is officially Open",
-      badge: "Active",
-      type: "primary",
-      content: "Prospective authors are invited to submit original research papers across all 5 conference tracks via the Microsoft CMT portal by January 31, 2027."
+      "value": "5",
+      "label": "Technical Tracks"
     },
     {
-      id: "ann-02",
-      date: "November 01, 2026",
-      title: "Proceedings in Advances in Engineering Research (Atlantis Press / Springer Nature)",
-      badge: "Official",
-      type: "info",
-      content: "Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, to be published in Advances in Engineering Research, subject to the publisher's scope and quality requirements."
+      "value": "2",
+      "label": "Conference Days"
     },
     {
-      id: "ann-03",
-      date: "November 10, 2026",
-      title: "Hybrid Presentation Option for International & Remote Authors",
-      badge: "Confirmed",
-      type: "success",
-      content: "The conference will be held in hybrid mode at JIS College of Engineering, Kalyani. Both physical on-campus and virtual interactive presentations are supported."
+      "value": "Hybrid",
+      "label": "Conference Mode"
     },
     {
-      id: "ann-04",
-      date: "November 25, 2026",
-      title: "Call for Reviewers — Technical Program Committee",
-      badge: "Invited",
-      type: "primary",
-      content: "Experts from academia, industry, and research organizations are invited to express interest in reviewing. Contact: acmesga@jiscollege.ac.in."
+      "value": "AER",
+      "label": "Proceedings Series"
     }
   ],
-
-  importantDates: [
+  "countdownTargets": [
     {
-      milestone: "Call for Papers Announcement",
-      dateString: "October 01, 2026",
-      isoDate: "2026-10-01",
-      status: "completed",
-      statusLabel: "Completed",
-      description: "Initial announcement and track definitions released."
+      "id": "submission",
+      "buttonLabel": "Full Paper Submission",
+      "heading": "TIME REMAINING TO FULL PAPER SUBMISSION (31 JAN 2027)",
+      "targetIso": "2027-01-31T23:59:59+05:30",
+      "conventionNote": "Cutoff time displayed as 23:59:59 IST by convention; exact CMT closing hour is subject to official confirmation."
     },
     {
-      milestone: "Full Paper Submission Deadline",
-      dateString: "January 31, 2027",
-      isoDate: "2027-01-31",
-      status: "active",
-      statusLabel: "Open for Submissions",
-      description: "Final deadline for submission of complete manuscripts via Microsoft CMT."
-    },
-    {
-      milestone: "Peer Review Notification of Acceptance",
-      dateString: "February 15, 2027",
-      isoDate: "2027-02-15",
-      status: "upcoming",
-      statusLabel: "Scheduled",
-      description: "Formal decision notification and peer-review feedback sent to corresponding authors."
-    },
-    {
-      milestone: "Camera-Ready Manuscript Submission",
-      dateString: "March 15, 2027",
-      isoDate: "2027-03-15",
-      status: "upcoming",
-      statusLabel: "Scheduled",
-      description: "Final revision submission incorporating reviewer comments and copyright forms."
-    },
-    {
-      milestone: "Early Bird Author Registration Deadline",
-      dateString: "March 15, 2027",
-      isoDate: "2027-03-15",
-      status: "upcoming",
-      statusLabel: "Scheduled",
-      description: "Discounted fee registration deadline for accepted paper authors."
-    },
-    {
-      milestone: "Regular Registration & Delegate Closing",
-      dateString: "March 31, 2027",
-      isoDate: "2027-03-31",
-      status: "upcoming",
-      statusLabel: "Scheduled",
-      description: "Mandatory registration cutoff for inclusion in conference schedule and proceedings."
-    },
-    {
-      milestone: "Conference Days (ACMESGA 2K27)",
-      dateString: "April 23 – 24, 2027",
-      isoDate: "2027-04-23",
-      status: "confirmed",
-      statusLabel: "Confirmed Date",
-      description: "Inauguration, Keynotes, Technical Parallel Sessions, Industry Panels, and Valedictory Gala."
+      "id": "conference",
+      "buttonLabel": "Conference Commencement",
+      "heading": "TIME REMAINING TO CONFERENCE COMMENCEMENT (23 APR 2027)",
+      "targetIso": "2027-04-23T09:00:00+05:30",
+      "conventionNote": "Start time displayed as 09:00:00 IST by convention; exact inaugural session timing is awaiting official programme release."
     }
   ],
-
-  tracks: [
+  "importantDates": [
     {
-      id: "track-1",
-      number: "01",
-      name: "Device, Communication & Sensor Networks",
-      leadDepartment: "Electronics & Communication Engineering (ECE)",
-      shortDesc: "Next-generation 5G/6G wireless networks, IoT architectures, antenna designs, and pervasive sensor systems.",
-      topics: [
-        "5G, Beyond 5G & 6G Wireless Telecommunications",
-        "Internet of Things (IoT) Architectures & Cyber-Physical Systems",
-        "Wireless Sensor Networks (WSN) & Cognitive Radios",
-        "Antenna Design, RF Engineering, MIMO & Microwave Devices",
-        "Satellite Communications, Optical Networks & Space Technology",
-        "Smart City Infrastructure & Intelligent Transportation (V2X)",
-        "Ultra-Reliable Low-Latency Communication (URLLC)"
+      "id": "full-paper",
+      "milestone": "Full Paper Submission",
+      "date": "31 January 2027",
+      "shortDate": "31 Jan 2027",
+      "isoDate": "2027-01-31",
+      "featured": true,
+      "badge": "Active Submission",
+      "description": "Submit original, unpublished full manuscripts through Microsoft CMT under Track ID ACMESGA2027."
+    },
+    {
+      "id": "acceptance",
+      "milestone": "Acceptance Notification",
+      "date": "15 February 2027",
+      "shortDate": "15 Feb 2027",
+      "isoDate": "2027-02-15",
+      "featured": false,
+      "badge": "Peer Review",
+      "description": "Notification of peer-review evaluation results sent to corresponding authors."
+    },
+    {
+      "id": "camera-ready",
+      "milestone": "Camera-ready & Registration",
+      "date": "15 March 2027",
+      "shortDate": "15 Mar 2027",
+      "isoDate": "2027-03-15",
+      "featured": false,
+      "badge": "Final Submission",
+      "description": "Submission of revised camera-ready manuscript, author consent documentation, and author registration."
+    },
+    {
+      "id": "conference",
+      "milestone": "Conference Dates",
+      "date": "23–24 April 2027",
+      "shortDate": "23–24 Apr 2027",
+      "isoDate": "2027-04-23",
+      "featured": true,
+      "badge": "Main Event",
+      "description": "Two days of hybrid technical sessions, plenary talks, and paper presentations at JIS College of Engineering, Kalyani."
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track-1",
+      "number": "01",
+      "slug": "communication",
+      "categoryLabel": "Communication & Sensors",
+      "name": "Device, Communication & Sensor Networks",
+      "department": "Department of Electronics and Communication Engineering (ECE)",
+      "icon": "signal",
+      "shortDesc": "Next-generation 5G/6G wireless networks, IoT architectures, RF/antenna devices, optical links, and pervasive sensor networks.",
+      "keywords": [
+        "5G/6G Wireless",
+        "IoT & CPS",
+        "Sensor Networks"
+      ],
+      "topics": [
+        "5G, Beyond 5G & 6G Wireless Telecommunication Architectures",
+        "Internet of Things (IoT) Protocols, Fog/Edge Computing & Cyber-Physical Systems",
+        "Wireless Sensor Networks (WSN), Cognitive Radio & Spectrum Sensing",
+        "Antenna Design, RF Transceivers, Massive MIMO & Microwave Engineering",
+        "Satellite Communications, Optical Fiber Networks & Free-Space Optics",
+        "Smart City Infrastructure, Intelligent Transportation & Vehicle-to-Everything (V2X)",
+        "Ultra-Reliable Low-Latency Communication (URLLC) for Mission-Critical Systems"
       ]
     },
     {
-      id: "track-2",
-      number: "02",
-      name: "Energy Engineering & Autonomous System",
-      leadDepartment: "Electrical Engineering (EE)",
-      shortDesc: "Smart grid infrastructure, renewable energy integration, power electronic controllers, robotics, and autonomous vehicles.",
-      topics: [
-        "Smart Grid Automation, Microgrids & Wide-Area Monitoring",
-        "Renewable Energy Systems (Solar, Wind, Hybrid Integration)",
-        "Power Electronics, Converters & Electric Vehicle (EV) Powertrains",
-        "Energy Storage Systems, Battery Management & Grid Stability",
-        "Robotics, Unmanned Aerial Vehicles (UAVs) & Drones",
-        "Industrial Automation, SCADA & Cyber-Security of Power Grids",
-        "Predictive Maintenance & AI for High-Voltage Equipment"
+      "id": "track-2",
+      "number": "02",
+      "slug": "energy",
+      "categoryLabel": "Energy & Autonomous",
+      "name": "Energy Engineering & Autonomous System",
+      "department": "Department of Electrical Engineering (EE)",
+      "icon": "bolt",
+      "shortDesc": "Smart grid automation, renewable energy integration, power electronics, electric mobility, robotics, and autonomous systems.",
+      "keywords": [
+        "Smart Grids",
+        "Renewable Energy",
+        "Robotics & EVs"
+      ],
+      "topics": [
+        "Smart Grid Automation, Wide-Area Monitoring & Microgrid Control",
+        "Renewable Energy Systems (Solar PV, Wind, Biomass, Hybrid Integration)",
+        "Power Electronics Converters, Inverters & Electric Vehicle (EV) Powertrains",
+        "Energy Storage Systems, Battery Management Systems (BMS) & Grid Stability",
+        "Robotics, Unmanned Aerial Vehicles (UAVs), Autonomous Mobile Robots & Drones",
+        "Industrial Automation, SCADA Systems & Cyber-Physical Security of Power Grids",
+        "Condition Monitoring, Fault Diagnosis & Predictive Maintenance of High-Voltage Equipment"
       ]
     },
     {
-      id: "track-3",
-      number: "03",
-      name: "Signal Processing & Medical Electronics",
-      leadDepartment: "Biomedical Engineering (BME)",
-      shortDesc: "Biomedical instrumentation, physiological signal processing, medical image reconstruction, wearable health telemetry, and neural interfaces.",
-      topics: [
-        "Biomedical Signal Processing (ECG, EEG, EMG, PPG)",
-        "Medical Imaging (MRI, CT, Ultrasound) & Deep Reconstruction",
-        "Health Informatics, Telemedicine & Remote Patient Monitoring",
-        "Wearable Medical Sensors & Bio-MEMS Devices",
-        "Neural Engineering, Brain-Computer Interfaces (BCI) & Prosthetics",
-        "Point-of-Care Diagnostic Devices & Biosensors",
-        "Rehabilitation Robotics & Assistive Healthcare Technologies"
+      "id": "track-3",
+      "number": "03",
+      "slug": "biomedical",
+      "categoryLabel": "Signal & Medical",
+      "name": "Signal Processing & Medical Electronics",
+      "department": "Department of Biomedical Engineering (BME)",
+      "icon": "heart-pulse",
+      "shortDesc": "Physiological signal processing, biomedical instrumentation, medical imaging, wearable biosensors, and neural interfaces.",
+      "keywords": [
+        "ECG/EEG/EMG",
+        "Medical Imaging",
+        "Biosensors & BCI"
+      ],
+      "topics": [
+        "Biomedical Signal Processing (ECG, EEG, EMG, PPG) & Artifact Removal",
+        "Medical Imaging Modalities (MRI, CT, Ultrasound) & Deep Image Reconstruction",
+        "Health Informatics, Telemedicine Platforms & Remote Patient Monitoring Systems",
+        "Wearable Health Sensors, Bio-MEMS Devices & Point-of-Care Diagnostics",
+        "Neural Engineering, Brain-Computer Interfaces (BCI) & Neuro-Prosthetics",
+        "Biosensors, Microfluidics & Lab-on-a-Chip Medical Telemetry",
+        "Rehabilitation Robotics, Assistive Healthcare Devices & Biomechanical Modelling"
       ]
     },
     {
-      id: "track-4",
-      number: "04",
-      name: "AI & ML & Mathematical Models",
-      leadDepartment: "ECE & CSE Collaborative",
-      shortDesc: "Foundational and applied artificial intelligence, deep learning architectures, generative models, and mathematical computational frameworks.",
-      topics: [
-        "Deep Learning Architectures and Transformer Models",
-        "Natural Language Processing (NLP) & Multimodal AI",
-        "Computer Vision, Pattern Recognition & Biometrics",
-        "Explainable AI (XAI) & Ethical Machine Intelligence",
-        "AI in Healthcare Diagnostics & Clinical Prognosis",
-        "Quantum Computing, Algorithms & Mathematical Optimizations",
-        "Edge AI & Lightweight Neural Models for Embedded Hardware"
+      "id": "track-4",
+      "number": "04",
+      "slug": "ai-math",
+      "categoryLabel": "AI, ML & Math",
+      "name": "AI & ML & Mathematical Models",
+      "department": "Interdisciplinary ECE, EE & Computing Collaboration",
+      "icon": "cpu",
+      "shortDesc": "Deep neural architectures, multimodal intelligence, explainable AI, quantum optimization, and mathematical computational modelling.",
+      "keywords": [
+        "Deep Learning",
+        "Explainable AI",
+        "Quantum & Math Models"
+      ],
+      "topics": [
+        "Deep Learning Architectures, Transformers & Large Foundation Models",
+        "Natural Language Processing (NLP) & Cross-Modal Semantic Analysis",
+        "Computer Vision, Video Analytics, Object Detection & Biometrics",
+        "Explainable AI (XAI), Algorithmic Fairness & Trustworthy Systems",
+        "AI in Healthcare Diagnostics, Predictive Clinical Prognosis & Genomics",
+        "Quantum Computing, Quantum Algorithms & High-Performance Optimization",
+        "Edge Machine Intelligence & Lightweight Neural Models for Embedded Hardware"
       ]
     },
     {
-      id: "track-5",
-      number: "05",
-      name: "Recent Trends in Science and Technology",
-      leadDepartment: "Interdisciplinary Sciences & IT",
-      shortDesc: "Cross-cutting technological frontiers including cybersecurity, distributed ledger systems, advanced nanostructured materials, and quantum systems.",
-      topics: [
-        "Cybersecurity, Cryptography & Network Defense Mechanisms",
-        "Blockchain Technologies, Decentralized Finance & Smart Contracts",
-        "Nanotechnology, 2D Materials & Semiconductor Fabrication",
-        "Augmented Reality (AR), Virtual Reality (VR) & Digital Twins",
-        "Sustainable Green Technologies & Circular Economy Informatics",
-        "Data Science, Big Data Analytics & Cloud Infrastructure",
-        "Space Science, Atmospheric Telemetry & Computational Physics"
+      "id": "track-5",
+      "number": "05",
+      "slug": "emerging",
+      "categoryLabel": "Recent Trends",
+      "name": "Recent Trends in Science and Technology",
+      "department": "Multidisciplinary Engineering & Sciences",
+      "icon": "sparkles",
+      "shortDesc": "Cybersecurity, distributed ledgers, nanomaterials, digital twins, AR/VR, green sustainable computing, and computational sciences.",
+      "keywords": [
+        "Cybersecurity",
+        "Nanotech & Materials",
+        "Digital Twins"
+      ],
+      "topics": [
+        "Cybersecurity, Cryptography, Intrusion Detection & Zero-Trust Architecture",
+        "Blockchain Technologies, Decentralized Finance (DeFi) & Smart Contract Verification",
+        "Nanotechnology, 2D Materials & Advanced Semiconductor Fabrication",
+        "Augmented Reality (AR), Virtual Reality (VR), Metaverse & Industrial Digital Twins",
+        "Sustainable Green Technologies, Circular Economy & Carbon Footprint Informatics",
+        "Cloud Computing, Distributed Data Architectures & Scalable Big Data Analytics",
+        "Computational Physics, Space Science Telemetry & Atmospheric Modeling"
       ]
     }
   ],
-
-  fees: {
-    currency: "INR",
-    domestic: [
+  "registrationFees": {
+    "statusNotice": "Official registration fee tiers are confirmed below. The Early Bird cutoff date, payment portal link, and institutional bank/remittance instructions are awaiting official confirmation.",
+    "categories": [
       {
-        category: "Faculty & Academicians",
-        inr: "₹8,000",
-        usd: "$120",
-        note: "Per accepted paper (covers 1 author presentation & conference kit)"
+        "id": "industry",
+        "label": "Industry (Author)",
+        "description": "Authors affiliated with industry, R&D labs, or corporate organizations.",
+        "fees": {
+          "earlyBird": {
+            "india": {
+              "amount": 12000,
+              "currency": "INR",
+              "formatted": "₹12,000"
+            },
+            "other": {
+              "amount": 300,
+              "currency": "USD",
+              "formatted": "$300"
+            }
+          },
+          "late": {
+            "india": {
+              "amount": 15000,
+              "currency": "INR",
+              "formatted": "₹15,000"
+            },
+            "other": {
+              "amount": 400,
+              "currency": "USD",
+              "formatted": "$400"
+            }
+          }
+        }
       },
       {
-        category: "Research Scholars & Students",
-        inr: "₹7,000",
-        usd: "$100",
-        note: "Valid student ID card required at registration"
+        "id": "academics",
+        "label": "Academics (Author)",
+        "description": "Faculty members, academic researchers, and research scholars presenting an accepted paper.",
+        "fees": {
+          "earlyBird": {
+            "india": {
+              "amount": 9000,
+              "currency": "INR",
+              "formatted": "₹9,000"
+            },
+            "other": {
+              "amount": 150,
+              "currency": "USD",
+              "formatted": "$150"
+            }
+          },
+          "late": {
+            "india": {
+              "amount": 10000,
+              "currency": "INR",
+              "formatted": "₹10,000"
+            },
+            "other": {
+              "amount": 275,
+              "currency": "USD",
+              "formatted": "$275"
+            }
+          }
+        }
       },
       {
-        category: "Industry Professionals",
-        inr: "₹10,000",
-        usd: "$150",
-        note: "Includes access to all technical & industry networking tracks"
-      },
-      {
-        category: "Attendee / Listener (Non-Author)",
-        inr: "₹2,500",
-        usd: "$50",
-        note: "Access to all sessions, keynote lectures & lunch"
+        "id": "attendee",
+        "label": "Non-Author or Attendee",
+        "description": "Delegates, students, and listeners attending sessions without presenting a paper.",
+        "fees": {
+          "earlyBird": {
+            "india": {
+              "amount": 1000,
+              "currency": "INR",
+              "formatted": "₹1,000"
+            },
+            "other": {
+              "amount": 100,
+              "currency": "USD",
+              "formatted": "$100"
+            }
+          },
+          "late": {
+            "india": {
+              "amount": 1000,
+              "currency": "INR",
+              "formatted": "₹1,000"
+            },
+            "other": {
+              "amount": 100,
+              "currency": "USD",
+              "formatted": "$100"
+            }
+          }
+        }
       }
-    ],
-    international: [
-      {
-        category: "Foreign Authors (All Categories)",
-        inr: "Equivalent",
-        usd: "$100",
-        note: "Virtual oral presentation option available"
-      },
-      {
-        category: "Foreign Student Authors",
-        inr: "Equivalent",
-        usd: "$80",
-        note: "Proof of university enrollment required"
-      },
-      {
-        category: "Foreign Attendees (Non-Author)",
-        inr: "Equivalent",
-        usd: "$50",
-        note: "Full virtual or physical attendance pass"
-      }
-    ],
-    bankDetails: {
-      accountName: "JIS College of Engineering",
-      bankName: "Punjab National Bank",
-      accountNumber: "6619000100037177",
-      ifscCode: "PUNB0661900",
-      micrCode: "700024087",
-      branch: "Kanchrapara, Nadia, West Bengal",
-      swiftCode: "PUNBINBBXXX (For International Wire)",
-      statusNotice: "Official bank details confirmed from college administration. Online payment gateway integration is currently undergoing annual portal security review; bank transfer receipts should be uploaded via the official conference registration form."
-    }
-  },
-
-  committee: {
-    chiefPatron: {
-      name: "Sardar Taranjit Singh",
-      role: "Chief Patron",
-      designation: "Managing Director, JIS Group Educational Initiatives",
-      affiliation: "JIS Group, Kolkata, India",
-      image: "assets/images/patron-taranjit.svg"
-    },
-    patrons: [
-      { name: "Sardar Haranjit Singh", designation: "Patron, JIS Group" },
-      { name: "Sardar Amrik Singh", designation: "Patron, JIS Group" },
-      { name: "Mr. Simarpreet Singh", designation: "Director, JIS Group" },
-      { name: "Ms. Manpreet Kaur", designation: "Patron, JIS Group" },
-      { name: "Ms. Jaspreet Kaur", designation: "Patron, JIS Group" },
-      { name: "Mr. Harjot Singh", designation: "Director, JIS Group" },
-      { name: "Mr. Amanjot Singh", designation: "Director, JIS Group" },
-      { name: "Mr. Anmol Singh Narula", designation: "Director, JIS Group" }
-    ],
-    generalChair: {
-      name: "Prof. (Dr.) Partha Sarkar",
-      role: "General Chair & Principal",
-      designation: "Principal, JIS College of Engineering",
-      affiliation: "JIS College of Engineering, Kalyani, West Bengal",
-      message: "It is an immense privilege to welcome researchers, innovators, and practitioners from around the globe to the 3rd International Conference on Advances in Communication, Medical Electronics & Smart Grid Automation (ACMESGA 2K27). JIS College of Engineering has consistently championed pioneering interdisciplinary research, bridging academia with industrial progress. We look forward to your impactful contributions."
-    },
-    conveners: [
-      {
-        name: "Dr. Moumita Pal",
-        role: "Convener",
-        designation: "Associate Professor & Head of the Department",
-        department: "Department of Electronics & Communication Engineering",
-        affiliation: "JIS College of Engineering",
-        email: "head_ece@jisgroup.org"
-      },
-      {
-        name: "Dr. Alok Kumar Shrivastav",
-        role: "Co-Convener",
-        designation: "Associate Professor & Head of the Department",
-        department: "Department of Electrical Engineering",
-        affiliation: "JIS College of Engineering",
-        email: "head_ee@jiscollege.ac.in"
-      },
-      {
-        name: "Dr. Karabi Ganguly",
-        role: "Co-Convener",
-        designation: "Associate Professor & Head of the Department",
-        department: "Department of Biomedical Engineering",
-        affiliation: "JIS College of Engineering",
-        email: "head_bme@jisgroup.org"
-      }
-    ],
-    internationalAdvisory: [
-      { name: "Prof. Dr. Christian Rehtanz", affiliation: "TU Dortmund University, Germany", area: "Energy & Smart Grids" },
-      { name: "Prof. Dr. David Infield", affiliation: "University of Strathclyde, Glasgow, UK", area: "Renewable Energy Integration" },
-      { name: "Prof. Dr. Gabriele Grandi", affiliation: "University of Bologna, Italy", area: "Power Electronics & Conversion" },
-      { name: "Prof. Dr. Stig Munk-Nielsen", affiliation: "Aalborg University, Denmark", area: "Semiconductor Power Systems" },
-      { name: "Prof. Dr. Wang Lipo", affiliation: "Nanyang Technological University (NTU), Singapore", area: "Neural Networks & AI" },
-      { name: "Prof. Dr. Sekhar Bhattacharya", affiliation: "KAUST, Saudi Arabia", area: "Advanced Nanodevices" },
-      { name: "Prof. Dr. Barbara Montanari", affiliation: "STFC Daresbury Laboratory, UK", area: "Computational Materials" },
-      { name: "Prof. Dr. Joseph Olorunfemiojo", affiliation: "Tennessee Technological University, USA", area: "Sensors & Controls" },
-      { name: "Prof. Dr. Marta Zurek-Mortka", affiliation: "Lukasiewicz Research Network, Poland", area: "Industrial Electronics" },
-      { name: "Prof. Dr. Hieu Pham Trung Nguyen", affiliation: "Texas Tech University, USA", area: "Optoelectronics & Nanotech" },
-      { name: "Prof. Dr. Tarik A. Rashid", affiliation: "University of Kurdistan-Hewler, Iraq", area: "Applied Computing" }
-    ],
-    nationalAdvisoryAcademics: [
-      { name: "Prof. (Dr.) Partha Sarathi Mallick", affiliation: "Pro Vice-Chancellor, VIT Vellore", role: "Microelectronics" },
-      { name: "Prof. (Dr.) P. K. Sadhu", affiliation: "IIT (ISM) Dhanbad", role: "Power Systems & Energy" },
-      { name: "Prof. (Dr.) Arockia Rajan A", affiliation: "IIT Madras", role: "Smart Materials & Actuators" },
-      { name: "Prof. (Dr.) Soumya Ranjan Mohanty", affiliation: "IIT BHU Varanasi", role: "Power Engineering & Microgrids" },
-      { name: "Prof. (Dr.) Kailash Chandra Ray", affiliation: "IIT Patna", role: "VLSI & Embedded Systems" },
-      { name: "Prof. (Dr.) Kaushik Nayak", affiliation: "IIT Hyderabad", role: "Semiconductor Devices" },
-      { name: "Prof. (Dr.) Priyadarsi De", affiliation: "IISER Kolkata", role: "Polymer Chemistry & Biomaterials" },
-      { name: "Prof. (Dr.) Kaushik Ganguly", affiliation: "Jadavpur University", role: "Biomedical Instrumentation" },
-      { name: "Prof. (Dr.) Subhasis Bhaumik", affiliation: "IIEST Shibpur", role: "Mechatronics & Robotics" },
-      { name: "Prof. (Dr.) Angsuman Sarkar", affiliation: "KGEC Kalyani", role: "Nanotechnology & VLSI" },
-      { name: "Prof. (Dr.) Debashis Chatterjee", affiliation: "Jadavpur University", role: "Electrical Power Engineering" }
-    ],
-    nationalAdvisoryIndustry: [
-      { name: "Dr. Debobrata Nayak", affiliation: "Director Cyber Security, PwC India", role: "Cybersecurity & Governance" },
-      { name: "Mr. Saikat Roy", affiliation: "Tata Consultancy Services (TCS)", role: "Enterprise Architect" },
-      { name: "Mr. Manjit Nayak", affiliation: "Director, STPI Kolkata", role: "Tech Ecosystem & Incubation" },
-      { name: "Dr. Soumya Ghosh", affiliation: "Lead Scientist, GE Global Research", role: "Smart Energy & Grid Systems" },
-      { name: "Mr. Subarna Kanti Das", affiliation: "ITC Limited", role: "Automation & Digital Transformation" },
-      { name: "Dr. Soumitra Mukhapadhhay", affiliation: "GE Healthcare", role: "Medical Imaging Instrumentation" }
     ]
   },
-
-  speakers: [
-    {
-      id: "spk-1",
-      name: "Prof. Dr. Christian Rehtanz",
-      affiliation: "TU Dortmund University, Germany",
-      title: "Head of the Institute of Energy Systems, Energy Efficiency and Energy Economics",
-      keynoteTopic: "Resilient Smart Grid Automation in the Era of High Renewable Penetration",
-      badge: "Keynote Speaker",
-      image: "assets/images/speakers/speaker-rehtanz.svg",
-      track: "Track 3: Energy Engineering & Autonomous Systems"
-    },
-    {
-      id: "spk-2",
-      name: "Prof. Dr. Wang Lipo",
-      affiliation: "Nanyang Technological University (NTU), Singapore",
-      title: "Professor, School of Electrical & Electronic Engineering",
-      keynoteTopic: "Explainable Deep Learning Models for Complex Medical Electronics",
-      badge: "Keynote Speaker",
-      image: "assets/images/speakers/speaker-wang.svg",
-      track: "Track 1 & Track 4: AI & Medical Electronics"
-    },
-    {
-      id: "spk-3",
-      name: "Prof. (Dr.) P. K. Sadhu",
-      affiliation: "IIT (ISM) Dhanbad, India",
-      title: "Professor, Department of Electrical Engineering",
-      keynoteTopic: "Next-Generation Power Converters for Grid-Tied Electric Vehicle Ecosystems",
-      badge: "Keynote Speaker",
-      image: "assets/images/speakers/speaker-sadhu.svg",
-      track: "Track 3: Energy Engineering"
-    },
-    {
-      id: "spk-4",
-      name: "Dr. Debobrata Nayak",
-      affiliation: "PwC India",
-      title: "Director & Cyber Security Leader",
-      keynoteTopic: "Securing Critical Infrastructure: Cybersecurity in Sensor Networks and Smart Grids",
-      badge: "Industry Keynote",
-      image: "assets/images/speakers/speaker-nayak.svg",
-      track: "Track 2 & Track 5: Networks & Security"
-    }
-  ],
-
-  schedule: {
-    day1: {
-      date: "Friday, April 23, 2027",
-      sessions: [
-        { time: "09:00 AM – 10:00 AM", title: "Registration & Welcome Reception", location: "Central Auditorium Foyer" },
-        { time: "10:00 AM – 11:15 AM", title: "Inaugural Ceremony & Presidential Address by Principal", location: "Rabindra Sabhagriha (Main Auditorium)" },
-        { time: "11:15 AM – 11:30 AM", title: "Networking High Tea", location: "Exhibition Concourse" },
-        { time: "11:30 AM – 12:30 PM", title: "Keynote Lecture I: Prof. Dr. Christian Rehtanz (TU Dortmund, Germany)", location: "Rabindra Sabhagriha" },
-        { time: "12:30 PM – 01:30 PM", title: "Keynote Lecture II: Prof. Dr. Wang Lipo (NTU, Singapore)", location: "Rabindra Sabhagriha" },
-        { time: "01:30 PM – 02:30 PM", title: "Conference Networking Luncheon", location: "JISCE Banquet Hall" },
-        { time: "02:30 PM – 05:00 PM", title: "Technical Parallel Sessions: Track 1 (AI & ML) and Track 2 (5G & IoT)", location: "Seminar Halls A & B (Hybrid Mode)" },
-        { time: "05:00 PM – 06:15 PM", title: "Industry Panel: Academia-Industry Convergence in Smart Grids", location: "Conference Hall 1" },
-        { time: "06:30 PM – 08:30 PM", title: "Cultural Program & Conference Gala Dinner", location: "Campus Amphitheatre" }
-      ]
-    },
-    day2: {
-      date: "Saturday, April 24, 2027",
-      sessions: [
-        { time: "09:30 AM – 10:30 AM", title: "Keynote Lecture III: Prof. (Dr.) P. K. Sadhu (IIT ISM Dhanbad)", location: "Rabindra Sabhagriha" },
-        { time: "10:30 AM – 11:30 AM", title: "Industry Keynote IV: Dr. Debobrata Nayak (Director Cyber Security, PwC)", location: "Rabindra Sabhagriha" },
-        { time: "11:30 AM – 11:45 AM", title: "Morning Tea Break", location: "Exhibition Concourse" },
-        { time: "11:45 AM – 01:30 PM", title: "Technical Parallel Sessions: Track 3 (Energy & Robotics) & Track 4 (Biomedical Electronics)", location: "Seminar Halls A & B" },
-        { time: "01:30 PM – 02:30 PM", title: "Networking Luncheon", location: "JISCE Banquet Hall" },
-        { time: "02:30 PM – 04:00 PM", title: "Interactive Poster Presentations & Track 5 (Emerging Tech)", location: "Central Innovation Corridor" },
-        { time: "04:00 PM – 05:15 PM", title: "Valedictory Ceremony, Best Paper Awards & Closing Address", location: "Rabindra Sabhagriha" },
-        { time: "05:15 PM – 05:45 PM", title: "High Tea & Farewell", location: "Central Auditorium Foyer" }
-      ]
-    }
+  "speakers": {
+    "announced": false,
+    "statusMessage": "Keynote and invited speakers will be announced soon.",
+    "note": "Official speaker profiles, talk titles, and session timings will be published once confirmed by the Technical Program Committee."
   },
-
-  archive: [
+  "programme": {
+    "announced": false,
+    "statusMessage": "Detailed session schedule will be announced soon.",
+    "note": "ACMESGA 2027 takes place on 23–24 April 2027 in hybrid mode (in-person at JIS College of Engineering, Kalyani and virtual sessions). Session allocations will follow the 15 March 2027 camera-ready & registration milestone."
+  },
+  "committee": {
+    "leadership": [
+      {
+        "name": "Sardar Taranjit Singh",
+        "role": "Chief Patron",
+        "designation": "Managing Director, JIS Group Educational Initiatives",
+        "affiliation": "JIS Group, Kolkata, India",
+        "category": "leadership",
+        "photo": "assets/images/committee/taranjit_singh.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Partha Sarkar",
+        "role": "General Chair & Principal",
+        "designation": "Principal, JIS College of Engineering (Autonomous)",
+        "affiliation": "JIS College of Engineering, Kalyani, West Bengal",
+        "category": "leadership",
+        "photo": "assets/images/committee/partha_sarkar.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Bidyadhar Subudhi",
+        "role": "Programme Chair",
+        "designation": "Director, National Institute of Technology (NIT) Warangal",
+        "affiliation": "Fellow INAE, Fellow IET (UK)",
+        "category": "leadership",
+        "photo": "assets/images/committee/bidyadhar_subudhi.jpg"
+      }
+    ],
+    "patrons": [
+      {
+        "name": "Sardar Haranjit Singh",
+        "designation": "Patron, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Sardar Amrik Singh",
+        "designation": "Patron, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Mr. Simarpreet Singh",
+        "designation": "Director, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Ms. Manpreet Kaur",
+        "designation": "Patron, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Ms. Jaspreet Kaur",
+        "designation": "Patron, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Mr. Harjot Singh",
+        "designation": "Director, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Mr. Amanjot Singh",
+        "designation": "Director, JIS Group",
+        "photo": ""
+      },
+      {
+        "name": "Mr. Anmol Singh Narula",
+        "designation": "Director, JIS Group",
+        "photo": ""
+      }
+    ],
+    "conveners": [
+      {
+        "name": "Dr. Moumita Pal",
+        "role": "Convener",
+        "designation": "Associate Professor & HOD, Dept. of Electronics & Communication Engg.",
+        "affiliation": "JIS College of Engineering, Kalyani",
+        "email": "head_ece@jisgroup.org",
+        "category": "conveners",
+        "photo": "assets/images/committee/moumita_pal.jpg"
+      },
+      {
+        "name": "Dr. Alok Kumar Shrivastav",
+        "role": "Co-Convener",
+        "designation": "Associate Professor & HOD, Dept. of Electrical Engineering",
+        "affiliation": "JIS College of Engineering, Kalyani",
+        "email": "head_ee@jiscollege.ac.in",
+        "category": "conveners",
+        "photo": ""
+      },
+      {
+        "name": "Dr. Karabi Ganguly",
+        "role": "Co-Convener",
+        "designation": "Associate Professor & HOD, Dept. of Biomedical Engineering",
+        "affiliation": "JIS College of Engineering, Kalyani",
+        "email": "head_bme@jisgroup.org",
+        "category": "conveners",
+        "photo": ""
+      }
+    ],
+    "internationalAdvisory": [
+      {
+        "name": "Prof. Dr. Christian Rehtanz",
+        "affiliation": "TU Dortmund University, Germany",
+        "role": "International Advisory",
+        "photo": "assets/images/committee/christian_rehtanz.jpg"
+      },
+      {
+        "name": "Prof. Dr. David Infield",
+        "affiliation": "University of Strathclyde, Glasgow, UK",
+        "role": "International Advisory",
+        "photo": "assets/images/committee/david_infield.jpg"
+      },
+      {
+        "name": "Prof. Dr. Gabriele Grandi",
+        "affiliation": "University of Bologna, Italy",
+        "role": "International Advisory",
+        "photo": "assets/images/committee/gabriele_grandi.jpg"
+      },
+      {
+        "name": "Prof. Dr. Stig Munk-Nielsen",
+        "affiliation": "Aalborg University, Denmark",
+        "role": "International Advisory",
+        "photo": "assets/images/committee/stig_munk_nielsen.jpg"
+      },
+      {
+        "name": "Prof. Dr. Wang Lipo",
+        "affiliation": "Nanyang Technological University (NTU), Singapore",
+        "role": "International Advisory",
+        "photo": "assets/images/committee/wang_lipo.jpg"
+      },
+      {
+        "name": "Prof. Dr. Sekhar Bhattacharya",
+        "affiliation": "KAUST, Saudi Arabia",
+        "role": "International Advisory",
+        "photo": ""
+      },
+      {
+        "name": "Prof. Dr. Barbara Montanari",
+        "affiliation": "STFC Daresbury Laboratory, UK",
+        "role": "International Advisory",
+        "photo": "assets/images/committee/barbara_montanari.jpg"
+      },
+      {
+        "name": "Prof. Dr. Joseph Olorunfemiojo",
+        "affiliation": "Tennessee Technological University, USA",
+        "role": "International Advisory",
+        "photo": ""
+      },
+      {
+        "name": "Prof. Dr. Marta Zurek-Mortka",
+        "affiliation": "Lukasiewicz Research Network, Poland",
+        "role": "International Advisory",
+        "photo": ""
+      }
+    ],
+    "nationalAdvisoryAcademic": [
+      {
+        "name": "Prof. (Dr.) Partha Sarathi Mallick",
+        "affiliation": "Pro Vice-Chancellor, VIT Vellore",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/partha_sarathi_mallick.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) P. K. Sadhu",
+        "affiliation": "Senior Professor, IIT (ISM) Dhanbad",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/pk_sadhu.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Arockia Rajan A",
+        "affiliation": "Professor, IIT Madras",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/arockia_rajan.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Soumya Ranjan Mohanty",
+        "affiliation": "Professor, IIT BHU Varanasi",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/soumya_ranjan_mohanty.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Kailash Chandra Ray",
+        "affiliation": "Professor, IIT Patna",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/kailash_chandra_ray.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Kaushik Nayak",
+        "affiliation": "Professor, IIT Hyderabad",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/kaushik_nayak.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Priyadarsi De",
+        "affiliation": "IISER Kolkata",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/priyadarsi_de.jpg"
+      },
+      {
+        "name": "Prof. (Dr.) Kaushik Ganguly",
+        "affiliation": "Jadavpur University",
+        "role": "National Advisory (Academic)",
+        "photo": ""
+      },
+      {
+        "name": "Prof. (Dr.) Subhasis Bhaumik",
+        "affiliation": "IIEST Shibpur",
+        "role": "National Advisory (Academic)",
+        "photo": ""
+      },
+      {
+        "name": "Prof. (Dr.) Angsuman Sarkar",
+        "affiliation": "Kalyani Government Engineering College (KGEC)",
+        "role": "National Advisory (Academic)",
+        "photo": "assets/images/committee/angsuman_sarkar.jpg"
+      }
+    ],
+    "nationalAdvisoryIndustry": [
+      {
+        "name": "Dr. Debobrata Nayak",
+        "affiliation": "Director Cyber Security, PwC India",
+        "role": "National Advisory (Industry)",
+        "photo": "assets/images/committee/debobrata_nayak.jpg"
+      },
+      {
+        "name": "Mr. Saikat Roy",
+        "affiliation": "Tata Consultancy Services (TCS)",
+        "role": "National Advisory (Industry)",
+        "photo": ""
+      },
+      {
+        "name": "Mr. Manjit Nayak",
+        "affiliation": "Director, STPI Kolkata",
+        "role": "National Advisory (Industry)",
+        "photo": ""
+      },
+      {
+        "name": "Dr. Soumya Ghosh",
+        "affiliation": "Lead Scientist, GE Global Research",
+        "role": "National Advisory (Industry)",
+        "photo": ""
+      },
+      {
+        "name": "Mr. Subarna Kanti Das",
+        "affiliation": "ITC Limited",
+        "role": "National Advisory (Industry)",
+        "photo": ""
+      },
+      {
+        "name": "Dr. Soumitra Mukhapadhhay",
+        "affiliation": "GE Healthcare",
+        "role": "National Advisory (Industry)",
+        "photo": ""
+      }
+    ]
+  },
+  "downloads": [
     {
-      year: "2026",
-      editionTitle: "ACMESGA 2K26 (2nd Edition)",
-      dates: "April 22 – 23, 2026",
-      theme: "Intelligent Systems, Medical Telemetry, and Smart Grid Infrastructures",
-      stats: { papersSubmitted: "248", papersAccepted: "76", acceptanceRate: "30.6%", countries: "14" },
-      proceedings: "Historical Conference Proceedings Volume",
-      highlights: "Attracted over 180 delegates across India and 14 foreign institutions. Featured 6 international keynote speakers and 12 parallel technical tracks.",
-      status: "Archived Volume"
+      "id": "poster-pdf",
+      "title": "Official ACMESGA 2027 Call for Papers Poster (PDF)",
+      "format": "PDF",
+      "filename": "assets/downloads/ACMESGA_2027_Official_Poster.pdf",
+      "description": "Approved 2027 conference poster containing track order 1–5, publication details, important dates, and Microsoft CMT submission QR code.",
+      "category": "Official Poster"
     },
     {
-      year: "2024",
-      editionTitle: "ACMESGA 2K24 (1st Inaugural Edition)",
-      dates: "April 19 – 20, 2024",
-      theme: "Frontiers of Communication, Medical Devices and Grid Automation",
-      stats: { papersSubmitted: "192", papersAccepted: "62", acceptanceRate: "32.2%", countries: "9" },
-      proceedings: "Historical Conference Proceedings Volume",
-      highlights: "Inaugural edition establishing the joint tri-departmental partnership (EE, ECE, BME) under JIS College of Engineering leadership.",
-      status: "Archived Volume"
+      "id": "brochure-pdf",
+      "title": "ACMESGA 2027 Conference Brochure",
+      "format": "PDF",
+      "filename": "assets/downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf",
+      "description": "Updated 2027 conference brochure aligned with confirmed dates, track order 1–5, registration fees, and Atlantis Press publication policy.",
+      "category": "Brochure"
+    },
+    {
+      "id": "word-template",
+      "title": "Manuscript Formatting Template (Microsoft Word)",
+      "format": "DOCX",
+      "filename": "assets/downloads/ACMESGA_2027_Paper_Template_Word.docx",
+      "description": "Reference dual-column manuscript formatting guide in Microsoft Word (.docx). Confirm publisher-specific final layout instructions prior to camera-ready submission.",
+      "category": "Author Kit"
+    },
+    {
+      "id": "latex-template",
+      "title": "LaTeX Manuscript Template Package",
+      "format": "ZIP",
+      "filename": "assets/downloads/ACMESGA_2027_LaTeX_Template.zip",
+      "description": "Reference LaTeX preparation archive (.tex, .bib, README) aligned with ACMESGA 2027 submission guidelines.",
+      "category": "Author Kit"
+    },
+    {
+      "id": "copyright-form",
+      "title": "Author Consent & Copyright Transfer Form",
+      "format": "PDF",
+      "filename": "assets/downloads/ACMESGA_2027_Copyright_Transfer_Form.pdf",
+      "description": "Author consent reference form for ACMESGA 2027; final publisher-issued consent form applies upon paper acceptance.",
+      "category": "Author Kit"
     }
   ],
-
-  downloads: [
+  "faq": [
     {
-      id: "dl-brochure",
-      title: "ACMESGA 2K27 Official Conference Brochure & CFP",
-      format: "PDF Document",
-      size: "2.4 MB",
-      filename: "assets/downloads/ACMESGA_2027_Call_For_Papers_Brochure.pdf",
-      description: "Complete call for papers, list of tracks, advisory committee directory, registration tariff, and Kalyani venue guide."
+      "q": "When and where will ACMESGA 2027 be held?",
+      "a": "ACMESGA 2027 will be held on 23–24 April 2027 in hybrid mode (in-person at JIS College of Engineering, Block A, Phase III, Kalyani, Nadia, West Bengal 741235, India, and online virtual sessions)."
     },
     {
-      id: "dl-word-template",
-      title: "Manuscript Formatting Template (Microsoft Word)",
-      format: "DOCX Document",
-      size: "480 KB",
-      filename: "assets/downloads/ACMESGA_2027_Paper_Template_Word.docx",
-      description: "Standard dual-column formatting template for authors preparing drafts in Microsoft Word, adhering to publisher standards."
+      "q": "What is the official full name and organizing body of ACMESGA 2027?",
+      "a": "ACMESGA 2027 stands for the 3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation. It is organized by the Departments of Electronics and Communication Engineering (ECE), Electrical Engineering (EE), and Biomedical Engineering (BME) at JIS College of Engineering, Kalyani."
     },
     {
-      id: "dl-latex-template",
-      title: "LaTeX Manuscript Template Package",
-      format: "ZIP Archive",
-      size: "720 KB",
-      filename: "assets/downloads/ACMESGA_2027_LaTeX_Template.zip",
-      description: "Complete LaTeX class files (.cls), sample manuscript (.tex), BibTeX citation guide, and compilation instructions."
+      "q": "How and where should authors submit their manuscripts?",
+      "a": "Authors must submit original, unpublished full manuscripts via Microsoft CMT (Track ID: ACMESGA2027) using the direct submission portal link or by scanning the verified CMT QR code displayed on the Submissions section and official poster."
     },
     {
-      id: "dl-copyright-form",
-      title: "Author Copyright Transfer & Consent Form",
-      format: "PDF Document",
-      size: "310 KB",
-      filename: "assets/downloads/ACMESGA_2027_Copyright_Transfer_Form.pdf",
-      description: "Mandatory author consent form required upon camera-ready paper submission prior to proceedings publication."
+      "q": "What are the five official technical tracks?",
+      "a": "The five official tracks in exact sequence are: Track 01: Device, Communication & Sensor Networks; Track 02: Energy Engineering & Autonomous System; Track 03: Signal Processing & Medical Electronics; Track 04: AI & ML & Mathematical Models; Track 05: Recent Trends in Science and Technology."
+    },
+    {
+      "q": "What are the key important dates for ACMESGA 2027?",
+      "a": "Full Paper Submission: 31 January 2027; Acceptance Notification: 15 February 2027; Camera-ready & Registration: 15 March 2027; Conference Dates: 23–24 April 2027."
+    },
+    {
+      "q": "How will accepted papers be considered for publication?",
+      "a": "Accepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, to be published in Advances in Engineering Research, subject to the publisher’s scope and quality requirements."
+    },
+    {
+      "q": "What are the official registration fees?",
+      "a": "Indian participants: Industry (Author) ₹12,000 Early Bird / ₹15,000 Late; Academics (Author) ₹9,000 Early Bird / ₹10,000 Late; Non-Author or Attendee ₹1,000. Other countries: Industry (Author) $300 Early Bird / $400 Late; Academics (Author) $150 Early Bird / $275 Late; Non-Author or Attendee $100. Use the interactive fee calculator on the Registration section to check all 12 combinations."
+    },
+    {
+      "q": "Can non-authors or listeners attend the conference?",
+      "a": "Yes. Non-authors and attendees can participate at ₹1,000 (Indian participants) or $100 (Other countries). Official payment instructions and the registration portal link are awaiting institutional confirmation."
+    },
+    {
+      "q": "How can I express interest in joining as a reviewer?",
+      "a": "Experts from academia, industry, and research organizations are invited to express interest in reviewing manuscripts by emailing acmesga@jiscollege.ac.in."
+    }
+  ],
+  "archive": [
+    {
+      "year": "2026",
+      "editionTitle": "ACMESGA 2026 (2nd Edition)",
+      "dates": "22–23 April 2026",
+      "theme": "Intelligent Systems, Medical Telemetry, and Smart Grid Infrastructures",
+      "highlights": "Historical 2nd edition hosted at JIS College of Engineering, Kalyani in hybrid mode across ECE, EE, and BME research domains."
+    },
+    {
+      "year": "2024",
+      "editionTitle": "ACMESGA 2024 (1st Inaugural Edition)",
+      "dates": "19–20 April 2024",
+      "theme": "Frontiers of Communication, Medical Devices and Grid Automation",
+      "highlights": "Inaugural edition establishing the joint tri-departmental partnership between ECE, EE, and BME at JIS College of Engineering."
     }
   ]
 };
 
-// Expose globally
-if (typeof window !== "undefined") {
+if (typeof window !== 'undefined') {
   window.CONFERENCE_DATA = CONFERENCE_DATA;
 }
