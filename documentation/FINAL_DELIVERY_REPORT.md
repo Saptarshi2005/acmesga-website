@@ -11,7 +11,8 @@
 
 - **Primary Project Workspace:** `/Users/saptarshimajumder/Desktop/acmega_website`
 - **Git Repository & Branch:** `https://github.com/Saptarshi2005/acmesga-website` · Branch: `redesign-2027-final`
-- **Production Deployment ZIP:** `/Users/saptarshimajumder/Desktop/acmega_website/delivery/production/ACMESGA_2027_Website_Final_Production.zip` (`8,136 KB`, `144` entries)
+- **Production Deployment ZIP:** `/Users/saptarshimajumder/Desktop/acmega_website/delivery/production/ACMESGA_2027_Website_Final_Production.zip` (`3,996,878` bytes / `3,903 KB`, `75` verified entries)
+- **Static Fallback ZIP:** `/Users/saptarshimajumder/Desktop/acmega_website/delivery/production/ACMESGA_2027_Static_Preview_Build.zip` (`3,994,195` bytes / `3,900 KB`, `51` verified entries; static HTML/CSS/JS only)
 - **Synchronized Static Preview Build:** `/Users/saptarshimajumder/Desktop/acmega_website/delivery/static/` (`14` HTML pages)
 - **Baseline Pre-Redesign Backup Archive:** `/Users/saptarshimajumder/Desktop/acmega_website/backups/acmesga_baseline_20261211_120722.tar.gz` (`81,220,896 bytes`, `345` entries)
 - **Screenshots Archive:** `/Users/saptarshimajumder/Desktop/acmega_website/delivery/screenshots/` (`desktop/` & `mobile/`)

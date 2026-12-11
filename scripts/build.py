@@ -393,7 +393,10 @@ def build_static_site():
     if os.path.exists(STATIC_DIR):
         shutil.rmtree(STATIC_DIR)
     os.makedirs(STATIC_DIR, exist_ok=True)
-    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(STATIC_DIR, "assets"))
+    for rel in collect_referenced_assets():
+        dst = os.path.join(STATIC_DIR, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(os.path.join(ROOT, rel), dst)
     shutil.copy2(os.path.join(ROOT, "favicon.ico"), os.path.join(STATIC_DIR, "favicon.ico"))
     shutil.copy2(os.path.join(ROOT, "robots.txt"), os.path.join(STATIC_DIR, "robots.txt"))
 
@@ -492,9 +495,34 @@ def build_static_site():
             f.write(html_doc)
     print(f"Built {len(pages)} synchronized static HTML pages in {STATIC_DIR}")
 
+def collect_referenced_assets():
+    """Collect every file under assets/ actively referenced by PHP, JSON, JS, or CSS."""
+    blobs = []
+    for root_dir in [".", "admin", "api", "config", "includes", "assets/css", "assets/js"]:
+        d = os.path.join(ROOT, root_dir)
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            fp = os.path.join(d, fn)
+            if os.path.isfile(fp) and fn.endswith((".php", ".js", ".css", ".json")):
+                with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                    blobs.append(f.read())
+    corpus = "\n".join(blobs)
+
+    referenced = set()
+    assets_root = os.path.join(ROOT, "assets")
+    for r, _, files in os.walk(assets_root):
+        for fn in files:
+            fp = os.path.join(r, fn)
+            rel = os.path.relpath(fp, ROOT).replace("\\", "/")
+            rel_no_assets = rel[len("assets/"):]
+            if rel in corpus or rel_no_assets in corpus:
+                referenced.add(rel)
+    return sorted(referenced)
+
 def package_production_zip():
     os.makedirs(PROD_DIR, exist_ok=True)
-    include_dirs = ["admin", "api", "assets", "config", "database", "includes", "uploads"]
+    include_dirs = ["admin", "api", "config", "database", "includes", "uploads"]
     include_files = [
         "index.php", "about.php", "call-for-papers.php", "dates.php", "submit.php",
         "register.php", "participants.php", "committee.php", "speakers.php", "programme.php",
@@ -503,11 +531,17 @@ def package_production_zip():
         "DEPLOYMENT.md", "README.md",
     ]
 
+    referenced_assets = collect_referenced_assets()
+
     with zipfile.ZipFile(ZIP_PATH, "w", zipfile.ZIP_DEFLATED) as z:
         for fn in include_files:
             full = os.path.join(ROOT, fn)
             if os.path.isfile(full):
                 z.write(full, os.path.join("ACMESGA-2027", fn))
+        for rel in referenced_assets:
+            fp = os.path.join(ROOT, rel)
+            if os.path.isfile(fp):
+                z.write(fp, os.path.join("ACMESGA-2027", rel))
         for d in include_dirs:
             dpath = os.path.join(ROOT, d)
             if not os.path.isdir(dpath):
@@ -517,10 +551,7 @@ def package_production_zip():
                 for f in files:
                     fp = os.path.join(r, f)
                     rel = os.path.relpath(fp, ROOT)
-                    is_latex_zip = rel == os.path.join("assets", "downloads", "ACMESGA_2027_LaTeX_Template.zip")
-                    if f == ".DS_Store" or f.startswith("._") or f.endswith((".sqlite", ".sqlite3", ".log")):
-                        continue
-                    if f.endswith(".zip") and not is_latex_zip:
+                    if f == ".DS_Store" or f.startswith("._") or f.endswith((".sqlite", ".sqlite3", ".log", ".zip")):
                         continue
                     z.write(fp, os.path.join("ACMESGA-2027", rel))
 
@@ -529,6 +560,19 @@ def package_production_zip():
         bad = [n for n in names if ".DS_Store" in n or "__MACOSX" in n or n.endswith("/.env") or n.endswith(".sqlite") or ".git/" in n]
         assert not bad, f"Prohibited files in production zip: {bad}"
     print(f"Packaged clean production ZIP: {ZIP_PATH} ({os.path.getsize(ZIP_PATH)//1024} KB, {len(names)} entries)")
+
+    static_zip_path = os.path.join(PROD_DIR, "ACMESGA_2027_Static_Preview_Build.zip")
+    with zipfile.ZipFile(static_zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+        for r, _, files in os.walk(STATIC_DIR):
+            for f in sorted(files):
+                if f == ".DS_Store" or f.startswith("._"):
+                    continue
+                fp = os.path.join(r, f)
+                rel = os.path.relpath(fp, STATIC_DIR)
+                z.write(fp, os.path.join("ACMESGA-2027-static", rel))
+    with zipfile.ZipFile(static_zip_path, "r") as z:
+        s_names = z.namelist()
+    print(f"Packaged static fallback ZIP: {static_zip_path} ({os.path.getsize(static_zip_path)//1024} KB, {len(s_names)} entries)")
 
 if __name__ == "__main__":
     subprocess.run(["/Library/Frameworks/Python.framework/Versions/3.14/bin/python3", os.path.join(ROOT, "scripts", "sync_data.py")], check=True)
